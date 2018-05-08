@@ -3,6 +3,7 @@
     - [FBV 패턴과 CBV패턴의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
     - [FBV 패턴과 CBV패턴의 이해](https://github.com/Tirrilee/TechTalk/wiki/FBV-%ED%8C%A8%ED%84%B4%EA%B3%BC-CBV-%ED%8C%A8%ED%84%B4%EC%9D%98-%EC%9D%B4%ED%95%B4)
     - [실제 사용 예시](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%A4%EC%A0%9C-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%8B%9C)
+    - [다양한 Generic View](https://github.com/Tirrilee/TechTalk/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-Class-Base-Generic-View)
 - Django Send Email
     - [내장 라이브러리 사용하기](https://github.com/Tirrilee/TechTalk/wiki/%EB%82%B4%EC%9E%A5-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 - Python
