@@ -205,6 +205,7 @@ namespace Email.Controllers
             }
         }
 
+        // Naver로 메일 보내기
         public void sendNaverEmail()
         {
             const string SMTP_SERVER = "smtp.naver.com"; // SMTP 서버 주소
