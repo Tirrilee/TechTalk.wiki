@@ -6,3 +6,17 @@
     - paginate_by(Default None) : 페이지당 갯수 지정
         - 지정시 페이징 처리(페이지 인자 예 : **?page=1**)
 - 페이징 관련 클래스 : django.core.paginator.Page, django.core.paginator.Paginator
+
+## Paginator 구현
+
+```python
+from django.views.generic import ListView
+
+class PostListView(ListView):
+    model = Post
+    paginate_by = 3
+
+post_list = PostListView.as_view()
+```
+
+**paginate_by** 옵션설정시 설정한 갯수 만큼 template에 뿌려주며, url 뒤에 `?page=[num]` 이런식으로 페이지 넘버를 설정해서 페이징 처리를 구현 할 수 있다.
