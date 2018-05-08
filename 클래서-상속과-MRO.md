@@ -43,6 +43,7 @@ class Desginer:
 위 두개의 클래스 같은 경우 중복되는 부분을 Person이라는 새로운 클래스로 코드 중복을 줄일 수 있다.
 
 ```python
+# 부모 클래스
 class Person(object):
     def __init__(self, name):
         self.name = name
@@ -56,6 +57,7 @@ class Person(object):
     def sleep(self):
         print('잠을 잡니다.')
 
+# 자식 클래스
 class Programmer(Person):
     def coding(self):
         print('열심히 코딩을 합니다')
