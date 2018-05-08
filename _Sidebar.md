@@ -1,7 +1,7 @@
 ### Aiden
 - Django View
     - [FBV와 CBV의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
-    - [FBV와 CBV의 이해](https://github.com/Tirrilee/TechTalk/wiki/FBV-%ED%8C%A8%ED%84%B4%EA%B3%BC-CBV-%ED%8C%A8%ED%84%B4%EC%9D%98-%EC%9D%B4%ED%95%B4)
+    - [FBV와 CBV의 이해](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%9D%B4%ED%95%B4)
     - [실제 사용 예시](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%A4%EC%A0%9C-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%8B%9C)
     - [다양한 Generic View](https://github.com/Tirrilee/TechTalk/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-Generic-View)
 - Django Send Email
