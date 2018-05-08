@@ -6,7 +6,7 @@
     - [다양한 Generic View](https://github.com/Tirrilee/TechTalk/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-Generic-View)
     - [Paginator 구현하기](https://github.com/Tirrilee/TechTalk/wiki/Paginator-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
 - Django Send Email
-    - [내장 라이브러리 사용하기](https://github.com/Tirrilee/TechTalk/wiki/%EB%82%B4%EC%9E%A5-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+    - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
 - Python
     - [클래스 상속](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D)
     - [MRO](https://github.com/Tirrilee/TechTalk/wiki/MRO)
