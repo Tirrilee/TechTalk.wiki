@@ -6,7 +6,7 @@
 - 동일 멤버함수가 여러 CBV에 걸쳐서 구현되었을 경우, MRO 순서대로 호출된다.
 
 ### django.views.generic.base
-- TemplateView(TemplateResponseMixin, ContextMixin, Veiw)
+- **TemplateView**(TemplateResponseMixin, ContextMixin, Veiw)
 
 ```python
 from django.views.generic.base import TemplateView
@@ -20,8 +20,8 @@ class HomePageView(TemplateView):
         return context
 ```
 ### django.views.generic.date
-- ArchiveIndexView(MultipleObjectTemplateResponseMixin, BaseArchiveIndexView)
-- YearArchiveView(MultipleObjectTemplateResponseMixin, BaseYearArchiveView)
+- **ArchiveIndexView**(MultipleObjectTemplateResponseMixin, BaseArchiveIndexView)
+- **YearArchiveView**(MultipleObjectTemplateResponseMixin, BaseYearArchiveView)
 
 ```python
 from django.views.generic.date import ArchiveIndexView, YearArchiveView
