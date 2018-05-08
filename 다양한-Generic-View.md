@@ -4,6 +4,7 @@
     - 기존 패턴을 사용할 경우에는 CBV가 단순하지만,
     - 새로운 루틴의 뷰를 구현할 경우 FBV를 사용하는게 훨씬 단순할 수 있다.
 - 동일 멤버함수가 여러 CBV에 걸쳐서 구현되었을 경우, MRO 순서대로 호출된다.
+- 써드파티 Class Based View [[Django-Braces](http://django-braces.readthedocs.io/en/latest/)]
 
 ### django.views.generic.base
 - **TemplateView**(TemplateResponseMixin, ContextMixin, Veiw)
