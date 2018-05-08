@@ -44,7 +44,27 @@ class ArticleYearArchiveView(YearArchiveView):
 - **CreateView**(SingleObjectTemplateResponseMixin, BaseCreateView)
 - **UpdateView**(SingleObjectTemplateResponseMixin, BaseUpdateView)
 - **DeleteView**(SingleObjectTemplateResponseMixin, BaseDeleteView)
+```python
+from django.views.generic.edit import FormView, CreateView, UpdateView, DeleteView
 
+class ArticleFormView(FormView):
+    form_class = ArticleForm
+    success_url = '/success/'
+
+class ArticleCreateView(CreateView):
+    model = Article
+    form_class = ArticleCreateForm
+    success_url = '/success/create'
+
+class ArticleUpdateView(UpdateView):
+    model = Article
+    form_class = ArticleUpdateForm
+    success_url = '/success/update'
+
+class ArticleDeleteView(DeleteView):
+    model = Article
+    success_url = '/success/delete'
+```
 ### django.views.generic.list
 - **ListView**(MultipleObjectTemplateResponseMixin, BaseListView)
 ```python
