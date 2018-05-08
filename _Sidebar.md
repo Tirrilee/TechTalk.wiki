@@ -1,4 +1,3 @@
-### [Home](https://github.com/Tirrilee/DjangoStudy-Views/wiki)
 ### Aiden
 - Django View
     - [FBV 패턴과 CBV패턴의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
