@@ -9,6 +9,7 @@
 
 ## Paginator 구현
 
+### views.py
 ```python
 from django.views.generic import ListView
 
@@ -20,3 +21,17 @@ post_list = PostListView.as_view()
 ```
 
 **paginate_by** 옵션설정시 설정한 갯수 만큼 template에 뿌려주며, url 뒤에 `?page=[num]` 이런식으로 페이지 넘버를 설정해서 페이징 처리를 구현 할 수 있다.
+
+### template/post_list.html
+
+```html
+{% if is_paginated %}
+    {% if page_obj.has_pervious %}
+        <a href="?page={{ page_obj.previous_page_number }}">이전</a>
+    {% endif %}
+    {{ page_obj.number }}페이지
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">다음</a>
+    {% endif %}
+{% endif %}
+```
