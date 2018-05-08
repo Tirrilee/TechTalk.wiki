@@ -250,7 +250,3 @@ The SMTP server requires a secure connection or the client was not authenticated
  이런 에러가 떠서 저처럼 2시간을 낭비할 수 있습니다 :)
 
 +) Gmail 관련된 글이 당연하게도 가장 많습니다. 
-
-이 모든걸 해내면 
-
-
