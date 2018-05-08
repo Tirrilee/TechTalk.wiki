@@ -5,6 +5,8 @@
     - [실제 사용 예시](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%A4%EC%A0%9C-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%8B%9C)
 - Django Send Email
     - [내장 라이브러리 사용하기](https://github.com/Tirrilee/TechTalk/wiki/%EB%82%B4%EC%9E%A5-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+- Python
+    - [클래스 상속과 MRO](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D%EA%B3%BC-MRO)
 ### Zoe
 
 ### Gini
