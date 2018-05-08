@@ -38,7 +38,17 @@ class ArticleYearArchiveView(YearArchiveView):
 ```
 ### django.views.generic.detail
 - **DetailView**(SingleObjectTemplateResponseMixin, BaseDetailView)
+```python
+from django.views.generic.detail import DetailView
 
+class ArticleDetailView(DetailView):
+    model = Article
+
+    def get_context_data(self, **kwargs):
+        context = super(ArticleDetailView, self).get_context_data(**kwargs)
+        context['now'] = timezone.now()
+        return context
+```
 ### django.views.generic.edit
 - **FormView**(TemplateResponseMixin, BaseFormView)
 - **CreateView**(SingleObjectTemplateResponseMixin, BaseCreateView)
