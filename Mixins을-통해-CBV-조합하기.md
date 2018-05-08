@@ -36,5 +36,20 @@ class ArticleYearArchiveView(YearArchiveView):
     make_object_list = True
     allow_future = True
 ```
+### django.views.generic.detail
+- **DetailView**(SingleObjectTemplateResponseMixin, BaseDetailView)
+
 ### django.views.generic.edit
+- **FormView**(TemplateResponseMixin, BaseFormView)
+- **CreateView**(SingleObjectTemplateResponseMixin, BaseCreateView)
+- **UpdateView**(SingleObjectTemplateResponseMixin, BaseUpdateView)
+- **DeleteView**(SingleObjectTemplateResponseMixin, BaseDeleteView)
+
 ### django.views.generic.list
+- **ListView**(MultipleObjectTemplateResponseMixin, BaseListView)
+```python
+from django.views.generic.list import ListView
+
+class ArticleListView(ListView):
+    model = Article
+```
