@@ -31,7 +31,7 @@ C# 기반의 .NET Framework 4.5 Version으로 되어있습니다! :)
 
 1) SMTP 서버 구축하기
 [Window 에서 SMTP 서버 구축하기](http://blog.naver.com/PostView.nhn?blogId=choda100&logNo=220848908601&parentCategoryNo=&categoryNo=39&viewDate=&isShowPopularPosts=true&from=search)
-를 읽으면서 구축하시면 됩니다
+를 읽으면서 Local Window에서 STMP 서버를 구축하시면 됩니다! :)
 
 2) ASP.NET MVC5 Code
 ```cs
