@@ -1,4 +1,4 @@
-# Image Upload 방법
+# Image Upload 기능 구현 방법
 
 1) NuGet Package Download - *jQuery.filedrop* Download
 : 파일 Drag & Drop을 실행하게 해주는 Package
