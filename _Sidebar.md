@@ -11,7 +11,8 @@
 - Python
     - [클래스 상속](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D)
     - [MRO](https://github.com/Tirrilee/TechTalk/wiki/MRO)
-- 아임포트
+- IAMPort
+    - [아임포트 이해하기]()
 ### Zoe
 - ASP.NET
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
