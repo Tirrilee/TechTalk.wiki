@@ -18,5 +18,7 @@
 - ASP.NET
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
     - [Image Upload 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Image-Upload-Code)
+- 기술 블로그
+    - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
 ### Gini
 
