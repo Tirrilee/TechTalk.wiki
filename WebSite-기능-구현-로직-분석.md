@@ -107,3 +107,7 @@ ServerToken : Cookie의 Token
 
 View단은 거의 Ajax를 데이터를 가져온다
 Ajax가 같은 패턴을 이용하여 데이터를 가져온 다는 것을 활용해 Ajax 패턴을 고정화 시켜놓고 url. data 등만 변경하여 더욱 쉽게 Ajax를 사용할 수 있게 만들었다.
+
+### Drop Down List
+
+특이하게 Drop Down에 관련된 Table을 생성하여 DropDown을 모아놓고 View에서 처리하는 것이 아니라 module을 생성하여 <option> tag를 모두 넣어서 미리 만들어서 View로 보낸다.
