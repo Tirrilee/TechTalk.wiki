@@ -250,3 +250,9 @@ The SMTP server requires a secure connection or the client was not authenticated
  이런 에러가 떠서 저처럼 2시간을 낭비할 수 있습니다 :)
 
 +) Gmail 관련된 글이 당연하게도 가장 많습니다. 
+
+## 실무에서는?
+[안정된 의존관계](http://woowabros.github.io/study/2018/03/05/sdp-sap.html)를 읽다가 Email Service를 이후에 이렇게 발전시키면 좋을 것 같아서 적어놓습니다! :) 
+```
+대체로 우리가 웹서비스를 만들 때 Email 발송은 매우 많이 하게 됩니다. 최초의 시작은 SMTP 서버에 의존하겠지만 나중에는 DB에 메일 내용을 넣고 배치작업으로 메일을 보내거나 아니면 MQ를 통해 메일 내용을 전달하고 다른 프로그램에서 실제 메일 발송을 하게 하는 경우도 있는등 변동성이 매우 큰 것이 Email 발송입니다.
+```
