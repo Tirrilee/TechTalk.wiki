@@ -15,7 +15,7 @@
     - [아임포트 이해하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%84%EC%9E%84%ED%8F%AC%ED%8A%B8-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
     - [JavaScript로 결제연동]()
 - TDD with Python [[참고](https://wikidocs.net/book/1379)]
-
+    - [준비하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0)
 ### Zoe
 - ASP.NET
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
