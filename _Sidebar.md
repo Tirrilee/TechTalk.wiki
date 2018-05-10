@@ -15,7 +15,7 @@
     - [아임포트 이해하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%84%EC%9E%84%ED%8F%AC%ED%8A%B8-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
     - [JavaScript로 결제연동]()
 - TDD with Python [[참고](https://wikidocs.net/book/1379)]
-    - [패키지 설치 및 기능 테스트](https://github.com/Tirrilee/TechTalk/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [기능 테스트란?](https://github.com/Tirrilee/TechTalk/wiki/%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%9E%80%3F)
 ### Zoe
 - ASP.NET
