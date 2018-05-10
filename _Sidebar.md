@@ -24,7 +24,7 @@
     - [잡다한 Html 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Html-%EC%A7%80%EC%8B%9D)
 - Javascript
     - [잡다한 Javascript 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Javascript-%EC%A7%80%EC%8B%9D)
-    - [EventHandler 구현하기](https://github.com/Tirrilee/TechTalk/wiki/Javascript-Event-Handler-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
+    - [이미지 관련 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Javascript-Event-Handler-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
 - 기술 블로그
     - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
     - [WebSite 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
