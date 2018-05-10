@@ -16,7 +16,7 @@
     - [JavaScript로 결제연동]()
 - TDD with Python [[참고](https://wikidocs.net/book/1379)]
     - [패키지 설치 및 기능 테스트](https://github.com/Tirrilee/TechTalk/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8)
-    = [기능 테스트란?](https://github.com/Tirrilee/TechTalk/wiki/%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%9E%80%3F)
+    - [기능 테스트란?](https://github.com/Tirrilee/TechTalk/wiki/%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%9E%80%3F)
 ### Zoe
 - ASP.NET
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
