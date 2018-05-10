@@ -120,10 +120,14 @@ BOQ.Ajax = {
 ```
 
 Ajax를 처리하는 부분입니다. 길어보이지만 차근 차근 뜯어보면 어려운 기능은 없습니다.
-일단 원래 Ajax 처럼 POST를 처리하는 것입니다. 이 코드에서는 AntiCSRF로 인해 (관련 내용은 [WebSite 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)을 참고하시면 됩니다! :)) Token을 함께 보내고 있습니다.
+일단 원래 Ajax 처럼 POST를 처리하는 것입니다.
+
+이 코드에서는 AntiCSRF로 인해 (관련 내용은 [WebSite 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)을 참고하시면 됩니다! :)) Token을 함께 보내고 있습니다.
 
 중요한건 받아오는 부분이라고 생각합니다.
+
 참고로 beforeSend에 Block은 CSS를 변경하여 화면에 약간 반투명 검은색 처럼 지금 데이터 로딩 중이니 사용할 수 없다. 정도를 나타내도록 변경시키는 것입니다.
+
 complete시 unblock은 당연히 원 상태로 돌려놓는 것입니다.
 
 Success 시에는 CallUrl과 CallBack을 사용합니다.
