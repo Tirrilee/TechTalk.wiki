@@ -67,7 +67,8 @@ BOQ.Security = {
     }
 }
 
-fnRequestFile: function (requestData, strCallUrl, strCallBack, isaSync) {
+BOQ.Ajax = {
+  fnRequestFile: function (requestData, strCallUrl, strCallBack, isaSync) {
             $.ajax({
                 cache: false,
                 async: (typeof (isaSync) == "undefined" ? true : BOQ.Utils.fnGetBoolean(isaSync)),
@@ -111,7 +112,8 @@ fnRequestFile: function (requestData, strCallUrl, strCallBack, isaSync) {
                 }
             });
         }
-    },
+    }
+  }
 ```
 
 Ajax를 처리하는 부분입니다. 길어보이지만 차근 차근 뜯어보면 어려운 기능은 없습니다.
