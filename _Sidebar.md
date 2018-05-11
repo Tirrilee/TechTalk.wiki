@@ -11,6 +11,7 @@
 - Python
     - [클래스 상속](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D)
     - [MRO](https://github.com/Tirrilee/TechTalk/wiki/MRO)
+    - [접근 지정 및 Property] (https://github.com/Tirrilee/TechTalk/wiki/%EC%A0%91%EA%B7%BC%EC%A7%80%EC%A0%95-%EB%B0%8F-Property)
 - IAMPort [[시작하기](http://www.iamport.kr/getstarted)]
     - [아임포트 이해하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%84%EC%9E%84%ED%8F%AC%ED%8A%B8-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
     - [JavaScript로 결제연동]()
