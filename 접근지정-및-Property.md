@@ -20,3 +20,33 @@ if __name__ == "__main__":
     print(my_car._speed)      # 출력 성공
     print(my_car.__color)     # 출력 실패
 ```
+
+## Property
+
+객체의 속성만을 접근할 때 메서드를 호출하는 방식은 매우 성가시다. 그렇다고 객체의 속성을 바로 접근하는 것은 캡슐화를 어기는 행위며 이를 해결하기 위해 `Property`라는 개념이 나오게 되었다.
+
+> @property        # 다음의 메서드 이름으로 접근가능<<br>
+> @메서드_이름.setter # 다음의 메서드 이름으로 설정가능
+
+### 예시
+```pyton
+class Car:
+    def __init__(self):
+        self._price = 0
+        self._speed = 0
+        self._color = None
+
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        self._price = value
+
+if __name__ == "__main__":
+    my_car = Car()
+
+    my_car.price = 2000
+```
+ 
