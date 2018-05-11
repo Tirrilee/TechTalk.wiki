@@ -19,7 +19,7 @@
     - [기능 테스트란?](https://github.com/Tirrilee/TechTalk/wiki/%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%9E%80%3F)
     - [unittest 모듈 사용하기](https://github.com/Tirrilee/TechTalk/wiki/unittest-%EB%AA%A8%EB%93%88-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 - 잡다한 개발
-    - [왜 코틀린인가?]()
+    - [왜 코틀린인가?](https://github.com/Tirrilee/TechTalk/wiki/%EC%99%9C-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B8%EA%B0%80%3F)
 ### Zoe
 - ASP.NET
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
