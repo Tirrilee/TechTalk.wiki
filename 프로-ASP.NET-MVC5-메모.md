@@ -57,7 +57,11 @@ ValidationSummary가 있으면 폼이 다시 돌아오더라도 데이터는 유
 - 통합 테스트 - UI 자동화 (UI Automation)
 버튼 눌림, 링크 이동, 폼 제출과 같이 사용자가 수행할 수 있는 동작들을 재현해서 응용프로그램의 전체 기술 계층을 테스트 할 수 있도록 함
 
-Selenum RC / WatiN
+- Routing
+
+RouteConfig.cs
+새로운 Routing을 생성하려면 기존의 Routing보다 우선순위가 더 높아야한다.
+높아야한다는 것은 결국 더 앞서서 정의되어있다는 뜻이다.
 
 ## C#
 
@@ -79,9 +83,9 @@ foreach(Product prod in products.FilterByCategory("Soccer"))
 ### Delegate
 
 ```cs
-// 정의
+/*예시 1*/
 public static IEnumerable<Product> Filter{
-  this IEnumerable<Product> productEnum, Func<Product,bool> selectorParam){}
+  (this IEnumerable<Product> productEnum, Func<Product,bool> selectorParam){}
 }
 
 // Fun 생성
@@ -92,6 +96,15 @@ Func<Product,bool> categoryFilter = prod => prod.Category == "soccer";
 
 // 삽입 및 실행
 products.Filter(categoryFilter);
+
+/*예시 2*/
+delegate double MathAction(double num);
+
+MathAction ma2 = delegate(double input) { return input * input; };
+double square = ma2(5);
+
+MathAction ma3 = s => s * s * s;
+double cube = ma3(4.375);
 ```
 
 - var : 자동 형식 추론
@@ -135,3 +148,204 @@ async : 비동기 Method
 await : async 메서드가 반환해주는 Task의 결과를 대기하는 한편 계속해서 메서드 내의 나머지 구문들을 실행하도록함
 
 ** await를 사용하면 async를 사용해야함!
+
+
+## Razor
+
+-  @ model
+
+@model 구문은 Razor 페이지의 상단에 위치하는데 실제로 html에서 사용할 때에는 @Model 으로 사용한다.
+
+넘길때 View(Model 이름) 으로 넘긴다!
+
+- Views 폴더 하위에 존재하는 이름이 밑줄( _ ) 로 시작하는 파일은 사용자에게 반환되지 않으므로 Render 하고자 하는 파일고 그 파일들을 지원하기 위한 파일들을 파일 이름 기준으로 구분해 지을 수 있다.
+
+- Razor Attribute
+
+```html
+<div data-discount="@ViewBag.ApplyDiscount" data-express="@ViewBag.ExpressShip" data-supplier="@ViewBag.Supplier"/>
+<input type = "checkbox" checked = "@ViewBag.ApplyDiscount"/>
+```
+data- 로 시작하는 Attrivute를 뜻하는 data Attribute는 사용자 지정 Attribute 이다!!!!
+
+data- 의 기능은 ViewBag의 개체 속성값이 null 인 경우 Razor가 알아서 빈 문자열로 Render 해준다!
+
+checked 같은 Attribute들은 자신의 값 대신 존재 여부 자체를 통해 자신이 포함된 HTML 요소의 구성을 변경
+속성 값이 false 이거나 null 인 경우 HTML 요소에서 Attribute 자체를 완전히 제거
+
+- HTML 요소를 담고 있지 않은 일반적인 문자열을 뷰에 삽입해야하는 경우 `` @: text ``
+
+- @model 배열로 넘기기
+
+```html
+@model Razor.Models.Product[]
+
+@if (Model.Length > 0){
+  @foreach(Razor.Models.Product p in Model){
+    <td> @p.Name </td>
+  }
+}
+```
+
+- Razor.Models를 사용하면 불편함 즉 namespace를 지정해 주는 것이 필요! (깔끔~)
+
+``` html
+@using Razor.Models
+@model Product[]
+
+@if (Model.Length > 0){
+  @foreach(Product p in Model){
+    <td> @p.Name </td>
+  }
+}
+```
+
+- 가격을 정의할 때
+
+```cs
+@p.Price.ToString("c")
+```
+
+### MVC 필수 도구
+
+#### DI(Dependency Injection)
+
+- Infrastructure : 다른 폴더에 들어가기 애매한 파일이나 폴더를 넣을 때 사용
+- MVC 프레임워크가 필요한 개체를 얻을 때 IDependencyResolver Interface 사용
+
+1. Ninject
+
+- Infrastructure에 NinjectDependencyResolver class를 생성하였다.
+(EssentialTools.Infrastructure는 임의로 지정한 namespace 이름이다.)
+  아래는 NinjectWebCommon Class이다
+  ```cs
+  private static void RegisterServices (IKernel kernel) {
+    System.Web.Mvc.DependencyResolver.SetResolver(new EssentialTools.Infrastructure.NinjectDependencyResolver(kernel));
+  }
+  ```
+  WebCommon RegisterServices 함수에 System.Web.Mvc.DependencyResolver 클래스에 정의되어있는 정적 SetResolver 메서드를 사용하여 이 해결자를 프레임워크에 등록한다.
+   Ninject와 MVC 프레임워크의 연결을 만드는 것이다.
+
+-  생성자 주입 (Contructure Injection) 과정
+```
+- MVC 프레임워크가 요청을 수산한 다음 HomController를 대상으로 하고 있다는 것을 알아낸다
+- GetService 메서드의 Type 매개별수에 HomeController 클래스를 지정해서 사용자 지정 의존성 해결자 클래스에게 새로운 HtomeController 클래스의 인스턴스 생성을 요청
+- 사용자 지정 의존성 해결자 클래스에게 Ninject Kernel의 TryGet Method에 Type 매개 변수 개체를 전달해서 Ninject 에 새로운 HomeController 클래스의 생성 요청
+- Ninject는 HomeController에 자신이 정보를 가지고 있는 IValueCalculator Interface에 대한 의존성을 선언하고 있다는 것을 알아낸다
+- Ninject는 LinqValueCalculator 클래스의 인스턴스를 생성하고 이를 이용해서 HomeController 클래스에 새로운 인스턴스를 생성
+- Ninject는 인스턴스를 사용자 지정 의존성 해결자에게 전달해주고 이를 다시 MVC 프레임워크에 반환해준다
+```
+- Binding과 함께 Parameter를 넘기는 방법
+
+   Property 설정
+   ```cs
+   kernel.Bind<IDiscountHelper>().To<DefaultDiscountHelper>().WithPropertyValue("DiscountSize",50M);
+   ```
+
+   Constructor 설정
+   ```cs
+   kernel.Bind<IDiscountHelper>().To<DefaultDiscountHelper>().WithConstructorArgument("DiscountSize",50M);
+   ```
+
+   "" 안에 있는 이름은 Property 이름이거나 생성자의 Parameter 이름이다.
+
+- 조건적 바인딩 사용하기
+
+   만약 같은 Interface가 2개 이상의 Class로 Binding 되어있다면 조건 Binding Method를 이용하여 선택할 수 있다.
+
+- 개체 범위 설정하기
+
+   Ninject가 생성해주는 개체들의 생명주기를 응용프로그램의 상황에 맞게 조정할 수 있도록 지원해주는 기능
+   만약 단일 인스턴스를 응용 프로그램 전체에서 공유하고 싶을 수도 있고, 또는 플랫폼이 수신한 각 HTTP 요청마 새로운 인스턴스를 생성하고 싶은 경우도 있을 수 있다.
+
+- 범위 설정 방법
+
+```
+InRequestScope()
+ : 요청마다 오직 하나의 클래스 인스턴스만 생성, 결과적으로 각 요청은 자신만의 개별적인 객체를 얻음
+
+InTransientScopte()
+: 범위를 지정하지 않는 상태와 동일하며 의존성을 해결할 때마다 매번 새로운 개체를 생성
+
+InSingletonScope()
+: 응용 프로그램 전체에 공유되는 단일 인스턴스
+
+InThreadScope()
+: 단일 인스턴스를 생성해서 단일 스레드에서 요청된 모든 개체들의 의존성을 해결
+```
+
+사용 예제
+```cs
+kernel.Bind<IValueCalculator>().To<LinqValueCalculator>().InRequestScope();
+```
+
+2. Unity
+
+#### 단위 테스트 프레임워크
+
+#### Mocking 도구
+
+Moq Library를 사용해야한다.
+
+- 독립적으로 동작할 수 없는 개체들을 테스트해야하는 경우 관심있는 클래스나 메서드에서만 테스트를 집중할 수 있어야한다.
+Mock 개체를 사용하면 관심있는 기능을 검사하는 일에만 집중할 수 있다.
+
+- 유료버전에 Fakes라는 기능이 있는데 이보다 Moq Package를 NuGet에서 Download 받는 것이 좋다.
+
+- 코드 전부를 작성한게 아닌, 일부만 작성
+
+```cs
+/* 예시 1*/
+
+// Arrange (시나리오 작성)
+Mock<IDiscountHelper> mock = new Mock<IDiscountHelper>();
+mock.Setup(m => m.ApplyDiscount(It.IsAny<decimal>())).Returns<decimal>(total=>total);
+var target = new LinqValueCalculator(mock.Object);
+
+// Act (작업 시도)
+var result = target.ValueProducts(products);
+
+// Assert (결과 검증)
+Assert.AreEqual(products.Sum(e=>e.Price),result);
+
+/* 예시 2*/
+// 만약 Mocking을 하고 싶은데 DI를 사용했다고 한다면
+// Ninject Resolver Class로 가서 아래의 로직을 작성한다
+// 그렇다면 어떤 코드의 변화도 없이 Mocking을 실행할 수 있다.
+Mock<IproductRepository> mock = new Mock<IproductRepository>();
+mock.Setup(m => m.Products).Returns(new List<Product>{
+  new Product {Name = "name1", Price = 100},
+  new Product {Name = "name2", Price = 200}
+  });
+
+kernel.Bind<IproductRepository>().ToConstant(mock.Object);
+```
+
+- 먼저 Setup 메서드를 호출해서 Mock 개체에 메서드를 추가한다.
+Moq 기본적으로 LINQ와 람다식을 이용해서 동작한다.
+Setup을 호출하면 Moq은 구현을 요청한 인터페이스에 접근할 수 있도록 해당 인터페이스를 전달한다.
+전달된 인터페이스를 이용해서 람다 식으로 구성하고자 하는 메서드를 선택할 수 있다.
+
+- It 클래스를 사용해서 관심을 갖고 있는 매개변수 값들을 Moq에 알려줘야한다.
+Mock으로 구성한 메서드를 호출했을 때 Moq이 반환할 결과를 지정할 수 있다.
+현재 Setup에서 결과값을 가공하지 않는 통과 메서드(Pass-Through)를 정의하고 있다.
+
+- mock.Object는 개체의 Object 속성 값을 읽어서 Mock 개체를 사용하는 것이다.
+
+- Moq은 정의된 순서의 역순으로 동작들을 평가하기 때문에 가장 마지막으로 호출된 Setup 메서드를 첫번재로 고려한다.
+따라서 Moq을 작성할 때에는 가장 일반적인 동작들은 먼저 작성하고 제한적인 동작들은 나중에 작성한다.
+
+- Mocking 예외 던지기
+
+```cs
+mock.Setup(m => m.ApplyDiscount(It.Is<decimal>(v=>v==0))).Throws<System.ArgumentOutOfRangeException>();
+```
+
+- 특정 범위의 값들을 위한 Mocking
+
+```cs
+mock.Setup(m => m.ApplyDiscount(It.IsInRange<decimal>(10,100,Range.Inclusive))).Returns<decimal>(total=>total-5);
+mock.Setup(m => m.ApplyDiscount(It.Is<decimal>(v => v>=10 && v<=100)));
+```
+
+** 잘 만들어진 단위 테스트는 간결하고 한가지 문제에만 집중해야한다
