@@ -7,11 +7,11 @@
 - 전송 방식
 ```
 GET : 링크 클릭시
-POST : @html.begin 시
+POST : &#64;html.begin 시
 ```
 - Data Annotation을 체크하기 위해선 Model Validation을 사용해야한다.
 
-- @Html.ValidationSummary()
+- &#64;Html.ValidationSummary()
 
  : 제출한 폼이 받아들여지지 않는 이유를 알려주는 정보 (Validation Error를 나타내줌)
 ValidationSummary가 있으면 폼이 다시 돌아오더라도 데이터는 유지된다.
@@ -152,9 +152,9 @@ await : async 메서드가 반환해주는 Task의 결과를 대기하는 한편
 
 ## Razor
 
--  @ model
+-  &#64; model
 
-@model 구문은 Razor 페이지의 상단에 위치하는데 실제로 html에서 사용할 때에는 @Model 으로 사용한다.
+&#64;model 구문은 Razor 페이지의 상단에 위치하는데 실제로 html에서 사용할 때에는 &#64;Model 으로 사용한다.
 
 넘길때 View(Model 이름) 으로 넘긴다!
 
@@ -163,8 +163,8 @@ await : async 메서드가 반환해주는 Task의 결과를 대기하는 한편
 - Razor Attribute
 
 ```html
-<div data-discount="@ViewBag.ApplyDiscount" data-express="@ViewBag.ExpressShip" data-supplier="@ViewBag.Supplier"/>
-<input type = "checkbox" checked = "@ViewBag.ApplyDiscount"/>
+<div data-discount="&#64;ViewBag.ApplyDiscount" data-express="&#64;ViewBag.ExpressShip" data-supplier="&#64;ViewBag.Supplier"/>
+<input type = "checkbox" checked = "&#64;ViewBag.ApplyDiscount"/>
 ```
 data- 로 시작하는 Attrivute를 뜻하는 data Attribute는 사용자 지정 Attribute 이다!!!!
 
@@ -173,16 +173,16 @@ data- 의 기능은 ViewBag의 개체 속성값이 null 인 경우 Razor가 알�
 checked 같은 Attribute들은 자신의 값 대신 존재 여부 자체를 통해 자신이 포함된 HTML 요소의 구성을 변경
 속성 값이 false 이거나 null 인 경우 HTML 요소에서 Attribute 자체를 완전히 제거
 
-- HTML 요소를 담고 있지 않은 일반적인 문자열을 뷰에 삽입해야하는 경우 `` @: text ``
+- HTML 요소를 담고 있지 않은 일반적인 문자열을 뷰에 삽입해야하는 경우 `` &#64;: text ``
 
-- @model 배열로 넘기기
+- &#64;model 배열로 넘기기
 
 ```html
-@model Razor.Models.Product[]
+&#64;model Razor.Models.Product[]
 
-@if (Model.Length > 0){
-  @foreach(Razor.Models.Product p in Model){
-    <td> @p.Name </td>
+&#64;if (Model.Length > 0){
+  &#64;foreach(Razor.Models.Product p in Model){
+    <td> &#64;p.Name </td>
   }
 }
 ```
@@ -190,12 +190,12 @@ checked 같은 Attribute들은 자신의 값 대신 존재 여부 자체를 통�
 - Razor.Models를 사용하면 불편함 즉 namespace를 지정해 주는 것이 필요! (깔끔~)
 
 ``` html
-@using Razor.Models
-@model Product[]
+&#64;using Razor.Models
+&#64;model Product[]
 
-@if (Model.Length > 0){
-  @foreach(Product p in Model){
-    <td> @p.Name </td>
+&#64;if (Model.Length > 0){
+  &#64;foreach(Product p in Model){
+    <td> &#64;p.Name </td>
   }
 }
 ```
@@ -203,7 +203,7 @@ checked 같은 Attribute들은 자신의 값 대신 존재 여부 자체를 통�
 - 가격을 정의할 때
 
 ```cs
-@p.Price.ToString("c")
+&#64;p.Price.ToString("c")
 ```
 
 ### MVC 필수 도구
@@ -349,3 +349,180 @@ mock.Setup(m => m.ApplyDiscount(It.Is<decimal>(v => v>=10 && v<=100)));
 ```
 
 ** 잘 만들어진 단위 테스트는 간결하고 한가지 문제에만 집중해야한다
+
+### MVC5 정리
+
+- App_Data
+
+ : SQL Server Express, SQLite 및 기타 파일 기반 저장소를 사용할 경우 XML파일이나 데이터베이스 같은 내부 데이터를 저장하는 위치
+IIS는 이 폴더의 내용을 외부로 서비스 하지 않는다
+
+- Views/Web.config
+
+ : 응용프로그램을 위한 구성파일이 아니고 View가 동작하는데 필요한 구성과 IIS에 의해서 뷰 파일 자체가 서비스 되지 않도록 제한하는데 필요한 구성 그리고 기본적으로 뷰에 임포트하는 네임스페이스에 대한 정보가 포함되어있다.
+
+- Global.asax
+
+ : 전역 ASP.NET 응용프로그램 클래스 , 코드 숨김 (code-behind) 클래스에는 라우팅 구성 정보가 등록되며, 응용프로그램이 초기화되거나 종료될 때 또는 처리되지 않은 예외가 발생했을 때 실행될 코드가 설정된다.
+
+- Web.config
+
+ : 응용 프로그램 구성을 위한 파일이다.
+
++) Convention over Configuration(CoC) : 컨트롤러와 뷰의 관계를 명시적으로 구성할 필요가 없이 명명규칙에 따라 파일의 이름을 지정하기만 하면 된다.
+
+- Debugger Mode
+
+Web.config에 가면
+```
+<system.web>
+    <compilation debug="true".../>
+```
+에서 정의해 놓는다. 이는 배포시에 무조건 False로 변경해줘야하는데, 프로젝트 구성을 Release 모드로 변경하면 자동으로 변경된다.
+
+### URL Routing
+
+- Route Config 파일을 작성할 때 주의해야할점
+
+위에서부터 우선순위를 두고 적용해 나간다.
+따라서 제약조건이 작은 것부터 위에 둬야 적용할 수 있다.
+
+- URL Test시 주의해야할점 : URL은 반드니 (~) 틸트 문자로 시작해야한다.
+
+- 가변적인 Routing을 지정하고 싶을 땐 앞에 에스터리스트(  `` * ``  )를 붙여야한다. : {controller}/{action}/{ `` *  `` catchAll}
+
+ex) /Customer/List/Delete/Perm
+Controller : Customer
+Action : List  
+catchAll : Delete/Perm
+
+-  Routing Option
+
+ex)
+```cs
+Route myRoute
+= routes.MapRoute("AddControllerRoute","Home/{action}/{id}/{*catchAll}",
+
+// 기본값 설정이 먼저 실행된다.
+new {controller= "Home", action="index", id = UrlParameter.Optional },
+
+// H로 시작하는 Controller만 실행 | 정규식을 이용해서 지정할 수 있다.
+new {controller = "^H.*", action="^Index$|^About$",
+
+// Get 형식만 받을 수 있음
+httpMethod = new HttpMethodConstraint("GET"),
+// httpMethod = new HttpMethodConstraint("GET", "POST")
+
+// 받은 값 제약조건
+
+// 한 개만 적용
+id = new RangeRouteConstraint(10,20),
+
+// 여러개 적용
+id = new CompoundRouteConstraint(new IRouteConstraint[] {
+  new AlphaRouteConstraint(),
+  new MinLengthRouteConstraint(6)
+  })
+},
+
+// Chrome에서만 접근 가능
+new {customConstraint = new UserAgentConstraint("Chrome") },
+
+// 아래의 namespace부터 찾은 이후 찾지 못하면 전체를 둘러본다 (Route를 먼저 찾는 우선순위를 준다)
+new[] {"URLsAndRoutes.AdditionalControllers"});
+
+// Route의 속성을 변화시키고 싶을 때 (현재는 다른 namespace에 대한 검색을 비활성화 시킴)
+myRoute.DataTokens["UseNamespaceFallback"] = false;
+```
+
+- Route Attribute 제약 조건
+
+```cs
+// id는 int 형식일 때만
+[Route("Users/Add/{user}/{id:int}")]
+
+[Route("Users/Add/{user}/{password:alpha:length(6)}")]
+
+// RoutePrefix가 적용되지 않음
+[Route("~/Test")]
+```
+
+### 고급 라우팅 기능
+
+```html
+<a href ="/Home/CustomVariable"> URL </a>
+```
+위와 같은 형식으로 지정하면 매우 귀찮고 불편하다
+
+```cs
+&#64;Html.ActionLink("This is an outgoing URL","CustomVariable");
+&#64;Html.ActionLink("This is an outgoing URL","CustomVariable",new{ id = "Hello" });
+&#64;Html.ActionLink("This is an outgoing URL","Index","Home");
+```
+위와 같이 실행될 Action Method 이름을 Mapping하면 URL이 변경되더라도 일일이 변경해 줄 필요가 없다
+
+<br/>
+
+```cs
+&#64;Html.ActionLink("This si an outgoing URL","Index","Home",null, new{
+  id = "myAnchorID",
+  &#64;class = "myCssClass"
+  })
+```
+위의 것을 a 태그로 바꾸면
+
+```html
+<a class="myCssClass" href="/" id="myAnchorId"/>
+```
+
+<br/>
+
+```cs
+&#64;Html.ActionLink("This is an outgoing URL","Index","Home",
+"https","myserver.mydomain.com","myFragmentName",
+new {id="MyId"},
+new {id="myAnchorID",&#64;class="myCssClass"})
+```
+위의 것을 a 태그로 바꾸면
+```html
+<a class="myCssClass" href="https://myserver.mydomain.com/Home/Index/MyId#myFragmentName" id="myAnchorID" class="myCssClass"/>
+```
+
+<br/>
+
+ActionLink 이외에도 URL을 만들어주는 것이 있음 (a태그 없이 URL만 생성)
+```cs
+&#64;Url.Action("Index","Home", new {id = "MyId"})
+```
+```html
+/Home/Index/MyId
+```
+
+<br/>
+
+RedirectToRoute를 지정
+
+```cs
+return RedirectToRoute(new {controller="Home",action="Index",id="MyId"});
+```
+
+<br/>
+
+Route 이름 지정 후 사용하기
+```cs
+// RouteConfig 파일에서 정의 혹은 Attribute로 정의해도 괜찮음
+route.MapRoute("MyOtherRoute","App/{action}",new {controller="Home"})
+
+// <a Length="8" href="/App/Index?Length=5">Click me </a>
+&#64;Html.RouteLink("Click me","MyOtherRoute","Index","Customer");
+```
+
+<br/>
+
+#### Segment 재사용
+
+```cs
+routes.MapRoute("MyRoute","{controller}/{action}/{color}/{page}");
+```
+라는 단일 라우트가 있고
+사용자가 ``/Catalog/List/Purple/123`` 이라...</decimal></decimal></decimal></decimal></IproductRepository></Product></IproductRepository></IproductRepository></decimal></decimal></IDiscountHelper></IDiscountHelper></LinqValueCalculator></IValueCalculator></DefaultDiscountHelper></IDiscountHelper></DefaultDiscountHelper></IDiscountHelper></HttpResponseMessage></Product></Product></T>
