@@ -111,6 +111,10 @@ Server에 Socket 통신을 구현하여 TCP/IP 통신을 하게 만들기 위해
 
 두 프로그램이 네트워크를 통해 서로 통신을 수행할 수 있도록 양족에서 생성되는 링크 단자입니다. 두 소켓이 연결되면 서로 다른 프로세스 끼리 데이터를 전달할 수 있습니다.
 
++) WebSocket과 Socket 통신의 차이
+WebSocket : Client와 Server 통신
+Socket : Server와 Server 통신
+
 #### Blocking mode (동기) / UnBlocking mode (비동기)
 
 Blocking mode는 데이터가 도착하지 않은 상태에서 데이터를 수신하고자 했을 때 데이터를 기다리는 것입니다.
