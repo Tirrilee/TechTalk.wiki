@@ -104,10 +104,6 @@ ServerToken : Cookie의 Token
 
 두 개의 값을 확인하여 [ASP.NET MVC에서 CSRF 방지](https://docs.microsoft.com/ko-kr/aspnet/web-api/overview/security/preventing-cross-site-request-forgery-csrf-attacks) 에서 사용되고 있는 방식을 구현한다.
 
-### Filter & Validation
-
-### Interception
-
 ## View
 
 View단은 거의 Ajax를 데이터를 가져온다
