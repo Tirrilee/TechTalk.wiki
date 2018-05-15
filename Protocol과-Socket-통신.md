@@ -32,7 +32,7 @@ OSI 7계층은 워낙 유명하기 때문에 Google에 한번 찾아보시길 �
 3. 목적지가 자신이면 다시 Transport Layer로 보내고 누락된게 있으면 다시 요청한다.
 4. 이후 Application Layer로 보낸다.
 5. Application Layer는 Web Server(IIS, Apache 등) 통신메시지를 HTTP Protocol에 준하여 검사를 하고 
-사용자가 요청한 웹페이지를 읽어들여 Transport 계층으로 보내며 다시 정반대의 순서를 거친다.
+   사용자가 요청한 웹페이지를 읽어들여 Transport 계층으로 보내며 다시 정반대의 순서를 거친다.
 6. 최종적으로 웹 브라우저는 웹페이지를 받아서 HTTP Protocol에 준하여 Rendering 작업을 거친 후 화면에 뿌려준다.
 ```
 ### 그렇다면  TCP, IP, UDP란?
