@@ -25,8 +25,9 @@
     - [왜 코틀린인가?](https://github.com/Tirrilee/TechTalk/wiki/%EC%99%9C-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B8%EA%B0%80%3F)
 ### Zoe
 - ASP.NET
-    - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
     - [프로 ASP.NET MVC5 메모](https://github.com/Tirrilee/TechTalk/wiki/%ED%94%84%EB%A1%9C-ASP.NET-MVC5-%EB%A9%94%EB%AA%A8)
+    - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
+    - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
 - Html
     - [잡다한 Html 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Html-%EC%A7%80%EC%8B%9D)
 - Javascript
