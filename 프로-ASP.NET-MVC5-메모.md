@@ -1272,3 +1272,258 @@ public class Customercontroller : Controller {
 }
 ```
 를 지정해주면 otherAction을 실행 시 SimpleMessage(Message="A") 의 Attribute 값은 실행하지 않는다!
+
+## Controller 확장성
+
+#### Controller의 실행방법
+
+```
+요청 > Routing > Controller Factory > Controller > Action Invoker > Action Method > 동작
+```
+
+- Controller Factory : 요청한 Controller의 Instance 생성
+- Action Invoker : 컨트롤러 클래스 내부에 정의되어 있는 Action Method를 찾아서 호출
+
+#### Action Invoker Customizing
+
+```cs
+public class CustomActionInvoker : IActionInvoker{
+  public bool InvokeAction(ControllerContext controllerContext, string actionName){
+    if(actionName == "Index"){
+      controllerContext.HttpContext.Response.Write("");
+      return true;
+    }
+    else{
+      return false;
+    }
+  }
+}
+```
+
+```cs
+public class ActionInvokerController: Controller {
+  public ActionInvokerController(){
+    this.ActionInvoker = new CustomActionInvoker();
+  }
+}
+```
+위와 같이 Action Invoker를 따로 생성하여 Customizing한 이후에 그것을 Controller 단에서 쓰는 예제이다.
+
+#### Action name Customizing
+
+```cs
+[ActionName("Enumerate")]
+public ViewResult List(){
+  return View();
+}
+```
+
+이면 Action의 이름을 Enumerate로 바꿀수있다.
+
+기존의 url은 Customer/List이지만 Customer/Enumerate로 동작하며 List url이 동작한 것과 같은 결과를 출력한다.
+
+#### NonAction
+
+액션 메서드로 인식 안함, 노출이 되면 안되지만 public이어야하는 특별한 상황에서 사용
+
+```cs
+[NonAction]
+public ViewResult List(){
+  return View();
+}
+```
+
+#### Action Method Customizing
+
+```cs
+public class LocalAttribute : ActionMethodSelectorAttribute{
+  public override bool IsValidForRequest(ControllerContext c, MethodInfo m){
+    return c.HttpContext.Request.IsLocal;
+  }
+}
+```
+
+```cs
+[Local]
+public ActionResult LocalIndex{
+  return View();
+}
+```
+
+#### Action Method 처리하는 방법
+
+1. Invoker는 Action Method 조건에 부합하는 Controller Method 목록을 가지고 처리를 시작한다.
+2. Invoker는 이름을 기반으로 대상 액션과 동일한 이름을 가지고 있거나 적절한 ActionName Attribute를 가진 메서드들만 목록에 유지한다.
+3. 호출자는 현재 요청에 대해서 false를 반환하는 Acton Method 선택자 Attribute를 갖는 모든 메서드를 배제한다.
+4. 선택자가 적용된 Action Method가 목록에 하나만 남아있다면 이 메서드가 사용된다. 하지만 선택자가 한개 이상이라면 식별 오류로 예외를 출력한다.
+5. 목록에 선택자가 적용된 액션 메서드가 존재하지 않는다면 선택자가 적용되지 않은 메서드들을 살펴본다. 만일 그러한 메서드가 하나만 존재한다면 호출되고 하나 이상 존재한다면 예외를 호출한다.
+
+### +) 404 Error 처리할때 좋을 듯!!!
+#### 알 수없는 Action 다루기
+
+Controller안에
+```cs
+protected override void HandleUnknownAction(string actionName){
+  Response.Write("");
+}
+```
+를 넣어놓으면 존재하지 않는 Action Method를 요청하면 오류 페이지가 뜬다
+
+#### Controller의 성능 향상 방법
+
+1. Controller에 Session을 끈다 (필요한 경우)
+
+기본적으로 Controller는 프로그래머들이 좀 더 편하게 작업할 수 있도록 요청에 걸쳐 데이터 값들을 저장하기 위해서 사용되는 세션 상태를 제공해준다. ASP.NET은 세션 상태를 단순화 하기 위해서 주어진 세션에 대해 한 번에 오직 하나의 질의만 처리해 클라이언트가 중복 요청을 보내오면 일단 큐에 놓여지고 순차적으로 처리된다.
+
+그러나 모든 Controller가 Session state 기능을 사용해야하는 것은 아니다. 따라서 이러한 기능을 피하고 성능을 향상시킬 수 있다.
+
+구현하기
+```cs
+public SessionStateBehavior GetControllerSessionBehavior(RequestContext requestContext, string controllerName){
+  switch(controllerName){
+    case "Home":
+      // 읽기 전용
+      return SessionStateBehavior.ReadOnly;
+    default:
+      // 기본 동작
+      return SessionStateBehavior.Default;
+  }
+}
+// 읽기 쓰기
+// SessionStateBehavior.Required
+```
+
+내장된 함수 사용하기
+```cs
+[SessionState(SessionStateBehavior.Disable)]
+public ActionResult Index(){
+  return View();
+}
+```
+2. Controller를 비동기로 만든다.
+
+ASP.NET은 클라이언트의 요청을 처리하기 위해 사용되는 .NET Thread Pool 즉 worker Thread Pool이 존재하며 각각의 Thread는 Worker Thread라고 부른다.
+
+요청이 전달되면 pool에서 작접자 스레드가 가져와지고 요청을 처리하기 위한 작업을 할당 받은 후 처리 후 다시 pool로 반환되어 새로운 요청을 위해 대기한다.
+
+하지만 모든 작업자 스레드가 다른 시스템이 끝나기를 기다리게 되는 상황을 직면할 수 있다.
+즉 서버는 한가한 반면, 응용프로그램은 죽기 일보 직전이 상태에 놓일 수 있다.
+
+비동기 컨트롤러
+```cs
+public async Task<ActionResult> Data(){
+
+  string data = await Task<string>.Factory.StartNew(() => {
+    return new RemoteService().GetRemoteData();
+  });
+
+  return View((object)data);
+}
+```
+
+```cs
+public class RemoteService{
+
+  public async Task<string> GetRemoteDataAsync(){
+
+  return await Task<string>.Factory.StartNew(()=>{
+    Thread.Sleep(2000);
+    return "";
+    });
+
+}
+```
+
+이렇게 하면 작업자가 GetRemoteDataSync를 끝낼때 까지 묶여 있지 않아도 원하는 결과를 얻을 수 있다.
+
+### View Engine Customizing
+
+Shared 폴더 변경하기
+
+> {0} : View <br/>
+{1} : Controller <br/>
+{2} : 영역
+
+```cs
+public class CustomLocationViewEngine:RazorViewEngine{
+  public CustomLocationViewEngine(){
+    ViewLocationFormats = new string{}{
+      "~/Views/{1}/{0}.cshtml","~/Views/Common/{0}.cshtml"
+    }
+  }
+}
+```
+```cs
+public void Application_Start(){
+  ViewEngines.Engines.Clear();
+  ViewEngines.Engines.Add(new CustomLocationViewEngine());
+}
+```
+
+### View 동적 데이터 보여주기
+
+#### Section
+section을 생성하고
+```cs
+@section Header{}
+@section Footer{}
+```
+
+Section을 Rendering한다
+```cs
+@RenderSection("Header");
+```
+
+##### Section이 정의되었는지 확인하는 방법
+
+1. if문
+```cs
+@if(IsSectionDefined("Footer")){
+  @RenderSection("Footer");
+}else{
+  //
+}
+```
+
+2.
+```cs
+@RenderSection("scripts",false);
+// 만약 없더라도 예외가 발생하지 않는다.
+```
+
+### Helper Method
+```cs
+//을 Model에서 설정하면 그 값은 Input text가 아닌 그냥 정적인 데이터 형식으로 보여짐
+[HiddenInput]
+
+// 얜 보이지도 않음
+[HiddenInput(DisplayValue=false)]
+```
+
+### Bundle
+
+CSS Script 파일을 한개로 묶음
+
+BundleConfig
+```cs
+bundle.Add(new ScriptBundle("~/bundles/clientfeaturessripts").
+Include("~/Scripts/jquery-{version}.js"));
+```
+
+Application_Start
+```cs
+BundleConfig.RegisterBundle(BundleTable.Bundles);
+```
+
+Web.config
+```cs
+<namespace>
+<add namespace ="bundle이 있는 곳의 namespace"/>
+</namespace>
+```
+
+cshtml
+```cs
+@Style.Render("~/Content/css");
+@Scripts.Render("~/bundle/clientfeaturessripts")
+```
