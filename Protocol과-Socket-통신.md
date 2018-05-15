@@ -69,7 +69,7 @@ TCP와는 다르게 테이터를 패킷으로 나누고 반대편에서 재조�
 - 1:1 통신 / 1:N 통신 (Broadcast, Multicast)
 - 데이터 경계 구분(유지) ("안녕""나는 재연이야" 라고 전송하면 "안녕" "나는 재연이야" 로 구분해서 수신)
 
-### 그렇다면 Connection Oriented와 Connectionless란?
+### Connection Oriented와 Connectionless
 
 Connection Oriented와 Connectionless는 그 자체의 의미보다는 TCP/UDP의 특징 중 하나라고 볼 수 있습니다.
 
