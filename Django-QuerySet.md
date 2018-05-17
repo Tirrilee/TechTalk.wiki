@@ -30,4 +30,11 @@ connection.queries[-1] # 쿼리 조회
 
 {'sql':'SELECT "..." FROM "...", 'time':'0.000'}
 ```
- 
+### QuerySet을 통한 **AND 조건 조회**
+- Chaining 
+```python
+queryset = ModelCls.objects.all()
+queryset = queryset.filter(조건필드1=조건값1, 조건필드2=조건값2)
+queryset = queryset.filter(조건필드3=조건값3)
+```
+> 조건필드 1~3 조건이 모두 AND로 지정
