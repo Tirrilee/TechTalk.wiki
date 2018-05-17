@@ -17,3 +17,13 @@
 - Common Web Application tools(일반적인 웹 어플리케이션 도구)
 - Other Core Functionalities(다른 핵심 기능들)
 - The Django open-source Project(Django 오픈 소스 프로젝트)
+
+## 개요
+
+### Django의 MTV
+
+<img src="https://raw.githubusercontent.com/wkddnjset/wkddnjset.github.io/master/_posts/images/2018-05/MTV.png" style="width: 200px; margin:auto;">
+
+### Django의 기본 구조
+
+<img src="https://raw.githubusercontent.com/wkddnjset/wkddnjset.github.io/master/_posts/images/2018-05/DjangoFlow.png" style="width: 500px; margin:auto;">
