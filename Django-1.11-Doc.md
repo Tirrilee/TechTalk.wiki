@@ -1,6 +1,6 @@
 ## Overview
 
-프레임워크에 기본이 되는 내용을 이해하기 위해서 Document를 읽어보고, 추가로 코드 분석을 하는 방식으로 Django를 파헤쳐보려고 한다.
+프레임워크에 기본이 되는 내용을 이해하기 위해서 [Document](https://docs.djangoproject.com/ko/1.11/)를 읽어보고, 추가로 코드 분석을 하는 방식으로 Django를 파헤쳐보려고 한다.
 
 ## 목차
 
