@@ -20,7 +20,7 @@ ModelCls.objects.create(title='New Title') # 특정 모델의 새 Row 저장
     - Post.objects.create()는 `"INSERT INTO ...;"` 와 같은 SQL을 생성
 - Chaining 지원 : QuerySet 수행 리턴값이 다시 QuerySet으로 사용
   
-Django Shell
+### Django Shell
 ```python
 Post.objects.all() # Post모델 전체 조회
 form django.db import connection # 실행된 SQL을 보기 위한 함수 import
