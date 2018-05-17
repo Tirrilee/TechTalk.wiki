@@ -86,7 +86,7 @@ DELETE FROM ModelCls;
 - 로직의 복잡도 : 중요
 - 프로그래밍 언어의 종류 : 대개는 미미
 
-### django-debug-toolbar
+### django-debug-toolbar(디버깅 라이브러리)
 - 현재 request/response에 대한 다양한 디버깅 정보를 보여줍니다.
 - **SQLPanel**을 통해 각 요청 처리 시에 발생한 SQL 내역 확인 가능 
 - 웹 서비스 성능과 직결 = 응답속도
