@@ -24,6 +24,13 @@
 
 <img src="https://raw.githubusercontent.com/wkddnjset/wkddnjset.github.io/master/_posts/images/2018-05/MTV.png" style="width: 200px; margin:auto;">
 
+- Model(모델)
+    - DB구조를 설정하는 컴포넌트로, ORM 방식을 사용하여 SQL문을 직접 사용하지 않고 파이썬 객체로 접근하기 때문에 실제 DB와 거의 완벽하게 분리된다.
+- View(뷰)
+    - 데이터를 입력받거나 표시하는 컴포넌트로, MVC 패턴에서 Contraller에 속한다.
+- Template(템플릿)
+    - 디자인 영역의 분리 및 재사용성을 높이기 위해, HTML 구조만을 따로 모아놓은 곳으로 `템플릿 태그`를 사용하여 데이터를 제어한다.
+
 ### Django의 기본 구조
 
 <img src="https://raw.githubusercontent.com/wkddnjset/wkddnjset.github.io/master/_posts/images/2018-05/DjangoFlow.png" style="width: 500px; margin:auto;">
