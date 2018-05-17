@@ -38,3 +38,13 @@ queryset = queryset.filter(조건필드1=조건값1, 조건필드2=조건값2) #
 queryset = queryset.filter(조건필드3=조건값3) # 조건필드 1,2에 조건필드 3 추가
 ```
 > 조건필드 1~3 조건이 모두 AND로 지정
+
+### OR조건 지정
+
+```python
+from django.db.models import Q
+
+queryset = ModelCls.objects.all()
+queryset.filter(Q(조건필드1=조건값1)|Q(조건필드2=조건값2)) # OR 조건
+queryset.filter(Q(조건필드1=조건값1)&Q(조건필드2=조건값2)) # AND 조건
+```
