@@ -59,7 +59,7 @@ class RateitjsWidget(forms.TextInput):
 
 ### rateitjs_number.html
 ```html
-{% include "djang/forms/widgets/input.html" %}
+{% include "django/forms/widgets/input.html" %}
 
 <div id="rateit_{{ widget.attrs.id }}" class="rateit" data-rateit-backingfld="#{{ widget.attrs.id }}"></div>
 ```
