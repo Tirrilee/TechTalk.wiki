@@ -67,8 +67,8 @@ class NaverMapPointWidget(forms.TextInput):
 <script type='text/javascript' src='https://openapi.map.naver.com/openapi/v3/maps.js?clientId={{ naver_client_id }}'></script>
 <style>
 #naver_map_point_{{ id }}{
-    width:{{ width }};
-    height:{{ height }};
+    width:{{ width }},
+    height:{{ height }}
 }
 </style>
 
