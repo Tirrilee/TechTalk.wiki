@@ -92,7 +92,6 @@ class NaverMapPointWidget(forms.TextInput):
         marker.setPosition(e.coord); // 해당 위치로 지도의 중심을 변경
         document.getElementById('{{ id }}').value = e.coord.lat()+','+e.coord.lng(); // 본 widget에 "위도, 경도" 값 입력
     });
-
 })();
 </script>
 ```
