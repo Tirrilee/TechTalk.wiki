@@ -1,6 +1,6 @@
 ## Overview
 
-Ask Django에서 공부한 내용을 정리하였습니다.
+Ask Django에서 Query 조회 부분을 공부한 내용을 정리하였습니다.
 
 ## Model Manager
 
@@ -47,4 +47,14 @@ from django.db.models import Q
 queryset = ModelCls.objects.all()
 queryset.filter(Q(조건필드1=조건값1)|Q(조건필드2=조건값2)) # OR 조건
 queryset.filter(Q(조건필드1=조건값1)&Q(조건필드2=조건값2)) # AND 조건
+```
+
+### 정렬 조건
+- 기본 정렬 설정
+```python
+class Post(models.Model):
+    # 필드 정의
+    class Meta:
+        ordering = ['id']
+      # ordering = ['id', 'name'..] 이렇게 조건을 추가할 수 있지만 쿼리 성능 문제상 많은 조건은 피하자
 ```
