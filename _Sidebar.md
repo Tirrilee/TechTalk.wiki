@@ -29,19 +29,25 @@
     - [Python 블록체인 구조 만들기](https://github.com/Tirrilee/TechTalk/wiki/%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%9C%BC%EB%A1%9C-%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8-%EA%B5%AC%EC%A1%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - 잡다한 개발
     - [왜 코틀린인가?](https://github.com/Tirrilee/TechTalk/wiki/%EC%99%9C-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B8%EA%B0%80%3F)
+
+
 ### Zoe
-- ASP.NET
+
+* ASP.NET
     - [프로 ASP.NET MVC5 메모](https://github.com/Tirrilee/TechTalk/wiki/%ED%94%84%EB%A1%9C-ASP.NET-MVC5-%EB%A9%94%EB%AA%A8)
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
-- Html
+
+* Html
     - [잡다한 Html 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Html-%EC%A7%80%EC%8B%9D)
 - Javascript
     - [잡다한 Javascript 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Javascript-%EC%A7%80%EC%8B%9D)
     - [이미지 관련 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A0%A8-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
-- 기술 블로그
+
+* 기술 블로그
     - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
     - [WebSite 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
+    - [Clean Code](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code-(%EB%B6%80%EC%A0%9C-:-%EA%B9%94%EB%81%94%ED%95%98%EA%B2%8C-%EC%BD%94%EB%94%A9%ED%95%98%EA%B8%B0!))
 
 ### Gini
 
