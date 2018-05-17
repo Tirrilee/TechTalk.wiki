@@ -9,7 +9,7 @@ Ask Django에서 공부한 내용을 정리하였습니다.
 
 ```python
 ModelCls.objects.all() # 특정 모델의 전체 데이터 조회
-ModelCls.objects.all().order_by('id)[:10] # 특정 모델의 10개 데이터를 id를 기준으로 정렬하여 조회
+ModelCls.objects.all().order_by('id')[:10] # 특정 모델의 10개 데이터를 id를 기준으로 정렬하여 조회
 ModelCls.objects.create(title='New Title') # 특정 모델의 새 Row 저장
 ```
 ## QuerySet
