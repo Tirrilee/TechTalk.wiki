@@ -1,6 +1,6 @@
 ## Overview
 
-Ask Django에서 Query 추가 부분을 공부한 내용을 정리하였습니다.
+Ask Django에서 Query 추가/수정/삭제 부분을 공부한 내용을 정리하였습니다.
 
 ## 데이터 생성하기(Create)
 
