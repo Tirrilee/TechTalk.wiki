@@ -25,7 +25,9 @@ Django Shell
 Post.objects.all() # Post모델 전체 조회
 form django.db import connection # 실행된 SQL을 보기 위한 함수 import
 connection.queries[-1] # 쿼리 조회
+
 #################### 결과 값 #####################
+
 {'sql':'SELECT "..." FROM "...", 'time':'0.000'}
 ```
  
