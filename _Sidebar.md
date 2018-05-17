@@ -3,6 +3,7 @@
     - [Overview](https://github.com/Tirrilee/TechTalk/wiki/Overview)
     - [Django QuerySet-1](https://github.com/Tirrilee/TechTalk/wiki/Django-QuerySet-1)
     - [Django QuerySet-2](https://github.com/Tirrilee/TechTalk/wiki/Django-QuerySet-2)
+    - [Naver Map Widget](https://github.com/Tirrilee/TechTalk/wiki/Naver-Map-Widget)
 - Django 사용하기
     - [FBV와 CBV의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
     - [FBV와 CBV의 이해](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%9D%B4%ED%95%B4)
