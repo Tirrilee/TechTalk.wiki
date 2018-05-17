@@ -1,0 +1,23 @@
+## Overview
+
+Ask Django에서 공부한 내용을 정리하였습니다.
+
+## Model Manager
+
+- 데이터베이스 질의 인터페이스를 제공
+- 디폴트 Manager로서 **ModelCls.objects**가 제공 
+
+```python
+ModelCls.objects.all() # 특정 모델의 전체 데이터 조회
+ModelCls.objects.all().order_by('id)[:10] # 특정 모델의 10개 데이터를 id를 기준으로 정렬하여 조회
+ModelCls.objects.create(title='New Title') # 특정 모델의 새 Row 저장
+```
+## QuerySet
+
+- Django에서 SQL을 생성해주는 인터페이스
+- Model Manger를 통해, 해당 Model에 대한 QuerySet을 획득
+    - Post.objects.all()는 `"SELECT * FROM post;"`와 같은 SQL을 생성
+    - Post.objects.create()는 `"INSERT INTO ...;"` 와 같은 SQL을 생성
+- Chaining 지원 : QuerySet 수행 리턴값이 다시 QuerySet으로 사용
+  
+ 
