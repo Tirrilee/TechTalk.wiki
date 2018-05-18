@@ -36,6 +36,7 @@
 
 * ASP.NET
     - [프로 ASP.NET MVC5 메모](https://github.com/Tirrilee/TechTalk/wiki/%ED%94%84%EB%A1%9C-ASP.NET-MVC5-%EB%A9%94%EB%AA%A8)
+    - [잡다한 .NET 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-.NET-%EC%A7%80%EC%8B%9D)
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
 
@@ -49,6 +50,6 @@
     - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
     - [WebSite 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
     - [Clean Code (부제 : 깔끔하게 코딩하기!)](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code-(%EB%B6%80%EC%A0%9C-:-%EA%B9%94%EB%81%94%ED%95%98%EA%B2%8C-%EC%BD%94%EB%94%A9%ED%95%98%EA%B8%B0!))
-
+  
 ### Gini
 
