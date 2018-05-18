@@ -136,8 +136,8 @@ $(function() {
     if ( ajax_url.length > 0 ){
         options['ajax'] = {
         'url': ajax_url,
-        'dataType : 'json',
-        };
+        'dataType' : 'json',
+        }
     }
     $('#{{ widget.attrs.id }}').select2(options);
 });
