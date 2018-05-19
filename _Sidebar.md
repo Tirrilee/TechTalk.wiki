@@ -30,6 +30,7 @@
     - [Python 블록체인 구조 만들기](https://github.com/Tirrilee/TechTalk/wiki/%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%9C%BC%EB%A1%9C-%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8-%EA%B5%AC%EC%A1%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - 잡다한 개발
     - [왜 코틀린인가?](https://github.com/Tirrilee/TechTalk/wiki/%EC%99%9C-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B8%EA%B0%80%3F)
+    - [Front 라이브러리](https://github.com/Tirrilee/TechTalk/wiki/Front-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC)
 
 
 ### Zoe
