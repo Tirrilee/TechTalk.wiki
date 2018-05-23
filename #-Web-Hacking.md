@@ -107,7 +107,7 @@ JWT : Json WebToken의 약자이며 Authentication Header내에 사용되는 Tok
 JWT를 Bearer Token이라고 부르기도 한다.
 
 1. Header : 토큰 타입과 암호화 방법을 보관
-2. Payload : user ingormation 상품 정보 등 정보를 넣을 수 있다.
+2. Payload : user information, 상품 정보 등 정보를 넣을 수 있다.
 3. Signatuer : Header, Payload, Secret Key의 조합. Secret key는 서버에 안전하게 보관되어야 한다.
 
 +) Stateless 상태
