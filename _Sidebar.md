@@ -48,7 +48,7 @@
 
 * 기술 블로그 & ETC
     - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
-    - [Clean Code (부제 : 깔끔하게 코딩하기!)](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code-(%EB%B6%80%EC%A0%9C-:-%EA%B9%94%EB%81%94%ED%95%98%EA%B2%8C-%EC%BD%94%EB%94%A9%ED%95%98%EA%B8%B0!))
+    - [Clean Code](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code)
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
 
