@@ -186,7 +186,7 @@ Action 처리 후 실행부
 - Util
   - 공통 함수 정의 (기본적인 함수 ex)Convert, Byte 등)
 
-- ModelVerification [Model Validation](https://docs.microsoft.com/ko-kr/aspnet/core/mvc/models/validation?view=aspnetcore-2.0)
+- ModelVerification ([Model Validation](https://docs.microsoft.com/ko-kr/aspnet/core/mvc/models/validation?view=aspnetcore-2.0))
 
 - Ajax 공통 파일
 
