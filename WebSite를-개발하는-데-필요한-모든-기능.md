@@ -147,7 +147,7 @@ Action 처리 후 실행부
 
 <br/>
 
-### ModelVaerification
+### ModelVerification
 
 1. ModelState 값 가져오기
 2. ModelState가 IsValid 값인지 확인
