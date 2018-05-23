@@ -97,6 +97,7 @@ img의 경우 필터링 하지 않아 나무위키의 경우  `` <img src="https
 #### 방어!
 
 ClientToken과 Server Token을 확인한다
+웹브라우저의 Same Origin 정책으로 인해 자바스크립트에서 타 도메인의 쿠키 값을 확인/수정하지 못한다는 것을 이용해서 쿠키 값과 서버의 값이 다르면 인증되지 않았다는 것을 검증할 수 있다
 
 ```
 ClientToken : 요청의 Header Token 값
