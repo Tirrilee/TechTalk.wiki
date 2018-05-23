@@ -1,6 +1,8 @@
 # Web Hacking
 
-#### CORS - Cross Origin Resource Sharing
+## CSRF
+
+### CORS - Cross Origin Resource Sharing
 
 - Cors란?
 
@@ -77,36 +79,7 @@ Access-Control-Allow-Origin: http://myclient.azurewebsites.net
 
 <br/>
 
-#### Authentication, Authorization 구현
-
-- Authentication
-
-: 시스템 접근 시 등록된 사용자 인지 여부 확인
-
-- Authorization
-
-: 접근 후 인증된 사용자에게 권한 부여
-: 권한에 따라 사용할 수 있는 기능이 제한
-
-1. 사용하는 방식은 여러가지 인데 C# 에서 지원해주는 역할 관리 방식을 사용할 수 있다. [roleManager 사용 방법](https://msdn.microsoft.com/ko-kr/library/5k850zwb(v=vs.100).aspx)
-
-2. 혹은 DB에서 관리자를 저장해놓고 불러와서 사용할 수도있다.
-
-+) shouldLockout 이란? ([shouldLockout 참고 자료](https://code.msdn.microsoft.com/ASPNET-MVC-5-Security-And-44cbdb97))
-
-만약 이 flag가 true로 설정되어있다면 몇 번의 로그인을 실패하면 locked out이 된다.
-
-만약 비밀번호가 맞으면  2FA(2단계 인증 솔루션)으로 가게되고 (만약 존재한다면)
-실패하면 사용자 레코드의 failed log-ins의 값이 증가한다.
-
-```cs
-var signInManager = new SignInManager(userManager, authenticationManager);
-var signInStatus = await signInManager.PasswordSignInAsync(username, password, isPersistent, shouldLockout);
-```
-
-<br/>
-
-#### Token
+### Token
 
 일단 Authentication token을 발행하는 방법은 은 크게 2가지가 있다.
 바로 Cookie-based와 Token-based 방법이다.
@@ -147,7 +120,7 @@ JWT를 Bearer Token이라고 부르기도 한다.
 
 <br/>
 
-#### ValidateAntiForgeryToken
+### ValidateAntiForgeryToken
 
 CSRF에 대한 설명은 [웹사이트 기능 구현 로직 분석](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)에 나와있다!
 
@@ -155,7 +128,7 @@ CSRF에 대한 설명은 [웹사이트 기능 구현 로직 분석](https://gith
 
 <br/>
 
-##### Multiple Apps hosted at one Domain
+### Multiple Apps hosted at one Domain
 
 여러개의 app이 한개의 도메인에 묶여있는 경우에 특히 session hijacking, login CSRF 그리고 다른 공격에 취약하다.
 비록 다른 이름일지라도 같은 도메인에 묶여 있다면
@@ -168,7 +141,7 @@ CSRF에 대한 설명은 [웹사이트 기능 구현 로직 분석](https://gith
 
  <br/>
 
-##### 방어 방법 ([참고](https://github.com/pillarjs/understanding-csrf/pull/10/files?short_path=2c41220))
+### 방어 방법 ([참고](https://github.com/pillarjs/understanding-csrf/pull/10/files?short_path=2c41220))
 
 >  JSON API만 사용
 
@@ -237,7 +210,7 @@ form 이 제출될때마다 무조건 부여가되는 방식으로 동작해
 
 <br/>
 
-#### Refresh token after authentication
+### Refresh token after authentication
 
 예전에는 hidden에 token을 넣어서 보내곤 했는데, 현재는 프로그램이 실행될때마다 만들어진다.
 만약 Cookie에있는 정보를 요청을 보낼때마다 보낸다면,  CSRF가 문제가 될수 있다. 만약 local storage가 사용된다면, CSRF의 공격이 더 어려워 질 수 있는데 매 요청마다 서버에 token을 자동으로 보내지 않기 때문이다. 따라서 local storage에 저장하고 AntiForgeryToken이 필요한 요청에서만 보내는 것이 더 안전하다.
