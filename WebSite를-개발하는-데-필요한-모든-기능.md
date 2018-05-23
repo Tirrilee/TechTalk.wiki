@@ -24,7 +24,7 @@
 
 ### Unity
 
-- Interceptor
+- [Interceptor](https://docs.microsoft.com/en-us/previous-versions/msp-n-p/dn178466(v=pandp.30))
 - Register Type
 
 <br/>
@@ -147,7 +147,7 @@ Action 처리 후 실행부
 
 <br/>
 
-### ModelVerification
+### ModelVaerification
 
 1. ModelState 값 가져오기
 2. ModelState가 IsValid 값인지 확인
