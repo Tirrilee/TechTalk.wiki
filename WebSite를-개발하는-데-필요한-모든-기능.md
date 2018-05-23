@@ -24,7 +24,7 @@
 
 ### Unity
 
-- [Interceptor](https://docs.microsoft.com/en-us/previous-versions/msp-n-p/dn178466(v=pandp.30))
+- Interceptor
 - Register Type
 
 <br/>
@@ -182,7 +182,7 @@ Action 처리 후 실행부
   - 사용자 타입별로
   - 메뉴 별로
   - 사용자 권한 별로
-
+  - Date Type ("yyyyMM","yyyyMMdd" 등)
 - Util
   - 공통 함수 정의 (기본적인 함수 ex)Convert, Byte 등)
 
@@ -192,11 +192,70 @@ Action 처리 후 실행부
 
 <br/>
 
-#### 필수
+## Database
 
-- Clean Code를 위해 Naming 정책
-- 주석 (Copyright)
-- summary
+#### Account
+- Account Id
+- ID
+- Password : 암호화
+- SecurityCode
+- LastLoginDate
+- LastLogin Ip
+- PWD Update date
+- UserFlag
+- Register Date
+- Update Date
+
+#### Admin
+- AdminNo
+- Account No
+- GradeNo
+- Name
+- PhoneNo
+- Email
+- UserFlag- RegisterDate
+- UpdateDate
+
+#### LoginSession
+- SessionKey
+- AccountNo
+- IP Address
+- Login date
+- Access date
+
+#### LoginFailHistory
+- SequenceNo
+- TryDate
+- AccountNo
+- ID
+- TryCount
+- IPAddress
+- ErrorCode
+- ErrorMessage
+- RegisterDate
+
+#### SiteMenuAccessLog
+- SequenceNo
+- MenuNo
+- SiteTypeCode
+- MenuPath
+- MethodName
+- LogDesc
+- LogYMD
+- LogHash
+- RegisterDate
+
+#### Site Menu
+- MenuNo
+- MenuGroupNo
+- MenuName
+- MenuDesc
+- MenuSortNo
+- MenuPath
+- MenuSegment
+- UserFlag
+- RegisterDate
+- UpdateDate
 
 <br/>
 
@@ -236,3 +295,18 @@ Action 처리 후 실행부
 }
 ```
 - `` @Html.AntiForgeryToken()`` 를 넣어 CSRF 방지
+
+
+<br/>
+
+#### 필수
+
+- Clean Code를 위해 Naming 정책
+- 주석 (Copyright)
+- summary
+- 공통적인 기능을 가진 것은 최소화
+- 공통적으로 쓰이는 부분은 묶어서
+- 기능을 최소한으로 쪼개서
+- sudo code를 짰을 때 그 sudo code처럼 실행되도록
+- Interface는 구현할 때 확장성을 생각하고 구현해야한다.
+- 주석을 달지 않아도 될만큼의 Naming
