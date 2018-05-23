@@ -4,8 +4,6 @@
 
 ### CORS - Cross Origin Resource Sharing
 
-- Cors란?
-
 CORS란 Cross Origin Resource Sharing의 줄입말로 Cross-Site HTTP Request를 가능하게 하는 표준 규약이다.
 다른 도메인으로부터 리소스가 필요한 경우 사용한다.
 기존에는 XMLHttpRequest는 보안상의 이유로 자신과 동일한 도메인으로만 HTTP요청을 보내도록 제한하기 때문에 Cross Domain을 하려면 아래의 과정을 진행해야한다.
