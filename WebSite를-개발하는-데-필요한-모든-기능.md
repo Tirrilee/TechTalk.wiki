@@ -18,7 +18,7 @@
 
 ## BackEnd
 
-공통적으로 필요한 기능들과 자세하게 구현되어있는 것들에 대한 설명을 적어놓았습니다.
+공통적으로 필요한 기능들과 자세하게 구현되어있는 것들은 그것들에 대한 설명을 적어놓았습니다.
 
 ### BaseController
 
@@ -27,14 +27,14 @@ BascController를 상속 받으면 BaseController를 자식 Class가 실행되�
 
 #### Authorize Filter
 
-> OnAuthorization
+##### OnAuthorization
 
 1. Ajax요청과 Page 요청은 Error Page가 다르기 때문에 에러를 다르게 설정
 
 - Ajax 요청 오류 : 인증 실패 상태값 설정
 - Page 요청 오류 : 오류 페이지로 Redirect
 
-**오류가 나면**
+> 오류가 나면
 
 1. 오류가 나면 세션 삭제
 
@@ -44,9 +44,9 @@ BascController를 상속 받으면 BaseController를 자식 Class가 실행되�
 
 2. 1번과 2번 과정 오류 시 Log저장
 
-> AuthorizeCore
+##### AuthorizeCore
 
-**정상 실행 시**
+> 정상 실행 시
 
 1. Cookie에 저장된 Session 정보를 조회 (Cookie에는 암호화가 되어 있음)
 2. Session Key 값 복호화
@@ -55,12 +55,12 @@ BascController를 상속 받으면 BaseController를 자식 Class가 실행되�
 5. 관리자 정보 생성
 6. 기존의 Session 정보 삭제 & 새로운 로그인 정보 Session 저장
 
-**오류가 나면**
+> 오류가 나면
 
 1. 정상 실행 과정 오류시 Log 저장
 2. 중간에 오류가 날 경우 string에서 이유를 저장
 
-> ExecuteResult
+##### ExecuteResult
 
 로그인 페이지로 영구 Redirection 수행
 
@@ -69,7 +69,7 @@ BascController를 상속 받으면 BaseController를 자식 Class가 실행되�
 
 #### Logging Filter
 
-> OnActionExecuted
+##### OnActionExecuted
 
 Action Log를 처리하는 기능
 
@@ -82,7 +82,7 @@ Action Log를 처리하는 기능
 
 #### ExceptionHandle Filter
 
-> OnException
+##### OnException
 
 1. 어느 Controller와 Method에서 가져왔는지 분석
   - Ajax 요청일 경우 오류 Json Return
@@ -94,7 +94,7 @@ Action Log를 처리하는 기능
 1. AntiClickJackCss, AntiClickJackScript를 가져옴
 (누를 것들 혹은 누르지 않을 것들을 미리 정의 )
 
-> OnActionExecuting
+##### OnActionExecuting
 
 Action 처리 전 실행부
 
@@ -102,17 +102,17 @@ Action 처리 전 실행부
    - Session 정보 가져옴
    - Ajax가 아니면 Page에서 Menu도 설정해줘야하기 때문에 Menu 재설정
 
-> OnActionExecuted
+##### OnActionExecuted
 
 Action 처리 후 실행부
 
 ### LoginController
 
-> Index
+##### Index
 
 1. 이미 로그인이 된 경우 Main으로 Redirect : Session이 Null이 아닐때
 
-> RequestLogin
+##### RequestLogin
 
 1. 이용자 정보 조회 : DB에서 정보를 얻고 정보가 맞는지 확인
 2. Cookie 생성
