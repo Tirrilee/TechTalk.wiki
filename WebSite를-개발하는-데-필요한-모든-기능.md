@@ -33,6 +33,7 @@
 
 BaseController에서는 Authorize, Log, Exception Handler를 구현합니다.
 BascController를 상속 받으면 BaseController를 자식 Class가 실행되기 전에 실행되면서 아래의 Filter를 실행시킵니다.
+Filter Attribute를 사용할 때에는 Attribute의 정확한 종류를 알아야합니다.
 
 <br/>
 
