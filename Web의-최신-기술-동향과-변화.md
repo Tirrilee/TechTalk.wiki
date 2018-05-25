@@ -1,5 +1,7 @@
 # Web의 최신 기술 동향과 변화
- 
+
+### WebApp
+
 현재는 Mobile 또한 웹 기반 형식으로 변화하고 있다.
 
 ex) ofo, flowers(50% more customer), Globo(40% increase), starbucks (shared codebase across mobile and desktop)
