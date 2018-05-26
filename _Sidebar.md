@@ -52,6 +52,7 @@
     - [Clean Code](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code)
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
+    - [토스의 백엔드는 어떻게 자동화되는가](https://github.com/Tirrilee/TechTalk/wiki/%ED%86%A0%EC%8A%A4%EC%9D%98-%EB%B0%B1%EC%97%94%EB%93%9C%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%8F%99%ED%99%94%EA%B0%80-%EB%90%98%EB%8A%94%EA%B0%80)
 
 * WebSite 개발
     - [WebSite에 필요한 모든 기능 - 1](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
