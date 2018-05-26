@@ -17,6 +17,7 @@
     - [Django 배포](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC)
     
 - Python
+    - [디자인 패턴](https://github.com/Tirrilee/TechTalk/wiki/%EB%94%94%EC%9E%90%EC%9D%B8-%ED%8C%A8%ED%84%B4)
     - [클래스 상속](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D)
     - [MRO](https://github.com/Tirrilee/TechTalk/wiki/MRO)
     - [접근 지정 및 Property](https://github.com/Tirrilee/TechTalk/wiki/%EC%A0%91%EA%B7%BC%EC%A7%80%EC%A0%95-%EB%B0%8F-Property)
