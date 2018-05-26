@@ -29,7 +29,7 @@ if __name__ == "__main__":
 > @메서드_이름.setter # 다음의 메서드 이름으로 설정가능
 
 ### 예시
-```pyton
+```python
 class Car:
     def __init__(self):
         self._price = 0
