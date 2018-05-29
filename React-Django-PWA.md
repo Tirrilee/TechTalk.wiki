@@ -1,4 +1,4 @@
-[유튜브 강의](https://www.youtube.com/watch?v=rAx2x6CSnws&vl=en)
+[유튜브 강의](https://www.youtube.com/watch?v=rAx2x6CSnws&vl=en)<br>
 [React+Django PWA](https://github.com/milooy/react-django-pwa-kit)
 # PWA 구현 방식
 - [IndexedDB](https://developer.mozilla.org/ko/docs/IndexedDB)를 사용하여 클라이언트단에 데이터를 저장한다.
