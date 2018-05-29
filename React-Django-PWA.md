@@ -1,4 +1,9 @@
 [React+Django PWA](https://github.com/milooy/react-django-pwa-kit)
+# PWA 구현 방식
+- [IndexedDB](https://developer.mozilla.org/ko/docs/IndexedDB)를 사용하여 클라이언트단에 데이터를 저장한다.
+- [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/?hl=ko)의 Cache API 기능을 활용해 html, css, js 등 소스들을 저장한다.
+
+> 위 두개의 기능을 활용해서 PWA을 구현한다... 개꿀..
 
 # 파일 구조
 
@@ -32,9 +37,9 @@ Project
 
 ## React (Frontend)
 ```bash
-Project                                # 아래 상세 설명..
-├── blogfront                          # 아래 상세 설명..
-│   ├── build                          # 아래 상세 설명..
+Project                               
+├── blogfront                          # React Project 폴더
+│   ├── build                          # npm run build 하면 나오는 폴더(Django Templates Url로 설정)
 │   ├── config                         # 아래 상세 설명..
 │   ├── public                         # 아래 상세 설명..
 │   ├── scripts                        # 아래 상세 설명..
