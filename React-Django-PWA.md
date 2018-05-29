@@ -32,15 +32,15 @@ Project
 
 ## React (Frontend)
 ```bash
-Project
-├── blogfront
-│   ├── build
-│   ├── config
-│   ├── public
-│   ├── scripts
-│   ├── src
-│   └── index.html
-├── package-lock.json
-├── package.json
-└── yarn.lock
+Project                                # 아래 상세 설명..
+├── blogfront                          # 아래 상세 설명..
+│   ├── build                          # 아래 상세 설명..
+│   ├── config                         # 아래 상세 설명..
+│   ├── public                         # 아래 상세 설명..
+│   ├── scripts                        # 아래 상세 설명..
+│   ├── src                            # 아래 상세 설명..
+│   └── index.html                     # 아래 상세 설명..
+├── package-lock.json                  # 아래 상세 설명..
+├── package.json                       # 아래 상세 설명..
+└── yarn.lock                          # 아래 상세 설명..
 ```
