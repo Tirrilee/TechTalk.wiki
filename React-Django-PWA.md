@@ -15,72 +15,32 @@ Project
 │   │   └── serializers.py             # api의 데이터 형태를 지정하는 파일 (Json)
 │   │   └── urls.py                    # api의 url 경로를 지정하는 파일
 │   │   └── views.py                   # api의 데이터, 구조, 기능을 클래스로 나타내는 파일
-│   └── admin.py
-│   └── admin.py
-│   └── admin.py
-│   └── admin.py
-│   └── admin.py
-│   └── admin.py
-├── static
-│   ├── App.test.js
-│   ├── actions
-│   │   └── index.js
-│   ├── components
-│   │   ├── App.js
-│   │   ├── Home.js
-│   │   └── Moim.js
-│   ├── containers
-│   │   └── MoimList.js
-│   ├── index.css
-│   ├── index.js
-│   ├── logo.svg
-│   ├── reducers
-│   │   ├── index.js
-│   │   └── reducer_lists.js
-│   ├── registerServiceWorker.js
-│   ├── static
-│   │   └── styles
-│   │       └── App.less
-│   └── store
-│       ├── configureStore.dev.js
-│       ├── configureStore.js
-│       └── configureStore.prod.js
+│   └── admin.py                       # 관리자 페이지에 보여줄 테이블을 설정하는 파일
+│   └── apps.py                        #
+│   └── models.py                      # 모델 테이블을 정의하는 파일
+│   └── tests.py                       #
+│   └── views.py                       #
+├── static                             # Django의 스타일 및 자바스크립트를 모아둔 파일
+│   ├── admin                          # 관리자페이지에 대한 스타일 및 자바스크립트
+│   │   └── ...
+│   └── rest_frameworkn                # DRF에 대한 스타일 및 자바스크립트
+│       └── ...
 └── manage.py                          # Django 실행파일
 └── requirements.txt                   # 사용된 Python 라이브러리
-└── blogfront                          # React 쪽
+└── blogfront                          # 아래 상세 설명..
 ```
 
+## React (Frontend)
 ```bash
-app
-├── README.md
-├── package.json
-├── node_modules
-├── public
-│   ├── favicon.ico
+Project
+├── blogfront
+│   ├── build
+│   ├── config
+│   ├── public
+│   ├── scripts
+│   ├── src
 │   └── index.html
-├── src
-│   ├── App.test.js
-│   ├── actions
-│   │   └── index.js
-│   ├── components
-│   │   ├── App.js
-│   │   ├── Home.js
-│   │   └── Moim.js
-│   ├── containers
-│   │   └── MoimList.js
-│   ├── index.css
-│   ├── index.js
-│   ├── logo.svg
-│   ├── reducers
-│   │   ├── index.js
-│   │   └── reducer_lists.js
-│   ├── registerServiceWorker.js
-│   ├── static
-│   │   └── styles
-│   │       └── App.less
-│   └── store
-│       ├── configureStore.dev.js
-│       ├── configureStore.js
-│       └── configureStore.prod.js
+├── package-lock.json
+├── package.json
 └── yarn.lock
 ```
