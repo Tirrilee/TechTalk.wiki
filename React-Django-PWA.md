@@ -38,14 +38,14 @@ Project
 ## React (Frontend)
 ```bash
 Project                               
-├── blogfront                          # React Project 폴더
-│   ├── build                          # npm run build 하면 나오는 폴더(Django Templates Url로 설정)
-│   ├── config                         # 아래 상세 설명..
-│   ├── public                         # 아래 상세 설명..
-│   ├── scripts                        # 아래 상세 설명..
-│   ├── src                            # 아래 상세 설명..
-│   └── index.html                     # 아래 상세 설명..
-├── package-lock.json                  # 아래 상세 설명..
-├── package.json                       # 아래 상세 설명..
-└── yarn.lock                          # 아래 상세 설명..
+├── blogfront             # React Project 폴더
+│   ├── build             # npm run build 하면 나오는 폴더(Django Templates Url로 설정)
+│   ├── config            # 아래 상세 설명..
+│   ├── public            # 아래 상세 설명..
+│   ├── scripts           # 아래 상세 설명..
+│   ├── src               # 아래 상세 설명..
+│   └── index.html        # 아래 상세 설명..
+├── package-lock.json     # 아래 상세 설명..
+├── package.json          # 아래 상세 설명..
+└── yarn.lock             # 아래 상세 설명..
 ```
