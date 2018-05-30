@@ -57,10 +57,12 @@
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
     - [토스의 백엔드는 어떻게 자동화되는가](https://github.com/Tirrilee/TechTalk/wiki/%ED%86%A0%EC%8A%A4%EC%9D%98-%EB%B0%B1%EC%97%94%EB%93%9C%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%8F%99%ED%99%94%EA%B0%80-%EB%90%98%EB%8A%94%EA%B0%80)
+    - [좋은 개발자란?](https://github.com/Tirrilee/TechTalk/wiki/%EC%A2%8B%EC%9D%80-%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%9E%80)
 
 * WebSite 개발
     - [WebSite에 필요한 모든 기능 - 1](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
     - [WebSite에 필요한 모든 기능 - 2](https://github.com/Tirrilee/TechTalk/wiki/WebSite%EB%A5%BC-%EA%B0%9C%EB%B0%9C%ED%95%98%EB%8A%94-%EB%8D%B0-%ED%95%84%EC%9A%94%ED%95%9C-%EB%AA%A8%EB%93%A0-%EA%B8%B0%EB%8A%A5)
     - [Web의 최신 기술 동향과 변화](https://github.com/Tirrilee/TechTalk/wiki/Web%EC%9D%98-%EC%B5%9C%EC%8B%A0-%EA%B8%B0%EC%88%A0-%EB%8F%99%ED%96%A5%EA%B3%BC-%EB%B3%80%ED%99%94)
+
 ### Gini
 
