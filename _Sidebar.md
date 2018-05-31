@@ -1,5 +1,6 @@
 ### Aiden
 - PWA
+    - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
     - [Django React PWA](https://github.com/Tirrilee/TechTalk/wiki/React-Django-PWA)
 - Django 프레임워크 탐구
     - [Overview](https://github.com/Tirrilee/TechTalk/wiki/Overview)
