@@ -12,3 +12,4 @@ PWA는 웹의 장점과 앱의 장점을 결합한 환경이다.
 - React(Redux)
 - Cache(Service Workders, IndexedDB)
 
+![PWA 이미지](https://github.com/Tirrilee/TechTalk/blob/master/img/PWA-%EA%B0%9C%EC%9A%94.png)
