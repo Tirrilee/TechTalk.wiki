@@ -60,6 +60,7 @@
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
     - [토스의 백엔드는 어떻게 자동화되는가](https://github.com/Tirrilee/TechTalk/wiki/%ED%86%A0%EC%8A%A4%EC%9D%98-%EB%B0%B1%EC%97%94%EB%93%9C%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%8F%99%ED%99%94%EA%B0%80-%EB%90%98%EB%8A%94%EA%B0%80)
     - [좋은 개발자란?](https://github.com/Tirrilee/TechTalk/wiki/%EC%A2%8B%EC%9D%80-%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%9E%80)
+    - [JWT 토큰에 대한 이해](https://github.com/Tirrilee/TechTalk/wiki/JWT-Token%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%ED%95%B4)
 
 * WebSite 개발
     - [WebSite에 필요한 모든 기능 - 1](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
