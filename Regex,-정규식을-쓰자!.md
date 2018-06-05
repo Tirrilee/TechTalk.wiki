@@ -40,12 +40,18 @@ $     : ^와 반대로, 문자열의 끝과 일치합니다.
 ### Lazy 방식
 
 ```
+#정규식
 i\w+n
+
+#예시
 internationalization
 ```
 이라면 i로 시작하고 n으로 끝나는 값을 찾을 것입니다. 즉 internationalization을 찾습니다.
 ```
+#정규식
 i\w+?n
+
+#예시
 internationalization
 ```
 하지만 위와 같이 ?를 써서 lazy형식을 유지한다면 i로 시작하고 n으로 끝나는 모든 글자를 찾습니다.
