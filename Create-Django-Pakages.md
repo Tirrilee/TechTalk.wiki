@@ -28,5 +28,27 @@ Django Package를 만들기 위한 정보들을 정리한 내용이다. <br>[Dja
 - 현재 개발 상태가 `Production/Stable`인 패키지
 
 #### DJANGO-ENVELOPE
-
+- [django-honeypot 패키지](https://pypi.org/project/django-honeypot/)
+- [Dispatch Signal](https://docs.djangoproject.com/en/2.0/topics/signals/#defining-and-sending-signals)
+```
+App
+├── envelope                           # 
+│   ├── templates                      #
+│   │   ├── contact_form.html          # 
+│   │   ├── email_body.html            # 이메일 메세지를 HTML을 통해 렌더링 하기 위한 파일
+│   │   └── email_body.txt             # 이메일 메세지를 txt를 통해 렌더링 하기 위한 파일
+│   ├── __init__.py                    # 패키지 인식을 위한 초기 파일
+│   ├── forms.py                       #
+│   ├── models.py                      # 
+│   ├── settings.py                    # 기본적인 setting을 해주는 파일
+│   ├── signals.py                     # Django 내장함수 Signal을 사용해 Form Valid 조건 정의
+│   ├── spam_filters.py                # django-honeypot 패키지를 사용해 폼 자동생성 막기
+│   ├── urls.py                        #
+│   └── view.py                        #
+├── LICENSE                            # 패키지의 라이센스 정보를 갖는 파일 
+├── MANIFEST.in                        # 
+├── README.rst                         # 해당 패키지를 설명하는 README 파일
+├── setup.py                           # 
+└── tox.ini                            # 
+```
 #### DJANGO-CONTACT-FORM
