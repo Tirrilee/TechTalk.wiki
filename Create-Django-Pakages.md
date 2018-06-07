@@ -1,27 +1,32 @@
 ## Overview
 
-- Django Package를 만들기 위한 정보들을 정리한 내용이다. [Django Packages 사이트](https://djangopackages.org/)와 [Create Django Packages 블로그](http://hirokiky.org/tech/create_django_library.html)를 참고하여 내용을 정리했다.
+Django Package를 만들기 위한 정보들을 정리한 내용이다. <br>[Django Packages 사이트](https://djangopackages.org/)와 [Create Django Packages 블로그](http://hirokiky.org/tech/create_django_library.html)를 참고하여 내용을 정리했다.
 
 ## Django Packages 종류
 
 - App
-> Django App 단위의 패키지로 Rest Framework, django-cors-headers 와 같은 패키지가 있고, <br>Django 프로젝트 settings.INSTALLED_APPS에 삽입하여 사용할 수 있다.
+> Django App 단위의 패키지로 Rest Framework, django-cors-headers 와 같은 패키지가 있고,<br>Django 프로젝트 settings.INSTALLED_APPS에 삽입하여 사용할 수 있다.
 
 - Framework
-> Django도 Framework 중에 하나이다. Django를 활용해서 새로운 Framework를 만들어 패키지화 시켰다.<br> 예로는 Django CMS, Django shop 등이 있다.
+> Django도 Framework 중에 하나이다. Django를 활용해서 새로운 Framework를 만들어 패키지화 시켰다.<br>예로는 Django CMS, Django shop 등이 있다.
 
 - Other
-> Django에 클래스, 함수들을 사용한 것이 아닌 Python 기능을 통해 Django를 돕는 패키지들이다. Selenium, Django Timezone Field 등이 있다.
+> Django에 클래스, 함수들을 사용한 것이 아닌 Python 기능을 통해 Django를 돕는 패키지들이다.<br>Selenium, Django Timezone Field 등이 있다.
 
 - Project
-> App 보다는 크고, Framework 보다 작은 Project 단위의 패키지들이다. 위에 3가지 패키지들 보다 사용도가 낮은것 같고, Stable 하지도 않다.
+> App 보다는 크고, Framework 보다 작은 Project 단위의 패키지들이다.<br>위에 3가지 패키지들 보다 사용도가 낮은것 같고, Stable 하지도 않다.
 
 ## 목표
 
 [Contact Form Packages](https://djangopackages.org/grids/g/contact-form/)에 있는 Django에서 Contact Form 패키지를 뜯어보고, Tirrilee에 커스텀화 되어진 Contact Form 패키지를 만들어보자.
 
-## 패키지 선정
+### 패키지 선정
 
+[DJANGO-ENVELOPE](https://github.com/zsiciarz/django-envelope)와 [DJANGO-CONTACT-FORM](https://github.com/ubernostrum/django-contact-form)를 뜯어보자.
 - 내가 사용하는 Python 버전에 맞는 패키지
 - 최근 업데이트 기록이 있는 패키지
 - 현재 개발 상태가 `Production/Stable`인 패키지
+
+#### DJANGO-ENVELOPE
+
+#### DJANGO-CONTACT-FORM
