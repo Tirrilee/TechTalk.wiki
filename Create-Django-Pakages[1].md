@@ -109,3 +109,12 @@ App
 - [django-honeypot 패키지](https://pypi.org/project/django-honeypot/)
 - [Dispatch Signal](https://docs.djangoproject.com/en/2.0/topics/signals/#defining-and-sending-signals)
 - [tox](https://pypi.org/project/tox/)
+
+## 정리
+
+- url, views, forms를 이용해 Contact Form을 구현
+- 스팸 필터링을 위해 각각 django-honeypot 또는 akismet 라이브러리 사용
+- 전송 메세지를 HTML과 txt로 랜더링해서 사용
+
+두 패키지간 큰 차이는 없었고, 스팸 필터링에 사용되는 라이브러리가 달랐다. akismet 라이브러리는 [akismet API](https://akismet.com/plans/)를 사용해서 스팸 필터링을 하고 있어 기능적인 측면은 우수해보이지만, 유료이다. 반면 django-honeypot 라이브러리는 프로그램으로 인한 자동입력 부분에 대해서만 스팸 필터링을 하고 있으며 무료이다. 스팸 필터링을 할 정도로 사이트 유입량이 많지 않기에 우선 django-honeypot를 사용해 개발을 진행해보도록하자.
+
