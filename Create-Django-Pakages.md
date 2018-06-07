@@ -29,7 +29,7 @@ Django Package를 만들기 위한 정보들을 정리한 내용이다. <br>[Dja
 
 ### DJANGO-ENVELOPE
 
-#### 사용법
+#### 사용방법 [[Docs 참고](http://django-envelope.readthedocs.io/en/latest/)]
 1. `pip install django-envelope`로 설치
 2. `settins.INSTALLED_APPS`에 `envelope`을 추가
 3. 템플릿 폴더에 `envelope/contact.html`을 추가한 다음 템플릿 태그 `{% render_contact_form %}`를 불러온다.<br>해당 템플릿 태그는 `envelope/contact.html` 최상단에 `{% load envelope_tags %}`를 선언해야 가져올 수 있다.
@@ -64,48 +64,48 @@ App
 └── tox.ini                            # 패키지의 다양한 버전 지원을 위한 파일
 ```
 
-#### 참고
-- [django-honeypot 패키지](https://pypi.org/project/django-honeypot/)
-- [Dispatch Signal](https://docs.djangoproject.com/en/2.0/topics/signals/#defining-and-sending-signals)
-- [tox](https://pypi.org/project/tox/)
-
 ### DJANGO-CONTACT-FORM
 
-#### 사용법
+#### 사용방법 [[Docs 참고](http://django-contact-form.readthedocs.io/)]
 1. `pip install django-contact-form`로 설치
 > spam_filtering form class를 사용하기 위해서는 `pip intsall akismet`로 Python `akismet` 라이브러리를 설치해야한다.<br>다른방법 : `pip install django-contact-form[akismet]`
 
 2. `settins.INSTALLED_APPS`에 `django-contact-form`을 추가
 
-3. 템플릿 폴더에 `envelope/contact.html`을 추가한 다음 템플릿 태그 `{% render_contact_form %}`를 불러온다.<br>해당 템플릿 태그는 `envelope/contact.html` 최상단에 `{% load envelope_tags %}`를 선언해야 가져올 수 있다.
+3. 템플릿 폴더에 `contact_form/contact_form.html` 파일과 `contact_form/contact_form_sent.html` 파일을 추가한다.
+>  `contact_form/contact_form.html` : Contact Form을 Display하는 화면<br>`contact_form/contact_form_sent.html` : 성공적으로 Submit 되었을때 유저에게 보여지는 화면
+* 추가로 최소 2개의 파일을 추가해서 전송되는 메세지를 렌더링 해야한다.
+    - `contact_form/contact_form_subject.txt`
+    - `contact_form/contact_form.txt`
 4. `urls.py`에 다음과 같이 추가한다.
 ```python
-urlpatterns = patterns('',
-    #...
-    (r'^contact/',    include('envelope.urls')),
-    #...
-)
+from django.conf.urls import include, url
+
+urlpatterns = [
+    # ... other URL patterns for your site ...
+    url(r'^contact/', include('contact_form.urls')),
+]
 ```
 
 #### 아키텍쳐
 ```
 App
-├── envelope                           # 
-│   ├── templates                      #
-│   │   ├── contact_form.html          # 
-│   │   ├── email_body.html            # 이메일 메세지를 HTML을 통해 렌더링 하기 위한 파일
-│   │   └── email_body.txt             # 이메일 메세지를 txt를 통해 렌더링 하기 위한 파일
+├── contact_form                       # 
+│   ├── tests                          # 패키지 테스트를 위한 템플릿 모음
+│   │   └── ...                        # 
 │   ├── __init__.py                    # 패키지 인식을 위한 초기 파일
+│   ├── akismet_url.py                 # 스팸 필터링을 위한 URL
 │   ├── forms.py                       #
-│   ├── models.py                      # 
-│   ├── settings.py                    # 기본적인 setting을 해주는 파일
-│   ├── signals.py                     # Django 내장함수 Signal을 사용해 Form Valid 조건 정의
-│   ├── spam_filters.py                # django-honeypot 패키지를 사용해 폼 자동생성 막기
-│   ├── urls.py                        #
-│   └── view.py                        #
+│   ├── runtests.py                    # 패키지 테스트를 위한 실행 파일
+│   ├── urls.py                        # 스팸 필터링을 제외한 URL
+│   └── view.py                        # 
 ├── LICENSE                            # 패키지의 라이센스 정보를 갖는 파일 
 ├── MANIFEST.in                        # 
 ├── README.rst                         # 해당 패키지를 설명하는 README 파일
 ├── setup.py                           # 패키지에 대한 전체 정보를 갖는 파일
 └── tox.ini                            # 패키지의 다양한 버전 지원을 위한 파일
 ```
+### 참고
+- [django-honeypot 패키지](https://pypi.org/project/django-honeypot/)
+- [Dispatch Signal](https://docs.djangoproject.com/en/2.0/topics/signals/#defining-and-sending-signals)
+- [tox](https://pypi.org/project/tox/)
