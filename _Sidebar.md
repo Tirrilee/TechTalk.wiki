@@ -1,4 +1,6 @@
 ### Aiden
+- Django Pakages
+    - [Create Django Pakages](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakages)
 - PWA
     - [PWA 개요](https://github.com/Tirrilee/TechTalk/wiki/PWA-%EA%B0%9C%EC%9A%94)
     - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
