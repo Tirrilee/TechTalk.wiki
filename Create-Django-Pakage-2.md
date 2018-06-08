@@ -102,11 +102,29 @@ class ContactForm(forms.Form):
         return self.template_name
 ```
 ### Tirrilee_Contact_Form/views.py
+FormView를 사용해 입력받은 Form의 유효성을 검사하고, URL을 통해 템플릿을 뿌려준다.
 ```python
+class ContactView(FormView):
+    form_class = ContactForm
+    template_name = 'tirrilee_contact_form/contact_form.html'
+    success_url = '/'
+
+    # Form이 유효할 경우 form.save를 실행시켜 메일을 전송한다.
+    def form_valid(self, form):
+        form.save()
+        return redirect(self.get_success_url())
+
+    # 유효하지 않을 경우 Form을 Context data로 템플릿에 넘긴다
+    def form_invalid(self, form):
+        return self.render_to_response(self.get_context_data(form=form))
 ```
 ### Tirrilee_Contact_Form/urls.py
 ```python
+urlpatterns = [
+    url(r'^$', ContactView.as_view(), name='envelope-contact'),
+]
 ```
+
 ## 패키징
 다른 패키지 처럼 본인이 생성한 가상환경 폴더 하위에 있는 `/lib` 폴더에 패키지를 추가하기 위해서 setup.py를 만들어야 한다.
 > setup.py에는 이름, 버전, 설명, 필요한 패키지와 같은 패키지에 정보가 들어가게 된다.
