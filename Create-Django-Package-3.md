@@ -147,3 +147,5 @@ urlpatterns = [
     path('test', include('Tirrilee_Contact_Form.urls')),
 ]
 ```
+
+![Django Package Result-2](https://github.com/Tirrilee/TechTalk/blob/master/img/Test-Package.png?raw=true)
