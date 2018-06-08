@@ -187,7 +187,7 @@ $ django-admin.py runserver --settings=test_settings
 ## 결과
 ```
 Contact-Form
-└── Tirrilee_Contact_Form              # 
+├── Tirrilee_Contact_Form              # 
 │   ├── migrations                     #
 │   │   └── ...                        # 
 │   ├── __init__.py                    # 패키지 인식을 위한 초기 파일
