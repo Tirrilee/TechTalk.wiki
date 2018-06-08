@@ -232,6 +232,10 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 TIRRILEE_SUBJECT_INTRO = '[고객문의] '
 ```
+Django 서버를 실행할 수 있도록 settings 파일을 정의하고 `runserver`를 합니다.
+```bash
+$ django-admin.py runserver --settings=test_settings
+```
 ## 결과
 ```
 Contact-Form
