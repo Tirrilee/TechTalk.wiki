@@ -51,7 +51,7 @@ $ python3 setup.py sdist bdist_wheel
 ```
 패키징이 종료되면 dist 폴더에 아래와 같이 2개의 파일이 생성된 것을 확인 할 수 있다.
 ```
-dist/
-  Tirrilee-Contact-Form-0.1-py3-none-any.whl
-  Tirrilee-Contact-Form-0.1.tar.gz
+dist
+├──  Tirrilee-Contact-Form-0.1-py3-none-any.whl
+└──  Tirrilee-Contact-Form-0.1.tar.gz   
 ```
