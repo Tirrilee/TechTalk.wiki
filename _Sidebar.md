@@ -57,7 +57,7 @@
     - [이미지 관련 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A0%A8-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
 
 * 기술 블로그 & ETC
-    - [잡다한 기능 구현 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EC%A7%80%EC%8B%9D)
+    - [잡다한 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-%EC%A7%80%EC%8B%9D)
     - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
     - [Clean Code](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code)
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
