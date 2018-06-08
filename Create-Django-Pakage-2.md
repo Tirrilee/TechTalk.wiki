@@ -18,11 +18,19 @@ $ touch LICENSE
 ## Contact Form 만들기
 Django App을 만들면 자동으로 생성되는 `admin.py`, `apps.py`, `models.py`는 삭제한다.
 ### Tirrilee_Contact_Form/forms.py
-
+템플릿에 뿌려주는 폼을 설정하고, form.save 기능을 통해 템플릿에서 입력받은 정보를 메일로 보내는 역할
+```python
+from django.template.loader import render_to_string  # 메일로 전송될 HTML/txt폼을 String으로 변화시켜주는
+from smtplib import SMTPException
+from django.core import mail
+from django import forms
+```
 ### Tirrilee_Contact_Form/views.py
-
+```python
+```
 ### Tirrilee_Contact_Form/urls.py
-
+```python
+```
 ## 패키징
 다른 패키지 처럼 본인이 생성한 가상환경 폴더 하위에 있는 `/lib` 폴더에 패키지를 추가하기 위해서 setup.py를 만들어야 한다.
 > setup.py에는 이름, 버전, 설명, 필요한 패키지와 같은 패키지에 정보가 들어가게 된다.
