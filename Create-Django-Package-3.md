@@ -41,9 +41,9 @@ setup(
 include *.txt *.ini *.cfg *.md
 recursive-include myapp *.ico *.png *.css *.gif *.jpg *.txt *.js *.html *.xml
 ```
-설정이 완료되면, 가상환경을 나와서 아래 패키지들을 설치한다.
+설정이 완료되면, 아래 패키지들을 설치한다.
 ```
-$ python3 -m pip install --user --upgrade setuptools wheel
+$ pip install setuptools wheel
 ```
 `setup.py` 파일이 있는 경로에서 아래와 같이 입력해 패키징을 진행한다.
 ```
@@ -55,3 +55,15 @@ dist
 ├──  Tirrilee-Contact-Form-0.1-py3-none-any.whl
 └──  Tirrilee-Contact-Form-0.1.tar.gz   
 ```
+
+## 등록하기
+이제 패키지를 PyPI사이트에 등록을 할 것 이다. PyPI는 상용사이트와 테스트사이트로 나눠지며, 우선 테스트 사이트에 패키지를 업로드하고 테스트 해보도록하자.
+```
+$ pip install twine
+```
+twine은 패키지 업로드를 도와주는 라이브러리이다.
+```
+$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+위와 같이 업로드를 하고, [테스트 사이트](https://test.pypi.org/)에 들어가면 패키지가 등록된 것을 확인 할 수 있다.
+
