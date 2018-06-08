@@ -20,10 +20,86 @@ Django App을 만들면 자동으로 생성되는 `admin.py`, `apps.py`, `models
 ### Tirrilee_Contact_Form/forms.py
 템플릿에 뿌려주는 폼을 설정하고, form.save 기능을 통해 템플릿에서 입력받은 정보를 메일로 보내는 역할
 ```python
-from django.template.loader import render_to_string  # 메일로 전송될 HTML/txt폼을 String으로 변화시켜주는
-from smtplib import SMTPException
-from django.core import mail
-from django import forms
+from django.template.loader import render_to_string # HTML/txt 메세지 포멧을 String으로 변환
+from smtplib import SMTPException        # 메일 전송 오류를 확인
+from django.core import mail             # 메일 전송을 위한 내장 함수
+from django import forms                 #
+
+class ContactForm(forms.Form):
+    name = forms.CharField(label="이름", max_length=100)           # 이름 input
+    email = forms.EmailField(label="메일")                         # 메일 input
+    subject = forms.CharField(label="제목", max_length=250)        # 제목 input
+    message = forms.CharField(label="내용", widget=forms.Textarea) # 내용 input
+    file = forms.FileField(label="첨부파일")                        # 파일 input
+
+    subject_intro = settings.SUBJECT_INTRO                        # 제목 인트로
+    from_email = settings.FROM_EMAIL                              # 보내는 메일
+    email_recipients = settings.EMAIL_RECIPIENTS                  # 받는 메일 리스트
+    template_name = 'tirrilee_contact_form/email_body.txt'        # txt 메세지 포멧
+    html_template_name = 'tirrilee_contact_form/email_body.html'  # HTML 메세지 포멧
+
+    def __init__(self, *args, **kwargs):
+        for kwarg in list(kwargs):
+            if hasattr(self, kwarg):
+                setattr(self, kwarg, kwargs.pop(kwarg))
+        super(ContactForm, self).__init__(*args, **kwargs)
+
+    def save(self):
+        # 데이터 받아오기
+        subject = self.get_subject()
+        from_email = self.get_from_email()
+        email_recipients = self.get_email_recipients()
+        context = self.get_context()
+        file = self.get_file()
+        message_body = render_to_string(self.get_template_names(), context)
+
+        # 메일을 보낸다. 오류가 발생하면 
+        try:
+            # 제목, 내용, 보내는 메일, 받는 메일, 헤더 정보를 담은 메세지
+            message = mail.EmailMultiAlternatives(
+                subject=subject,
+                body=message_body,
+                from_email=from_email,
+                to=email_recipients,
+                headers={
+                    'Reply-To': self.cleaned_data['email']
+                }
+            )
+            if settings.USE_HTML_EMAIL: # HTML 메세지를 전송할 경우
+                html_body = render_to_string(self.html_template_name, context)
+                message.attach(file.name, file.read(), file.content_type) # 첨부 파일 추가
+                message.attach_alternative(html_body, "text/html")        # 파일 내용 추가
+            message.send()                                                # 메일 전송! 
+
+        except SMTPException:
+            print("메일 전송 오류")
+            return False
+        else:
+            return True
+
+    # 전체 내용을 {} json 형식으로 가져온다.
+    def get_context(self):
+        return self.cleaned_data.copy()
+
+    # 제목 인트로 + 제목
+    def get_subject(self):
+        return self.subject_intro + self.cleaned_data['subject']
+    
+    # settings에서 설정한 디폴트 메일
+    def get_from_email(self):
+        return self.from_email
+
+    # settings에서 받는 메일 리스트
+    def get_email_recipients(self):
+        return self.email_recipients
+
+    # 템플릿에서 입력 받은 파일
+    def get_file(self):
+        return self.cleaned_data['file']
+
+    # 메세지 랜더를 위한 txt 파일
+    def get_template_names(self):
+        return self.template_name
 ```
 ### Tirrilee_Contact_Form/views.py
 ```python
