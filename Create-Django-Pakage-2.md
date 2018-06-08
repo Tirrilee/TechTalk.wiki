@@ -77,7 +77,7 @@ class ContactForm(forms.Form):
         else:
             return True
 
-    # 전체 내용을 {} json 형식으로 가져온다.
+    # json 형식의 전체 내용
     def get_context(self):
         return self.cleaned_data.copy()
 
