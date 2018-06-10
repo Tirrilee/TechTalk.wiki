@@ -64,6 +64,7 @@
 TODO : 아직 하지 않은 일
 FIXME : 오동작을 일으킨다고 알려진 코드
 HACK : 아름답지 않은 해결책
+WARN : 경고
 XXX : 위험! 여긴 큰 문제가 있다.
 TextMate : ESC(Escape)
 ```
