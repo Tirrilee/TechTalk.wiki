@@ -1,7 +1,8 @@
 # JWT Token에 대한 이해
-[JWT에 관련된 정보](https://github.com/appkr/jwt-scratchpad)
 
-### Stateful
+- [JWT에 관련된 정보](https://github.com/appkr/jwt-scratchpad)
+
+## Stateful
 
 클라이언트에게서 요청을 받을 때마다 클라이언트 상태를 계속 유지하고 이 정보를 서비스 제공에 이용한다. 예를 들면 session을 유지하는 web server가 있다고 가정합니다. user가 login을 하면 session에 login을 했다고 저장해두고 서비스를 제공할 때 그 데이터를 사용합니다. session은 서버의 컴퓨터 메모리에 담을 때도 있고 데이터 베이스에 담을 수도 있습니다.
 
@@ -12,7 +13,9 @@
 3. CORS(Cross Origin Resource Sharing) :
 쿠키를 여러 도메인에서 관리하는 것은 번거로움
 
-### Stateless
+<br/>
+
+## Stateless
 
 이 방법은 반대로 상태를 유지하지 않습니다. 상태 정보를 저장하지 않으면 서버는 클라이언트에서 들어오는 요청만으로 작업을 처리합니다. 이렇게 상태가 없는 경우 클라이언트와 서버의 연결고리가 없기 때문에 서버의 확장성이 높아집니다.
 
@@ -31,9 +34,11 @@
   - 외부 인터넷의 내부 침입을 막는 방화벽과 관련
   - Cache 기능이 있음
 
-### 대표적인 무상태 인증
+<br/>
 
-#### HTTP Basic 인증
+## 대표적인 무상태 인증
+
+### HTTP Basic 인증
 
 - 사용자 아이디와 비밀번호를 base64로 인코딩해서 매 요청마다 Authorization 헤더에 붙여 보낸다.
 (e.g. Authorization: Basic am9obkBleGFtcGxlLmNvbTpwYXNzd29yZA==)
@@ -42,8 +47,9 @@
 (e.g. base64_decode('am9obkBleGFtcGxlLmNvbTpwYXNzd29yZA=='); //"john@example.com:password" )
 - 인트라넷 등 방화벽 안에서 클라이언트를 식별할 때만 유용하다.
 
+<br/>
 
-#### 토큰 기반 인증
+### 토큰 기반 인증
 
 - Oauth
   - 도메인 사용자외에 별도의 Client Id와 Client Secret가 필요하다.
@@ -58,13 +64,15 @@
   - 토큰 안에 사용자를 식별하기 위한 정보를 담고 있다. 즉, 토큰만 해독하면 사용자를 식별할 수 있다.
   - 캡티브 API, 소형 API 서비스에 어울린다.
 
-#### JWT 해부
+<br/>
+
+### JWT 해부
 
 - header : 토큰 타입과 해쉬 알고리즘을 담고 있다.
   - base64 encoding
   - { type : 'JWT', alg : 'HS256' }
 
-- payload : 사용자 아이디 또는 이메일 등 사용자를 식별하기 위한 정보 등을 담고있지만, 담을 수 있는 내용에는 제한이 없다. 다만 많은 정보를 가질 수록 크기가 커지므로 필요한 정보만 담아야한다. 마지막에 붙은 ==은 padding인데 여기서는 패딩을 제거하고 ...yNjU0fQ까지만 토큰으로 사용한다.
+- payload : 사용자 아이디 또는 이메일 등 사용자를 식별하기 위한 정보 등을 담고있지만, 담을 수 있는 내용에는 제한이 없다. 다만 많은 정보를 가질 수록 크기가 커지므로 필요한 정보만 담아야한다. 마지막에 붙은 == 은 padding인데 여기서는 패딩을 제거하고 토큰으로 사용한다.
   - base64 encoding
   - { name : 'zoe', surname:'lee' }
 
@@ -72,16 +80,21 @@
   - hmacsha256(b64(header)+'.'+b64(payload), secretkey)
 
 - 결국
-  - header+'.'+payload+'.'+secret 으로 전송된다.
+  - header+'.'+payload(Claims)+'.'+secret 으로 전송된다.
+  - ``` <base64-encoded header>.<base64-encoded claims>.<base64-encoded signature> ```
 
-#### JWT의 흐름
+<br/>
+
+### JWT의 흐름
 
 1. server가 token을 받아서 서명으로 유효한지 검증
 2. 유효하다고 판단하면 claim set을 decoding해서 token에 담긴 데이터를 열어봄
 3. 만료시간이 담겨있으므로 token이 사용가능한지 검사하고 이상이 없으면 바로 사용
 4. application에서 사용자 정보 확인하고 바로 정보 조회
 
-#### JWT 단점
+<br/>
+
+### JWT 단점
 
 - 보안성
 
@@ -99,13 +112,17 @@ JWT는 로그아웃을 했다고 토큰을 만료시킬 수 없다 따라서 블
 
 그러나 매 요청마다 블랙리스트를 조회하면 서버에 부하가 걸릴 확률이 높아진다.
 
-#### Access Token / Refresh Token
+<br/>
+
+### Access Token / Refresh Token
 
 Access Token은 Resource에 직접 접근할 수 있는 정보만을 제공한다. Access Token이 있어야 Server 자원에 접근할 수 있어, 짧은 수명을 가지고 만료 기간을 가진다. 주로 Session에서 관리된다.
 
 Refresh Token은 새로운 Access Token을 발급하기 위한 정보이다. AccessToken이 없을 때 Refresh Token을 이용해 Auth Server에 요청해서 받을 수 있다. Refresh Token은 외부에 노출되지 않도록 관리해야하므로 주로 DB에 저장합니다.
 
-#### OAuth의 과정
+<br/>
+
+### OAuth의 과정
 
 1. Access Token 발급
 
@@ -128,7 +145,10 @@ Refresh Token은 새로운 Access Token을 발급하기 위한 정보이다. Acc
 8. 이후 Access Token을 이용해서 정보를 얻는다.
 ```
 
-#### JWT 주의사항
+<br/>
+
+### JWT 주의사항
+
 1. 빠른 인증 과정을 위해 토큰에 정보를 적게 담아야 한다. (모두가 약자를 쓰는 것도 이런 의도)
 2. 노출된 Access Token은 빠르게 만료시켜야한다.
 3. Sliding Sessions에 대한 처리가 필요하다
