@@ -1,4 +1,4 @@
-# JWT Token에 대한 이해
+# JWT Token에 대한 이해와 구현
 
 - [JWT에 관련된 정보](https://github.com/appkr/jwt-scratchpad)
 
