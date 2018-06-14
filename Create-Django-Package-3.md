@@ -13,7 +13,7 @@ README = open(os.path.join(here, 'README.md')).read()
 setup(
     name='Tirrilee-Contact-Form',
     version='0.1',
-    packages=['Tirrilee_Contact_Form'],
+    packages=['Tirrilee_Contact_Form/templates','Tirrilee_Contact_Form/templatetags', 'Tirrilee_Contact_Form'],
     description='Contact Form Package From Tirrilee',
     long_description=README,
     author='Aiden',
