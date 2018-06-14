@@ -47,7 +47,7 @@ $ pip install setuptools wheel
 ```
 `setup.py` 파일이 있는 경로에서 아래와 같이 입력해 패키징을 진행한다.
 ```
-$ python3 setup.py sdist bdist_wheel
+$ python3 setup.py sdist # bdist_wheel
 ```
 패키징이 종료되면 dist 폴더에 아래와 같이 2개의 파일이 생성된 것을 확인 할 수 있다.
 ```
