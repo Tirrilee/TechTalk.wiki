@@ -20,6 +20,7 @@ setup(
     author_email='aiden@tirrilee.io',
     url='https://github.com/Tirrilee/Django-Packages/Contact-Form/',
     license='MIT',
+    include_package_data=True, # html 파일
     install_requires=[
         'Django>=2.0',
     ]
