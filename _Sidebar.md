@@ -1,7 +1,7 @@
 ### Aiden
 - Django Pakages
-    - [Create Django Package1](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-1)
-    - [Create Django Package2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-2)
+    - [Create Django Package1](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-1)
+    - [Create Django Package2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-2)
     - [Create Django Package3](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-3)
     - [Create Django Package4](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-4)
 - PWA
