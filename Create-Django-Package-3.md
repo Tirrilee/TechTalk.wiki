@@ -41,6 +41,7 @@ setup(
 `setup.py` 파일을 만들고나면, 배포할 파일을 지정하는 `MANIFEST.in` 파일을 생성한다.
 ```
 include *.txt *.ini *.cfg *.md
+include Tirrilee_Contact_Form/templates/tirrilee_contact_form/*.*
 recursive-include myapp *.ico *.png *.css *.gif *.jpg *.txt *.js *.html *.xml
 ```
 설정이 완료되면, 아래 패키지들을 설치한다.
