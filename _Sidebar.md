@@ -1,9 +1,9 @@
 ### Aiden
 - Django Pakages
-    - [Create Django Pakage-1](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-1)
-    - [Create Django Pakage-2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-2)
-    - [Create Django Pakage-3](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-3)
-    - [Create Django Pakage-4](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-4)
+    - [Create Django Package-1](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-1)
+    - [Create Django Package-2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Pakage-2)
+    - [Create Django Package-3](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-3)
+    - [Create Django Package-4](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-4)
 - PWA
     - [PWA 개요](https://github.com/Tirrilee/TechTalk/wiki/PWA-%EA%B0%9C%EC%9A%94)
     - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
