@@ -3,7 +3,7 @@
 다른 패키지 처럼 본인이 생성한 가상환경 폴더 하위에 있는 `/lib` 폴더에 패키지를 추가하기 위해서 setup.py를 만들어야 한다.
 > setup.py에는 이름, 버전, 설명, 필요한 패키지와 같은 패키지에 정보가 들어가게 된다.
 
-[setup 옵션 확인](http://brownbears.tistory.com/31)
+- [setup 옵션 확인](http://brownbears.tistory.com/31)
 ```python
 import os
 from setuptools import setup
