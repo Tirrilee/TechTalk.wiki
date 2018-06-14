@@ -67,7 +67,8 @@ twine은 패키지 업로드를 도와주는 라이브러리이다.
 ```
 $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
-> 실제 배포 : twine upload --repository-url https://upload.pypi.org/legacy/ dist/* 
+> 실제 배포 : twine upload --repository-url https://upload.pypi.org/legacy/ dist/* <br>
+http 400 오류시 : twine upload --skip-existing --repository-url https://upload.pypi.org/legacy/ dist/*
 
 위와 같이 업로드를 하고, [테스트 사이트](https://test.pypi.org/)에 들어가면 패키지가 등록된 것을 확인 할 수 있다.
 <br>
