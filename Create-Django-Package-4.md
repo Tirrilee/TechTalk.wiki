@@ -50,3 +50,5 @@ class Test(TemplateView, ContactView):
 
 <footer> ... </footer>
 ```
+
+![테스트 결과](https://github.com/Tirrilee/TechTalk/blob/master/img/Contact-Form-Result.png?raw=true)
