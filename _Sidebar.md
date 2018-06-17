@@ -76,4 +76,5 @@
     - [Web의 최신 기술 동향과 변화](https://github.com/Tirrilee/TechTalk/wiki/Web%EC%9D%98-%EC%B5%9C%EC%8B%A0-%EA%B8%B0%EC%88%A0-%EB%8F%99%ED%96%A5%EA%B3%BC-%EB%B3%80%ED%99%94)
 
 ### Gini
-
+- 소프트웨어 라이센스
+    - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open)
