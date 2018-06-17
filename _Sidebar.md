@@ -69,6 +69,7 @@
     - [JWT 토큰에 대한 이해](https://github.com/Tirrilee/TechTalk/wiki/JWT-Token%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%ED%95%B4)
     - [정규식을 쓰자!](https://github.com/Tirrilee/TechTalk/wiki/Regex,-%EC%A0%95%EA%B7%9C%EC%8B%9D%EC%9D%84-%EC%93%B0%EC%9E%90!)
     - [암호화 알고리즘](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%94%ED%98%B8%ED%99%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
+    - [홈쇼핑처럼](https://github.com/Tirrilee/TechTalk/wiki/%ED%99%88%EC%87%BC%ED%95%91%EC%B2%98%EB%9F%BC)
 
 * WebSite 개발
     - [WebSite에 필요한 모든 기능 - 1](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
