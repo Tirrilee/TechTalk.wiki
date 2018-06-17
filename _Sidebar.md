@@ -77,4 +77,4 @@
 
 ### Gini
 - 소프트웨어 라이센스
-    - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open)
+    - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
