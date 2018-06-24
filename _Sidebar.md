@@ -51,10 +51,8 @@
     - [프로 ASP.NET MVC5 메모](https://github.com/Tirrilee/TechTalk/wiki/%ED%94%84%EB%A1%9C-ASP.NET-MVC5-%EB%A9%94%EB%AA%A8)
     - [잡다한 .NET 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-.NET-%EC%A7%80%EC%8B%9D)
     
-* Html
-    - [잡다한 Html 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Html-%EC%A7%80%EC%8B%9D)
-- Javascript
-    - [잡다한 Javascript 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Javascript-%EC%A7%80%EC%8B%9D)
+* Javascript
+    - [잡다한 Html&Javascript 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Javascript-%EC%A7%80%EC%8B%9D)
     - [이미지 관련 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A0%A8-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
 
 * 기술 블로그 & ETC
