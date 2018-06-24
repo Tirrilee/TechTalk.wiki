@@ -25,3 +25,12 @@ Mysql Connection을 이용하면 완벽하게 돌아간다.
 ```
 server=localhost;port=3306;database=dbName;user=root;password=password
 ```
+3. Mysql Connection에서 host를 찾지 못한다는 에러가 떴다.
+Configuration을
+```
+Server=127.0.0.1;Port=3306;Database=db;Uid=root;Pwd=password
+```
+로 변경하였더니 됬다.
+위의 방법이 좀더 보편적이라는데 내가 보기에는 지멋대로..
+이렇게 개발해도 되려나.. 싶다..
+왜 갑자기 되지..? 이해가 안가네
