@@ -3,7 +3,7 @@
 ### Install package
 
 1. DB 연동
-  - Dapper : MSSQL 연동
+  - Sql Connection : MSSQL 연동
   - Mysql.data : Mysql 연동
 
 2. Dependency Injection
