@@ -278,3 +278,41 @@ html에서 오! 한 기능이 있었으나, 한 개의 글로 만들기에는 �
 대체 for가 무엇일까!!! 찾아보았는데 for는 자신과 이름이 같은 id를 찾아 똑같은 기능을 수행한다고 합니다!  오
 예를 들어 동그란 라디오 버튼만 클릭해야할 것을 label에 있는 text를 클릭해도 동작한다는 뜻입니다!
 사용자에게 더욱 편리한 기능을 제공하기 위해 필요한 기능인 것 같습니다! :)
+
+<br/>
+
+## og
+
+```html
+<!-- 제목 -->
+<meta property="og:title" content="네이버">
+
+<!-- url -->
+<meta property="og:url" content="https://www.naver.com/">
+
+<!-- 미리보기 이미지 (min 200px*200px) -->
+<meta property="og:image" content="https://s.pstatic.net/static/www/mobile/edit/2016/0705/mobile_212852414260.png">
+
+<!-- 설명 -->
+<meta property="og:description" content="네이버 메인에서 다양한 정보와 유용한 컨텐츠를 만나 보세요">
+```
+
+위와 같이 og를 이용해서 붙여주면 미리보기시에 og에 있는 내용을 가져와서 사용한다.
+
+만약 페이스북에서 posting 시 사용한 적 있는 url이라면 [facebook debugger](https://developers.facebook.com/tools/debug/) 사이트에서 분석이 가능하다
+
+<br/>
+
+## sitemap
+
+사이트 맵이라는 것이 있다. 자신의 사이트에서 page의 url을 추출해서 xml로 만들어 각 포털 web master에 올리면 검색을 쉽게 하도록 도와준다. 지금 구글로 들어가서 ``네이버`` 를 검색해보면 아래 ``네이버  TV연예`` ``네이버 스포츠`` 등이 보일 것이다. 이것을 사이트 맵이라고 한다.
+
+사이트맵을 등록하는 방법은 검색하면 자세하게 나와있으니 따라해보는 것을 추천한다!!!!
+
+<br/>
+
+## www 주소
+
+url.net을 쳤을 때 자동으로 앞에 www가 붙는 것이 있고 붙지 않는 것이 있다.
+이는 url.net을 쳤을 때 www를 붙여주도록 설정을 해야하는데 설정하지 않은 것이다.
+naver.com을 쳤는데 www가 나오는 것은 www를 붙여줬기 때문이었다!!!!
