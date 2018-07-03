@@ -8,6 +8,8 @@
 
 [자습서: AWS Elastic Beanstalk를 사용하여 .NET 샘플 애플리케이션을 배포하는 방법](https://docs.aws.amazon.com/ko_kr/elasticbeanstalk/latest/dg/create_deploy_NET.quickstart.html)에서 정보를 가져왔습니다.
 
+
+
 먼저 Elastic Beanstalk 콘솔에서 새 애플리케이션 생성 마법사를 사용하여 애플리케이션 환경을 생성합니다. [Platform]에서 [.NET]을 선택합니다.
 
 ### 환경을 시작하려면(콘솔)
