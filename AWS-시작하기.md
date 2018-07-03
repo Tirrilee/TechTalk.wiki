@@ -16,7 +16,7 @@
 
 ### 환경을 시작하려면(콘솔)
 
-1. 미리 구성된 다음 링크를 사용하여 **Elastic Beanstalk 콘솔** 을 엽니다. console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced
+1. 미리 구성된 다음 링크를 사용하여 **[Elastic Beanstalk 콘솔](console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced)** 을 엽니다. 
 
 2. **[Platform]** 에서 애플리케이션에서 사용하는 언어에 맞는 플랫폼을 선택합니다.
 
