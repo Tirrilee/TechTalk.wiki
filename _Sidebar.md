@@ -74,6 +74,9 @@
     - [API 개발 시 오류 해결](https://github.com/Tirrilee/TechTalk/wiki/Web-API-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0)
     - [API 개발 정보](https://github.com/Tirrilee/TechTalk/wiki/API-%EA%B0%9C%EB%B0%9C-%EC%A0%95%EB%B3%B4)
 
+* Server
+    - [AWS 시작하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
+
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
