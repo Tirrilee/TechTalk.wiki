@@ -48,7 +48,7 @@
 
 <br/>
 
-# 그림 (1. AWS 시작하기)
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.%20AWS%20%E1%84%89%E1%85%B5%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%92%E1%85%A1%E1%84%80%E1%85%B5.png"/>
 
 1. 위의 그림이 뜨는 페이지에서 ``모든 서비스 > EC2`` 를 클릭합니다.
 
