@@ -2,7 +2,7 @@
 
 자 이제 AWS를 시작해봅시당!
 
-<hr/>
+<br/>
 
 ## 환경 생성 (.NET Framework 기준)
 
