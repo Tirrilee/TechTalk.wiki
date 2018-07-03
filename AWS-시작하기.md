@@ -66,7 +66,7 @@
 
 6. DB 정보는
 ```
-host : AWS RDB endpoint
+host : AWS RDB endpoint (endpoint에서 뒤에 붙은 :3306은 포트번호이기 때문에 :와 함께 제외하고 넣어줘야합니다.)
 id   : 개발자가 만든 계정
 pw   : 개발자가 설정한 패스워드
 ```
