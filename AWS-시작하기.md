@@ -12,6 +12,8 @@
 
 먼저 Elastic Beanstalk 콘솔에서 새 애플리케이션 생성 마법사를 사용하여 애플리케이션 환경을 생성합니다. **[Platform]** 에서 **[.NET]** 을 선택합니다.
 
+<br/>
+
 ### 환경을 시작하려면(콘솔)
 
 1. 미리 구성된 다음 링크를 사용하여 **Elastic Beanstalk 콘솔** 을 엽니다. console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced
