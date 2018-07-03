@@ -6,6 +6,9 @@
 
 ## 환경 생성 (.NET Framework 기준)
 
+일단 기본적으로 ``계정을 생성 > 콘솔에 로그인 > 웹앱 구축``으로 들어갑니다.
+
+이후부터는 
 [자습서: AWS Elastic Beanstalk를 사용하여 .NET 샘플 애플리케이션을 배포하는 방법](https://docs.aws.amazon.com/ko_kr/elasticbeanstalk/latest/dg/create_deploy_NET.quickstart.html)에서 정보를 가져왔습니다.
 
 <br/>
