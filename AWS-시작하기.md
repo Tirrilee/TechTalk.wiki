@@ -55,6 +55,8 @@
 
 또한 접속을 하더라도 해당 계정이 권한을 가지고 있지 않으면 Stored Procedure를 생성하기 어렵습니다. 따라서 2개의 권한을 풀어주기 위하여 아래의 과정이 필요합니다.
 
+아래의 설명이 부족하시면 [AWS RDS 인스턴스 생성하기](http://devmango.tistory.com/19)해주시길 바랍니다.
+
 <br/>
 
 ### 1. DB Parameter Group 생성
