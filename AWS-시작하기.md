@@ -99,10 +99,12 @@ collation_server                : utf8_general_ci
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/6.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%201.png"/>
 
+
 #### 5. ``데이터베이스 옵션`` > ``DB 파라미터 그룹``
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/7.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%202.png"/>
+
 
 #### 6. 하지만 끝나지 않았습니다. 재부팅!!!!
 
@@ -112,6 +114,9 @@ collation_server                : utf8_general_ci
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/9.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC%20%E1%84%87%E1%85%A9%E1%84%85%E1%85%B2.png"/>
 
 재부팅!!!! 두둥
+
+
+
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/10.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC.png"/>
 
 <br/>
@@ -125,10 +130,15 @@ RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/14.%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png"/>
 
+
+
 #### 2. ``인스턴스 수정`` > ``보안 그룹`` 생성한 것으로 변경
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/15.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
+
+
+
 
 #### 3. 아래와 같이 보안 그룹이 나와야 합니다.
 
@@ -142,6 +152,7 @@ RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/17.%20%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%85%E1%85%AD.png"/>
+
 
 <br/>
 
