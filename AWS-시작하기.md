@@ -64,6 +64,7 @@
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8.png"/>
 
+
 #### 2. ``파라미터 그룹 생성`` 정보 채우기
 
 
@@ -102,13 +103,15 @@ collation_server                : utf8_general_ci
 
 #### 5. ``데이터베이스 옵션`` > ``DB 파라미터 그룹``
 
+을 아까 생성해준 것으로 선택합니다.
+
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/7.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%202.png"/>
 
 
 #### 6. 하지만 끝나지 않았습니다. 재부팅!!!!
 
-재부팅 전! (**재시작 보류 중**)
+재부팅 전! (**재시작 보류 중** 으로 선택되어있습니다.)
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/9.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC%20%E1%84%87%E1%85%A9%E1%84%85%E1%85%B2.png"/>
@@ -120,10 +123,11 @@ collation_server                : utf8_general_ci
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/10.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC.png"/>
 
 <br/>
+<br/>
 
 ### 2. 보안 그룹 설정하기
 
-#### 1. ``보안 그룹 생성`` > 정보 입력
+#### 1. ``보안 그룹 생성`` 정보 입력
 
 RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 
@@ -147,6 +151,7 @@ RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 
 #### 4. ``파라미터 그룹`` / ``보안 그룹`` 을 확인합니다.
 
+모두 잘 설정되어있으면 완성!!!!! :)
 
 (**ebdb** 로 데이터 베이스가 되어있습니다! 꼭 ebdb에서 써야하는 듯)
 
@@ -154,6 +159,7 @@ RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/17.%20%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%85%E1%85%AD.png"/>
 
 
+<br/>
 <br/>
 
 ### DB Instance
