@@ -57,19 +57,19 @@
 
 <br/>
 
-#### 1. DB Parameter Group 생성
+### 1. DB Parameter Group 생성
 
-1. ``RDS 대시보드`` > ``파라미터 그룹`` > ``파라미터 그룹 생성``
+#### 1. ``RDS 대시보드`` > ``파라미터 그룹`` > ``파라미터 그룹 생성``
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8.png"/>
 
-2. ``파라미터 그룹 생성`` 정보 채우기
+#### 2. ``파라미터 그룹 생성`` 정보 채우기
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png"/>
 
-3. ``파라미터 편집``
+#### 3. ``파라미터 편집``
 
 새로 생성한 파라미터를 클릭하고 파라미터 편집을 누릅니다.
 
@@ -94,19 +94,19 @@ collation_connection            : utf8_general_ci
 collation_server                : utf8_general_ci
 ```
 
-4. ``인스턴스 작업`` > ``수정``
+#### 4. ``인스턴스 작업`` > ``수정``
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/6.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%201.png"/>
 
-5. ``데이터베이스 옵션`` > ``DB 파라미터 그룹``
+#### 5. ``데이터베이스 옵션`` > ``DB 파라미터 그룹``
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/7.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%202.png"/>
 
-6. 하지만 끝나지 않았습니다. 재부팅!!!!
+#### 6. 하지만 끝나지 않았습니다. 재부팅!!!!
 
-재부팅 전! (**재시작 보류**)
+재부팅 전! (**재시작 보류 중**)
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/9.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC%20%E1%84%87%E1%85%A9%E1%84%85%E1%85%B2.png"/>
@@ -116,26 +116,26 @@ collation_server                : utf8_general_ci
 
 <br/>
 
-#### 2. 보안 그룹 설정하기
+### 2. 보안 그룹 설정하기
 
-1. ``보안 그룹 생성`` > 정보 입력
+#### 1. ``보안 그룹 생성`` > 정보 입력
 
 RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/14.%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png"/>
 
-2. ``인스턴스 수정`` > ``보안 그룹`` 생성한 것으로 변경
+#### 2. ``인스턴스 수정`` > ``보안 그룹`` 생성한 것으로 변경
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/15.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
 
-3. 아래와 같이 보안 그룹이 나와야 합니다.
+#### 3. 아래와 같이 보안 그룹이 나와야 합니다.
 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/16.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%8C%E1%85%A5%E1%86%A8%E1%84%8B%E1%85%AD%E1%86%BC.png"/>
 
-4. ``파라미터 그룹`` / ``보안 그룹`` 을 확인합니다.
+#### 4. ``파라미터 그룹`` / ``보안 그룹`` 을 확인합니다.
 
 
 (**ebdb** 로 데이터 베이스가 되어있습니다! 꼭 ebdb에서 써야하는 듯)
@@ -155,6 +155,8 @@ default db는 ``ebdb``입니다.
 ### mysql workbench에 연결하기
 
 DB 정보를 입력하고 DB에 접속합니다.
+
+
 ```
 host : AWS RDB endpoint (endpoint에서 뒤에 붙은 :3306은 포트번호이기 때문에 :와 함께 제외하고 넣어줘야합니다.)
 id   : 개발자가 만든 계정
