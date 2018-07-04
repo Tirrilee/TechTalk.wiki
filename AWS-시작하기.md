@@ -6,9 +6,9 @@
 
 ## 환경 생성 (.NET Framework 기준)
 
-일단 기본적으로 ``계정을 생성 > 콘솔에 로그인 > 웹앱 구축``으로 들어갑니다.
+일단 기본적으로 ``계정 생성`` > ``콘솔에 로그인`` > ``웹앱 구축``으로 들어갑니다.
 
-이후부터는 
+이후부터는
 [자습서: AWS Elastic Beanstalk를 사용하여 .NET 샘플 애플리케이션을 배포하는 방법](https://docs.aws.amazon.com/ko_kr/elasticbeanstalk/latest/dg/create_deploy_NET.quickstart.html)에서 정보를 가져왔습니다.
 
 <br/>
@@ -19,7 +19,7 @@
 
 ### 환경을 시작하려면(콘솔)
 
-1. 미리 구성된 다음 링크를 사용하여 **[Elastic Beanstalk 콘솔](console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced)** 을 엽니다. 
+1. 미리 구성된 다음 링크를 사용하여 **[Elastic Beanstalk 콘솔](console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced)** 을 엽니다.
 
 2. **[Platform]** 에서 애플리케이션에서 사용하는 언어에 맞는 플랫폼을 선택합니다.
 
@@ -33,7 +33,7 @@
 
 <br/>
 
-### 환경에 DB 인스턴스를 추가하려면
+### 환경에 DB 인스턴스를 추가하려면 (ebdb)
 
 1. Elastic Beanstalk 콘솔을 엽니다.
 
@@ -49,35 +49,90 @@
 
 <br/>
 
-### mysql workbench에 연결하기
+### MySql Workbench 연결 및 Store Procedure 생성을 위한 권한 수정
 
 일단 AWS를 만들면 자신의 연습용 디비를 백업해서 올려야 합니다. 하지만 아무런 설정도 하지 않으면 mysql workbench에 연결되지 않습니다. 이는 **inbound** 즉 밖에서 안으로 들어오는, 외부의 사용자가 내 서버에 접속하는 bound를 열어 놓지 않았기 때문입니다.
 
+또한 접속을 하더라도 해당 계정이 권한을 가지고 있지 않으면 Stored Procedure를 생성하기 어렵습니다. 따라서 2개의 권한을 풀어주기 위하여 아래의 과정이 필요합니다.
+
 <br/>
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.%20AWS%20%E1%84%89%E1%85%B5%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%92%E1%85%A1%E1%84%80%E1%85%B5.png"/>
+#### DB Parameter Group 생성
 
+1. ``RDS 대시보드`` > ``파라미터 그룹`` > ``파라미터 그룹 생성``
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8.png"/>
 
-1. 위의 그림이 뜨는 페이지에서 ``모든 서비스 > EC2`` 를 클릭합니다.
+2. ``파라미터 그룹 생성`` 정보 채우기
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png"/>
 
-2. EC2 대시보드에서 ``네트워크 및 보안 > 보안 그룹`` 을 선택합니다.
+3. ``파라미터 편집``
 
-3. 여러가지 그룹들이 나오는데 Database 관련 그룹명을 클릭하면 아래에 설정을 하는 탭이 나타나게 됩니다.
+새로 생성한 파라미터를 클릭하고 파라미터 편집을 누릅니다.
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/3.Paramter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%91%E1%85%A7%E1%86%AB%E1%84%8C%E1%85%B5%E1%86%B8.png"/>
 
-4. ``인바운드 규칙`` 에서 ``유형 : 모든 트래픽``, ``프로토콜 : 모두``, ``포트 범위 : 모두``, ``소스 : 0.0.0.0``으로 설정해줍니다. (소스는 0.0.0.0/0, ::/0 이렇게 두개가 생성됩니다.)
+파라미터를 수정합니다.
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/4.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%80%E1%85%AF%E1%86%AB%E1%84%92%E1%85%A1%E1%86%AB%20%E1%84%89%E1%85%A5%E1%86%AF%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
+```
+log_bin_trust_function_creators : 1 (권한 설정)
+charset_set_client              : utf8
+charset_set_connection          : utf8
+charset_set_database            : utf8
+charset_set_filesystem          : utf8
+charset_set_results             : utf8
+charset_set_server              : utf8
+collation_connection            : utf8_general_ci
+collation_server                : utf8_general_ci
+```
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.%20DB%20%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%87%E1%85%A1%E1%84%8B%E1%85%AE%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%80%E1%85%B2%E1%84%8E%E1%85%B5%E1%86%A8.png"/>
+4. ``인스턴스 작업`` > ``수정``
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/6.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%201.png"/>
 
+5. ``데이터베이스 옵션`` > ``DB 파라미터 그룹``
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/7.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%202.png"/>
 
-5. 적용을 하고 DB에 들어갑니다.
+6. 하지만 끝나지 않았습니다. 재부팅!!!!
 
-6. DB 정보는
+재부팅 전! (**재시작 보류**)
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/9.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC%20%E1%84%87%E1%85%A9%E1%84%85%E1%85%B2.png"/>
+
+재부팅!!!! 두둥
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/10.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%8C%E1%85%A2%E1%84%87%E1%85%AE%E1%84%90%E1%85%B5%E1%86%BC.png"/>
+
+<br/>
+
+#### 보안 그룹 설정하기
+
+1. ``보안 그룹 생성`` > 정보 입력
+
+RDS 대시보드 > 보안 그룹 > 보안 그룹 생성
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/14.%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png"/>
+
+2. ``인스턴스 수정`` > ``보안 그룹`` 생성한 것으로 변경
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/15.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
+
+3. 아래와 같이 보안 그룹이 나와야 합니다.
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/16.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%87%E1%85%A9%E1%84%8B%E1%85%A1%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8%20%E1%84%8C%E1%85%A5%E1%86%A8%E1%84%8B%E1%85%AD%E1%86%BC.png"/>
+
+4. ``파라미터 그룹`` / ``보안 그룹`` 을 확인합니다.
+(**ebdb** 로 데이터 베이스가 되어있습니다! 꼭 ebdb에서 써야하는 듯)
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/17.%20%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%85%E1%85%AD.png"/>
+
+<br/>
+
+### DB Instance
+
+default db는 ``ebdb``입니다.
+새로운 인스턴스를 생성하고 위에서 생성한 ``Parameter Group`` / ``보안 그룹`` 을 설정해주면 연결이 가능합니다! :)
+
+<br/>
+
+### mysql workbench에 연결하기
+
+DB 정보를 입력하고 DB에 접속합니다.
 ```
 host : AWS RDB endpoint (endpoint에서 뒤에 붙은 :3306은 포트번호이기 때문에 :와 함께 제외하고 넣어줘야합니다.)
 id   : 개발자가 만든 계정
 pw   : 개발자가 설정한 패스워드
 ```
-
-7. 완성!
 
 테스트 용도로 인바운드 규칙을 모두 열어놓았지만, **Product에서는 어플리케이션이 있는 서버의 IP만 열어놓고 모두 닫아야** 합니다.
