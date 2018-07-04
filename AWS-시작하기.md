@@ -57,7 +57,7 @@
 
 <br/>
 
-#### DB Parameter Group 생성
+#### 1. DB Parameter Group 생성
 
 1. ``RDS 대시보드`` > ``파라미터 그룹`` > ``파라미터 그룹 생성``
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20%E1%84%80%E1%85%B3%E1%84%85%E1%85%AE%E1%86%B8.png"/>
@@ -100,7 +100,7 @@ collation_server                : utf8_general_ci
 
 <br/>
 
-#### 보안 그룹 설정하기
+#### 2. 보안 그룹 설정하기
 
 1. ``보안 그룹 생성`` > 정보 입력
 
