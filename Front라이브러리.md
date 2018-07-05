@@ -1,3 +1,5 @@
+## Video 태그 Full size
+```javascript
 <script type="text/javascript">
 	var $video  = $('video'),
     $window = $(window); 
@@ -16,3 +18,4 @@
 	    });
 	}).resize();
 </script>
+```
