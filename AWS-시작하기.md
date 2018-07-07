@@ -205,11 +205,11 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 배포를 위하는 프로젝트에 오른쪽 클릭 > AWS Deployment를 누릅니다.
 
+그리고 계정 옆에 작은 + 버튼이 있는 데 그 버튼을 누르면 아래와 같은 그림이 나타날 것입니다.
+
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/AWSAccountSettingInVS.PNG"/>
 
-위의 화면이 나올 것입니다.
-
-저는 지금 모든 정보를 채워넣었지만, 이제 AWS에서 각 정보를 찾는 법을 설명드리겠습니다.
+저는 지금 모든 정보를 채워넣었지만, 정보를 찾기가 매우 힘들었으니, AWS에서 각 정보를 찾는 법을 적어놓겠습니다.
 
 <br/>
 
