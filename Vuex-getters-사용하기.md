@@ -43,7 +43,6 @@ export const store = new Vuex.Store({
 
 <script>
 import SearchBar from '../components/shelter/SearchBar'
-import FilterByPeriod from '../components/shelter/FilterByPeriod'
 
 export default {
   computed:{
