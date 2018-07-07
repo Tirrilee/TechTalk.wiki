@@ -17,7 +17,7 @@
 
 <br/><hr/><br/>
 
-### 환경을 시작하려면(콘솔)
+## 환경을 시작하려면(콘솔)
 
 1. 미리 구성된 다음 링크를 사용하여 **[Elastic Beanstalk 콘솔](console.aws.amazon.com/elasticbeanstalk/home#/newApplication?applicationName=tutorials&environmentType=LoadBalanced)** 을 엽니다.
 
@@ -33,7 +33,7 @@
 
 <br/><hr/><br/>
 
-### 환경에 DB 인스턴스를 추가하려면 (ebdb)
+## 환경에 DB 인스턴스를 추가하려면 (ebdb)
 
 1. Elastic Beanstalk 콘솔을 엽니다.
 
@@ -187,7 +187,7 @@ pw   : 개발자가 설정한 패스워드
 
 <br/><hr/><br>
 
-### Visual Studio 2017에서 배포하기
+## Visual Studio 2017에서 배포하기
 
 <br/>
 
