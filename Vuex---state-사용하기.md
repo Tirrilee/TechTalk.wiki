@@ -1,5 +1,3 @@
-## state 사용
-
 ### store.js
 ```javascript
 import Vue from 'vue'
