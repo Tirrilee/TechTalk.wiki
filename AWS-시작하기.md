@@ -185,4 +185,70 @@ pw   : 개발자가 설정한 패스워드
 테스트 용도로 인바운드 규칙을 모두 열어놓았지만, **Product에서는 어플리케이션이 있는 서버의 IP만 열어놓고 모두 닫아야** 합니다.
 
 
-<br/><hr/><br/>
+<br/><hr/><br>
+
+### Visual Studio 2017에서 배포하기
+
+<br/>
+
+AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너무 쉽고 편하고 짱좋은 AWS ToolKit을 설치해보도록 하겠습니다.
+
+참고로 Mac Visual Studio에서는 되지 않으니 Window10을 이용해야하고 Mac은 BootCamp를 이용해야 합니다 (^^..후..)
+
+### AWS ToolKit 사용하기
+
+[AWS ToolKit for Visual Studio](https://aws.amazon.com/ko/visualstudio/)를 이용해서 AWS ToolKit을 설치해줍니다.
+
+설치를 쭉 진행하고 (next만 누르면 됩니다.) Visual Studio를 켜줍니다.
+
+배포를 위하는 프로젝트에 오른쪽 클릭 > AWS Deployment를 누릅니다.
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/AWSAccountSettingInVS.PNG"/>
+
+위의 화면이 나올 것입니다.
+
+저는 지금 모든 정보를 채워넣었지만, 이제 AWS에서 각 정보를 찾는 법을 설명드리겠습니다.
+
+### AWS ToolKit 정보 채워넣기
+
+#### 1. Profile Name, Access Key ID
+
+- [AWS](https://aws.amazon.com/ko/free/?sc_channel=PS&sc_campaign=acquisition_KR&sc_publisher=google&sc_medium=english_cloud_computing_hv_b&sc_content=aws_core_e&sc_detail=aws&sc_category=cloud_computing&sc_segment=188903893168&sc_matchtype=e&sc_country=KR&s_kwcid=AL!4422!3!188903893168!e!!g!!aws&ef_id=Wzh6cAAAALBIS2vT:20180707090016:s)에 들어가서 자신의 계정으로 로그인합니다.
+
+-  내 계정
+
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Account%20ID.PNG"/>
+
+
+#### 2. Access Key ID, Secret Access ID
+
+- 내 계정 > 내 보안 자격 증명
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%EB%B3%B4%EC%95%88%20%EC%9E%90%EA%B2%A9%20%EC%A6%9D%EB%AA%85.PNG"/>
+
+- 보안 자격 증명으로 계속
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%EB%B3%B4%EC%95%88%20%EC%9E%90%EA%B2%A9%20%EC%A6%9D%EB%AA%85%201.PNG"/>
+
+- 새 엑세스 키 만들기
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%EB%B3%B4%EC%95%88%20%EC%9E%90%EA%B2%A9%20%EC%A6%9D%EB%AA%85%202.PNG"/>
+
+
+- 엑셀 파일에서 Access Key ID, Secret Access ID를 복사 붙여넣기 하시면 됩니다!!!
+
+
+#### 3. 이후 계정이 설정되었으면, 자신의 서버가 있는 위치를 선택합니다.
+
+#### 4. 자신이 만들어진 환경이 있다면 그 환경을 선택하고
+
+#### 5. next > next > deploy!!!!!!!!!!
