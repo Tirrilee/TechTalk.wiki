@@ -1,5 +1,5 @@
 ## Overview
-state를 사용하여 데이터 바인딩을 할 때 methods와 computed 속성에 따른 차이를 알아보려고 한다.
+State를 사용하여 데이터 바인딩을 할 때 methods와 computed 속성에 따른 차이를 알아보려고 한다.
 
 - methods
     - onclick과 같은 함수에 사용한다.
