@@ -97,8 +97,6 @@ export const store = new Vuex.Store({
 <template>
   <div class="container">
     <app-search></app-search>
-    <app-filter-by-period></app-filter-by-period>
-    <div><br> Parents counter : {{ this.$store.state.period }} <br></div>
     <ul>
       <li v-for="product in products">
         <span class="name">{{ product.name }}</span>
@@ -110,7 +108,6 @@ export const store = new Vuex.Store({
 
 <script>
 import SearchBar from '../components/shelter/SearchBar'
-import FilterByPeriod from '../components/shelter/FilterByPeriod'
 
 export default {
   computed:{
@@ -119,8 +116,7 @@ export default {
     }
   },
   components: {
-    'app-search': SearchBar,
-    'app-filter-by-period': FilterByPeriod
+    'app-search': SearchBar
   }
 }
 </script>
