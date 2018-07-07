@@ -215,8 +215,6 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 ### AWS ToolKit 정보 채워넣기
 
-<br/>
-
 #### 1. Profile Name, Access Key ID
 
 <br/>
