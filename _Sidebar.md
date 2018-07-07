@@ -5,8 +5,9 @@
     - [Create Django Package3](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-3)
     - [Create Django Package4](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-4)
 - Vue
-    - [Vuex - state 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-state-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
-    - [Vues - getter 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-getters-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+    - [Vuex - State 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-state-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+    - [Vues - Getter 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-getters-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+    - [Vues - Mutations 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-mutations-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 - PWA
     - [PWA 개요](https://github.com/Tirrilee/TechTalk/wiki/PWA-%EA%B0%9C%EC%9A%94)
     - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
