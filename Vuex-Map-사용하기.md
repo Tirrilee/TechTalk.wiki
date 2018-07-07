@@ -31,7 +31,7 @@ export default {
       return this.$store.state.products;
     },
     ...mapGetters([
-      'reduceProuducts'
+      'saleProducts'
     ])
   },
   methods:{
