@@ -11,7 +11,7 @@
     - [Vuex - Actions 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-Actions-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [Vuex - Map 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-Map-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 - Vue 예제
-    - [검색바 구현]()
+    - [Vuex 검색바 구현](https://github.com/Tirrilee/TechTalk/wiki/Vuex-%EA%B2%80%EC%83%89%EB%B0%94-%EA%B5%AC%ED%98%84)
 - PWA
     - [PWA 개요](https://github.com/Tirrilee/TechTalk/wiki/PWA-%EA%B0%9C%EC%9A%94)
     - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
