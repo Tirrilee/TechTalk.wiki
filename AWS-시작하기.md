@@ -249,7 +249,7 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%EB%B3%B4%EC%95%88%20%EC%9E%90%EA%B2%A9%20%EC%A6%9D%EB%AA%85%202.PNG"/>
 
-<br/>
+<br/><br/>
 
 - 엑셀 파일에서 Access Key ID, Secret Access ID를 복사 붙여넣기 하시면 됩니다!!!
 
@@ -257,11 +257,7 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 #### 3. 이후 계정이 설정되었으면, 자신의 서버가 있는 위치를 선택합니다.
 
-<br/>
-
 #### 4. 자신이 만들어진 환경이 있다면 그 환경을 선택하고
-
-<br/>
 
 #### 5. next > next > deploy!!!!!!!!!!
 
