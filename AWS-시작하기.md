@@ -195,6 +195,8 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 참고로 Mac Visual Studio에서는 되지 않으니 Window10을 이용해야하고 Mac은 BootCamp를 이용해야 합니다 (^^..후..)
 
+<br/>
+
 ### AWS ToolKit 사용하기
 
 [AWS ToolKit for Visual Studio](https://aws.amazon.com/ko/visualstudio/)를 이용해서 AWS ToolKit을 설치해줍니다.
@@ -209,7 +211,11 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 저는 지금 모든 정보를 채워넣었지만, 이제 AWS에서 각 정보를 찾는 법을 설명드리겠습니다.
 
+<br/>
+
 ### AWS ToolKit 정보 채워넣기
+
+<br/>
 
 #### 1. Profile Name, Access Key ID
 
@@ -222,6 +228,7 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Account%20ID.PNG"/>
 
+<br/>
 
 #### 2. Access Key ID, Secret Access ID
 
@@ -246,9 +253,16 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 - 엑셀 파일에서 Access Key ID, Secret Access ID를 복사 붙여넣기 하시면 됩니다!!!
 
+<br/>
 
 #### 3. 이후 계정이 설정되었으면, 자신의 서버가 있는 위치를 선택합니다.
 
+<br/>
+
 #### 4. 자신이 만들어진 환경이 있다면 그 환경을 선택하고
 
+<br/>
+
 #### 5. next > next > deploy!!!!!!!!!!
+
+<br/><hr/><br/>
