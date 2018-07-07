@@ -217,8 +217,6 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 
 #### 1. Profile Name, Access Key ID
 
-<br/>
-
 - [AWS](https://aws.amazon.com/ko/free/?sc_channel=PS&sc_campaign=acquisition_KR&sc_publisher=google&sc_medium=english_cloud_computing_hv_b&sc_content=aws_core_e&sc_detail=aws&sc_category=cloud_computing&sc_segment=188903893168&sc_matchtype=e&sc_country=KR&s_kwcid=AL!4422!3!188903893168!e!!g!!aws&ef_id=Wzh6cAAAALBIS2vT:20180707090016:s)에 들어가서 자신의 계정으로 로그인합니다.
 
 -  내 계정 > 계정 설정
@@ -228,8 +226,6 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 <br/>
 
 #### 2. Access Key ID, Secret Access ID
-
-<br/>
 
 - 내 계정 > 내 보안 자격 증명
 
