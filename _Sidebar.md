@@ -12,6 +12,7 @@
     - [Vuex - Map 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-Map-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 - Vue 예제
     - [Vuex 검색바 구현](https://github.com/Tirrilee/TechTalk/wiki/Vuex-%EA%B2%80%EC%83%89%EB%B0%94-%EA%B5%AC%ED%98%84)
+    - [Vuex 데이터 업데이트](https://github.com/Tirrilee/TechTalk/wiki/Vuex-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8)
 - NativeScript Vue
     - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/NativeScript-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [SearchBar 구현](https://github.com/Tirrilee/TechTalk/wiki/Custom-SearchBar)
