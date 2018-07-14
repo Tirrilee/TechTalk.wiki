@@ -70,7 +70,6 @@
 
 * 기술 블로그 & ETC
     - [잡다한 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-%EC%A7%80%EC%8B%9D)
-    - [Realtime Service 구현 시 Delay 줄이기](https://github.com/Tirrilee/TechTalk/wiki/RealTime-Service-%EA%B5%AC%ED%98%84-%EC%8B%9C-Delay-%EC%A4%84%EC%9D%B4%EA%B8%B0)
     - [Clean Code](https://github.com/Tirrilee/TechTalk/wiki/Clean-Code)
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
