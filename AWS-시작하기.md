@@ -256,3 +256,106 @@ AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너�
 #### 5. next > next > deploy!!!!!!!!!!
 
 <br/><hr/><br/>
+
+## 환경 생성 (Ubuntu 기준)
+
+### mysql 환경 설정
+
+<br/>
+
+#### 1. mysql install
+
+```
+# MySQL 5.7 설치
+sudo apt-get install mysql-server-5.7
+
+
+service mysql start
+sudo /etc/init.d/mysql restart
+```
+
+<br/>
+
+#### 2. 사용자 계정 생성
+```
+-- 사용자 계정 생성
+ create user '아이디'@호스트 identified by '비밀번호';
+
+ -- 로컬 접속계정 생성
+ create user '아이디'@localhost identified by '비밀번호';
+
+ -- 모든 IP로 접속가능한 계정 생성
+ create user '아이디'@'%' identified by '비밀번호';
+```
+
+<br/>
+
+#### 3. 사용자 권한 설정
+
+```
+-- 사용자 권한 설정
+GRANT ALL PRIVILEGES ON 데이터베이스명.테이블명 TO '아이디'@'호스트' IDENTIFIED BY '비밀번호';
+
+-- 모든 데이터베이스, 모든 테이블, 모든 IP 접속 허용
+GRANT ALL PRIVILEGES ON *.* TO '아이디'@'%' IDENTIFIED BY '비밀번호';
+
+-- 특정 데이터베이스, 모든 테이블  모든 IP 접속 허용
+-- ex) test 라는 데이터베에스의 모든 테이블, 모든 IP 접속하도록 권한부여
+GRANT ALL PRIVILEGES ON test.* TO '아이디'@'%' IDENTIFIED BY '비밀번호';
+
+-- 모든 데이터베이스, 모든 테이블, 특정 대역 IP 접속 허용
+-- ex) 192.168 로 시작하는 IP에 대해 접속하도록 권한 부여
+GRANT ALL PRIVILEGES ON *.* TO '아이디'@'192.168.%' IDENTIFIED BY '비밀번호';
+
+-- 모든 데이터베이스, 모든 테이블, 특정 IP만 접속 허용
+-- ex) 192.168.22.33 IP에 대해 접속하도록 권한 부여
+GRANT ALL PRIVILEGES ON *.* TO '아이디'@'192.168.22.33' IDENTIFIED BY '비밀번호';
+
+-- 모든 데이터베이스, 모든 테이블, 로컬에서만
+GRANT ALL PRIVILEGES ON *.* TO '아이디'@localhost IDENTIFIED BY '비밀번호';
+```
+
+<br/>
+
+#### 3. 사용자 권한 설정
+```
+-- 권한 적용
+ flush privileges;
+```
+
+```
+-- mysql 데이터베이스 선택
+use mysql;
+
+--  user 테이블
+select host, user from user;
+```
+
+<br/>
+
+#### 4. 설정 파일 변경
+```
+cd /etc/mysql/mysql.conf.d
+
+# mysqld.cnf 파일편집
+sudo vi mysqld.cnf
+```
+
+위의 설정파일로 가서
+``bind_address`` 부분을 주석처리 해야한다.
+
+<br/>
+
+#### 5. mysql을 재시작
+```
+# mysqld 재시작
+sudo /etc/init.d/mysql restart
+```
+
+<br/>
+
+#### AWS 인바운드 설정
+
+이렇게 해서 연결이 되지 않는다면 AWS 인바운드를 설정해야한다. (0:0:0:0) 으로 풀어줘야한다.
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/AWS_inbound_outbound.png"/>
