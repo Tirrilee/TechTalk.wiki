@@ -364,3 +364,26 @@ sudo /etc/init.d/mysql restart
 이렇게 해서 연결이 되지 않는다면 AWS 인바운드를 설정해야한다. (0:0:0:0) 으로 풀어줘야한다.
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/AWS_inbound_outbound.png"/>
+
+<br/>
+
+### nodejs 환경 설정
+
+<br/>
+
+**nodejs version 6 이상**
+```
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+**nodejs version 10**
+```
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+**nodejs 네이티브 빌드온 설치**
+```
+sudo apt-get install -y build-essential
+```
