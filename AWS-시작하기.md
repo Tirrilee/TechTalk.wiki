@@ -319,12 +319,15 @@ GRANT ALL PRIVILEGES ON *.* TO '아이디'@localhost IDENTIFIED BY '비밀번호
 
 <br/>
 
-#### 3. 사용자 권한 설정
+#### 4. 사용자 권한 적용
 ```
 -- 권한 적용
  flush privileges;
 ```
 
+<br/>
+
+#### 5. 사용자 권한 적용 확인
 ```
 -- mysql 데이터베이스 선택
 use mysql;
@@ -335,7 +338,7 @@ select host, user from user;
 
 <br/>
 
-#### 4. 설정 파일 변경
+#### 6. 설정 파일 변경
 ```
 cd /etc/mysql/mysql.conf.d
 
@@ -348,7 +351,7 @@ sudo vi mysqld.cnf
 
 <br/>
 
-#### 5. mysql을 재시작
+#### 7. mysql을 재시작
 ```
 # mysqld 재시작
 sudo /etc/init.d/mysql restart
