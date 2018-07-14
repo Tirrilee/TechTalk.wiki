@@ -74,7 +74,6 @@
     - [Web Hacking](https://github.com/Tirrilee/TechTalk/wiki/Web-Hacking)
     - [Protocol과 Socket 통신](https://github.com/Tirrilee/TechTalk/wiki/Protocol%EA%B3%BC-Socket-%ED%86%B5%EC%8B%A0)
     - [토스의 백엔드는 어떻게 자동화되는가](https://github.com/Tirrilee/TechTalk/wiki/%ED%86%A0%EC%8A%A4%EC%9D%98-%EB%B0%B1%EC%97%94%EB%93%9C%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%8F%99%ED%99%94%EA%B0%80-%EB%90%98%EB%8A%94%EA%B0%80)
-    - [좋은 개발자란?](https://github.com/Tirrilee/TechTalk/wiki/%EC%A2%8B%EC%9D%80-%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%9E%80)
     - [JWT 토큰에 대한 이해](https://github.com/Tirrilee/TechTalk/wiki/JWT-Token%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%ED%95%B4)
     - [정규식을 쓰자!](https://github.com/Tirrilee/TechTalk/wiki/Regex,-%EC%A0%95%EA%B7%9C%EC%8B%9D%EC%9D%84-%EC%93%B0%EC%9E%90!)
     - [암호화 알고리즘](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%94%ED%98%B8%ED%99%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
