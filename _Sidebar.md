@@ -17,6 +17,7 @@
     - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/NativeScript-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [SearchBar 구현](https://github.com/Tirrilee/TechTalk/wiki/Custom-SearchBar)
     - [Login 구현](https://github.com/Tirrilee/TechTalk/wiki/NativeScript-Login--%EA%B5%AC%ED%98%84)
+    - [ImagePicker]()
 - PWA
     - [PWA 개요](https://github.com/Tirrilee/TechTalk/wiki/PWA-%EA%B0%9C%EC%9A%94)
     - [React Redux](https://github.com/Tirrilee/TechTalk/wiki/React-Redux)
