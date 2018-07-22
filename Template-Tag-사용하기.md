@@ -1,3 +1,4 @@
+### 나머지 계산하는 방법
 ```html
 {% for p in posts %}
   <div class="post width1 height2 column 
