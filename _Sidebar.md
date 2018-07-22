@@ -31,7 +31,7 @@
     - [자동완성 위젯 만들기](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%90%EB%8F%99%EC%99%84%EC%84%B1-%EC%9C%84%EC%A0%AF-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - Django 사용하기
     - [S3 사용하기](https://github.com/Tirrilee/TechTalk/wiki/S3-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
-    - [Template Tag 사용하기]()
+    - [Template Tag 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Template-Tag-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [FBV와 CBV의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
     - [FBV와 CBV의 이해](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%9D%B4%ED%95%B4)
     - [실제 사용 예시](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%A4%EC%A0%9C-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%8B%9C)
