@@ -4,10 +4,10 @@
 ### template
 ```html
 {% if user.socialaccount_set.all.0.provider == 'kakao' %}
-	{{ user.socialaccount_set.all.0.extra_data.properties.nickname }}
+  {{ user.socialaccount_set.all.0.extra_data.properties.nickname }}
 {% elif user.socialaccount_set.all.0.provider == 'naver' %}
-	{{ user.socialaccount_set.all.0.extra_data.name }}
+  {{ user.socialaccount_set.all.0.extra_data.name }}
 {% else %}
-	{{ user }}
+  {{ user }}
 {% endif %}
 ```
