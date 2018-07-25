@@ -30,7 +30,7 @@
     - [별점 위젯 만들기](https://github.com/Tirrilee/TechTalk/wiki/%EB%B3%84%EC%A0%90-%EC%9C%84%EC%A0%AF-%EB%A7%8C%EB%93%A4%EA%B8%B0)
     - [자동완성 위젯 만들기](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%90%EB%8F%99%EC%99%84%EC%84%B1-%EC%9C%84%EC%A0%AF-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - Django 사용하기
-    - [allauth 커스텀]()
+    - [allauth 커스텀](https://github.com/Tirrilee/TechTalk/wiki/allauth-%EC%BB%A4%EC%8A%A4%ED%85%80%ED%95%98%EA%B8%B0)
     - [S3 사용하기](https://github.com/Tirrilee/TechTalk/wiki/S3-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [Template Tag 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Template-Tag-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [FBV와 CBV의 정의](https://github.com/Tirrilee/TechTalk/wiki/FBV%EC%99%80-CBV%EC%9D%98-%EC%A0%95%EC%9D%98)
