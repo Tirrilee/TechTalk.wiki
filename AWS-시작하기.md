@@ -387,3 +387,46 @@ sudo apt-get install -y nodejs
 ```
 sudo apt-get install -y build-essential
 ```
+
+<br/><hr/><br/>
+
+## mysql Procedure 한글 깨짐 현상 해결
+
+### AWS RDS 한글 변경
+
+<img src=""/>
+
+즉 parameter group을 설정해주는 곳에서 2개의 필터를 돌리고 utf8으로 변경한다.
+
+```
+1. charset    : utf8
+2. collation  : utf-general-ci
+```
+
+이후 설정한 캐릭터셋을 적용하기 위해 아래를 시행한다.
+
+```
+character-set-client-handshake : 0
+```
+
+이후 RDS를 재부팅해준다.
+
+### MySQL 설정
+
+#### 1. utf8 설정 확인
+```
+show variables like 'c%';
+```
+을 쳐서 일단 utf8 설정이 잘되었는지 확인한다.
+
+#### 2. DB를 utf8으로 설정을 변경시켜준다.
+
+### Procedure Input Parameter utf8 변경
+
+한글을 Parameter Input의 설정을 변경해줘야한다.
+
+```
+IN pi_name VARCHAR(100) CHARACTER SET UTF8
+```
+
+으로 변경을 해주면 한글 설정이 들어간다.
