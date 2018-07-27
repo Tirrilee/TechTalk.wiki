@@ -394,7 +394,7 @@ sudo apt-get install -y build-essential
 
 ### AWS RDS 한글 변경
 
-<img src=""/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20Group%20Setting.png"/>
 
 즉 parameter group을 설정해주는 곳에서 2개의 필터를 돌리고 utf8으로 변경한다.
 
@@ -403,7 +403,7 @@ sudo apt-get install -y build-essential
 2. collation  : utf-general-ci
 ```
 
-이후 설정한 캐릭터셋을 적용하기 위해 아래를 시행한다.
+이후 설정한 캐릭터셋을 적용하기 위해 아래를 적용한다.
 
 ```
 character-set-client-handshake : 0
