@@ -392,6 +392,8 @@ sudo apt-get install -y build-essential
 
 ## mysql Procedure 한글 깨짐 현상 해결
 
+<br/>
+
 ### AWS RDS 한글 변경
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Parameter%20Group%20Setting.png"/>
@@ -411,6 +413,8 @@ character-set-client-handshake : 0
 
 이후 RDS를 재부팅해준다.
 
+<br/>
+
 ### MySQL 설정
 
 #### 1. utf8 설정 확인
@@ -420,6 +424,8 @@ show variables like 'c%';
 을 쳐서 일단 utf8 설정이 잘되었는지 확인한다.
 
 #### 2. DB를 utf8으로 설정을 변경시켜준다.
+
+<br/>
 
 ### Procedure Input Parameter utf8 변경
 
