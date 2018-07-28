@@ -436,3 +436,37 @@ IN pi_name VARCHAR(100) CHARACTER SET UTF8
 ```
 
 으로 변경을 해주면 한글 설정이 들어간다.
+
+<br/><hr/><br/>
+
+## Window에 VM 연결하기
+
+<br/>
+
+#### 1. EC2에서 인스턴스를 선택한 다음에 연결을 클릭합니다.
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Window%20%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%A7%E1%86%AF%20%E1%84%89%E1%85%A5%E1%86%AF%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
+
+만약 포트가 열려있지 않으면 포트를 여는 법을 설정해줍니다.
+
+#### 2. 인스턴스의 보안그룹 변경 
+
+인스턴스의 보안그룹 > 인바운드
+
+RDP 3389 포트를 선택하고 확인 버튼을 누릅니다.
+
+#### 3. key pair 등록하기
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.%20key-pair%20instance%E1%84%8B%E1%85%A6%20%E1%84%83%E1%85%B3%E1%86%BC%E1%84%85%E1%85%A9%E1%86%A8%E1%84%92%E1%85%A1%E1%84%80%E1%85%B5.png"/>
+
+EC2의 목록을 보면 **키페어** 목록이 있습니다. 키페어를 클릭해서 키를 생성해줍니다.
+
+Elastic Beanstalk에 가서 key pair와 인스턴스를 연결해줍니다.
+
+#### 4. 이제 정말 연결하기
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/3.%20%E1%84%8B%E1%85%A1%E1%86%B7%E1%84%92%E1%85%A9%20%E1%84%80%E1%85%A1%E1%84%8C%E1%85%A7%E1%84%8B%E1%85%A9%E1%84%80%E1%85%B5.png"/>
+
+**암호 가져오기** 에서 위에서 생성한 키 파일을 넣어주면 암호가 나옵니다.
+
+**연결하기** 에서 rdp 확장자를 다운받아주고 클릭해주면 연결됩니다!
