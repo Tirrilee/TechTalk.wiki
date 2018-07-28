@@ -441,9 +441,7 @@ IN pi_name VARCHAR(100) CHARACTER SET UTF8
 
 ## Window에 VM 연결하기
 
-<br/>
-
-#### 1. EC2에서 인스턴스를 선택한 다음에 연결을 클릭합니다.
+### 1. EC2에서 인스턴스를 선택한 다음에 연결을 클릭합니다.
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.Window%20%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%80%E1%85%A7%E1%86%AF%20%E1%84%89%E1%85%A5%E1%86%AF%E1%84%8C%E1%85%A5%E1%86%BC.png"/>
 
@@ -451,7 +449,7 @@ IN pi_name VARCHAR(100) CHARACTER SET UTF8
 
 <br/>
 
-#### 2. 인스턴스의 보안그룹 변경 
+### 2. 인스턴스의 보안그룹 변경 
 
 인스턴스의 보안그룹 > 인바운드
 
@@ -459,7 +457,7 @@ RDP 3389 포트를 선택하고 확인 버튼을 누릅니다.
 
 <br/>
 
-#### 3. key pair 등록하기
+### 3. key pair 등록하기
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.%20key-pair%20instance%E1%84%8B%E1%85%A6%20%E1%84%83%E1%85%B3%E1%86%BC%E1%84%85%E1%85%A9%E1%86%A8%E1%84%92%E1%85%A1%E1%84%80%E1%85%B5.png"/>
 
@@ -469,7 +467,7 @@ Elastic Beanstalk에 가서 key pair와 인스턴스를 연결해줍니다.
 
 <br/>
 
-#### 4. 이제 정말 연결하기
+### 4. 이제 정말 연결하기
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/3.%20%E1%84%8B%E1%85%A1%E1%86%B7%E1%84%92%E1%85%A9%20%E1%84%80%E1%85%A1%E1%84%8C%E1%85%A7%E1%84%8B%E1%85%A9%E1%84%80%E1%85%B5.png"/>
 
