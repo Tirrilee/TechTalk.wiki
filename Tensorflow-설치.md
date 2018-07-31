@@ -8,6 +8,6 @@
 - [설치하기](https://developer.nvidia.com/cudnn)
 
 ### Tensorflow 설치
-```python
+```bash
 pip3 install --upgrade tensorflow-gpu
 ```
