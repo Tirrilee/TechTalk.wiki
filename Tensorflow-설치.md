@@ -6,3 +6,8 @@
 - [설치하기](https://developer.nvidia.com/cuda-downloads) 
 ### cuDNN 5.1 설치
 - [설치하기](https://developer.nvidia.com/cudnn)
+
+### Tensorflow 설치
+```python
+pip3 install --upgrade tensorflow-gpu
+```
