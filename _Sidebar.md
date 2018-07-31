@@ -4,6 +4,8 @@
     - [Create Django Package2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-2)
     - [Create Django Package3](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-3)
     - [Create Django Package4](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-4)
+- DeepLearning
+    - [Tensorflow 설치]()
 - Vue 기초
     - [Vuex - State 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-state-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [Vuex - Getter 사용하기](https://github.com/Tirrilee/TechTalk/wiki/Vuex-getters-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
