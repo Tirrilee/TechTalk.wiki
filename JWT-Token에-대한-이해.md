@@ -152,6 +152,7 @@ Refresh Token은 새로운 Access Token을 발급하기 위한 정보이다. Acc
 1. 빠른 인증 과정을 위해 토큰에 정보를 적게 담아야 한다. (모두가 약자를 쓰는 것도 이런 의도)
 2. 노출된 Access Token은 빠르게 만료시켜야한다.
 3. Sliding Sessions에 대한 처리가 필요하다
+4. Claim Set은 누구나 열어볼 수 있기 때문에 중요한 정보는 담지 말아야 한다.
 
 +) Sliding Session이란?
 
