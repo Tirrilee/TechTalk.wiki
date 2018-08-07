@@ -134,15 +134,11 @@ Auto Scaling시 AMIs를 이용해서 Amazon에서 자동으로 이미지를 생�
 - AMI
 - Instance Type
 
-<br/>
-
 #### 2. Auto Scaling Group 생성
 - ELB
 - 최소 / 최대 Instance 수량 
 : 서비스 때문에 트래픽이 증가하면 좋지만, 만약 DDos 공격이라면?
 - 가용성 존
-
-<br/>
 
 #### 3. Policy 생성
 - Instance 추가 / 제거 방법과 Instance 개수
