@@ -211,7 +211,7 @@ Relational Database Service
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Cache.png"/>
 
-<br/>
+<br/> <br/>
 
 * Cache : 오래 걸리는 작업의 결과를 저장해서 반복적인 작업의 시간을 단축
   - 웹브라우저는 한번 다운받은 파일을 캐쉬해서 다음번 다운로드시 컴퓨터에 저장된 파일을 사용
