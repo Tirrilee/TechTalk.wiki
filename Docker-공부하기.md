@@ -85,7 +85,7 @@ Kubernetes는 특정 컨테이너가 죽었을 때 즉각 복제 컨테이너를
 
 하지만 컨테이너가 죽은 몇 초동안은 서비스 장애가 발생할 수 있음
 
-따라서 Kubernetes은 동일한 서비스를 제공하는데 이중, 삼중으로 만들어 HA(High Availability)를 유지 가능
+따라서 Kubernetes은 동일한 서비스를 제공하는 컨테이너를 이중, 삼중으로 만들어 HA(High Availability)를 유지 가능
 
 #### +) docker file은 linux위에 centos ubuntu를 까리고 하는데 guest OS랑 다른점은?
 
