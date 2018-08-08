@@ -94,7 +94,7 @@
 
 * Server
     - [AWS 시작하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
-    - [AWS 개념 공부하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EA%B0%9C%EB%85%90-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
+    - [AWS 공부하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
     - [Docker 공부하기](https://github.com/Tirrilee/TechTalk/wiki/Docker-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
 ### Gini
 - 소프트웨어 라이센스
