@@ -1,7 +1,5 @@
 ## Container & Kubernetes
 
-<br/>
-
 ### Container?
 
 애플리케이션과 애플리케이션을 구동하는 환경을 격리하는 공간
