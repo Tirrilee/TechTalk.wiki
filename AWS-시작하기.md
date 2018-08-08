@@ -108,6 +108,8 @@ collation_server                : utf8_general_ci
 을 아까 생성해준 것으로 선택합니다.
 
 & ``퍼블릭 엑세스 가능성 > 예`` 로 선택합니다.
+
+
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/7.%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%86%AB%E1%84%89%E1%85%B3%20%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%202.png"/>
 
 
