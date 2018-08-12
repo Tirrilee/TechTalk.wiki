@@ -101,6 +101,51 @@ SwaggerConfig에 보면 주석처리된 아래의 함수가 있을 것이다.
 c.IncludeXmlComments(string.Format(@"{0}\bin\프로젝트 이름.xml", System.AppDomain.CurrentDomain.BaseDirectory));
 ```
 
+<br/>
+
+### 3) Response Class
+
+응답값 설명 구현하려면 Controller위에 Attribute를 추가해야한다.
+
+```cs
+[ResponseType(typeof(BasicResFormat<RES_MAIN_PAGE>))]
+public IHttpActionResult PostMainPage(REQ_MAIN_PAGE objReqParam) 
+```
+
+위와같이 ``ResponseType`` 를 추가하면 해당 Response에 대한 설명이 추가된다.
+
+<br/>
+
+### 4) Model Class
+
+각각의 Table Column에 대한 설명을 추가하려면 추가적인 개발이 필요하다.
+
+만약 Swagger가 있는 곳과 Model이 있는 곳의 위치가 같으면 하지 않아도 되는 개발이지만 만약 같지 않다면 ``SwaggerSchemaFilter`` 라는 Filter를 개발해서 Model의 Column위에 붙여줘야한다.
+
+
+#### - SwaggerSchemaFilter.cs [SwaggerSchemaFilter](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API/Infrastructure/SwaggerSchemaFilter.cs)
+
+swagger에 설명을 더해주는 filter를 개발해야한다. 
+
+관련 코드에 대해서는 다 공부가 필요하다ㅜㅜ (열심히 하겠습니다...)
+
+#### - SwaggerConfig 수정
+
+SchemaFilter를 추가하기 위해 c.SchemaFilter 부분의 주석을 풀고 위에서 개발한 SwaggerSchemaFilter를 추가해줘야한다.
+
+```cs
+c.SchemaFilter<SwaggerSchemaFilter>();
+```
+
+#### - Swagger Colunm Filter
+
+Swagger에 설명을 추가하고 싶은 Column위에 아래와 같은 Attribute를 추가한다.
+
+```cs
+[SwaggerSchema(Description = "아이디")]
+public int id { get; set; }
+```
+
 <br/><hr/><br/>
 
 # Slack Message
@@ -166,18 +211,18 @@ log4net을 사용하려면 많은 작업이 필요하다.
 
 <br/>
 
-### - Log Configuration Code Path : [Log Configuration File](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Common/Configuration/Configuration.cs)
+### - [Log Configuration File](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Common/Configuration/Configuration.cs)
 
 Log file에 관련된 모든 Configuration 정의
 
-### - ILogHandle Code Path : [ILogHandle](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Contracts/Log/ILogHandle.cs)
+### - [ILogHandle](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Contracts/Log/ILogHandle.cs)
 
 Log를 Unity를 이용하여, Dependency Injection으로 사용하기 위해서 개발한다.
 
-### - Log.cs Code Path : [Log](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Implementations/Log/Log.cs)
+### - [Log](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Implementations/Log/Log.cs)
 
 Log 설정을 진행하고, Log를 쓰는 기능을 구현
 
-### - LogHandle.cs Code Path : [LogHandle](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Implementations/Log/LogHandle.cs)
+### - [LogHandle](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Implementations/Log/LogHandle.cs)
 
-Log파일에서 생성한 함수를 가져옴 > Log를 실질적으로 쓰고 Error Catch를 해주는 곳.
+Log파일에서 생성한 함수를 가져옴 > Log를 실질적으로 쓰고 Error Catch를 해주는 곳
