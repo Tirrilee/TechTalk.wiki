@@ -21,7 +21,7 @@
 
 # Swagger
 
-Swagger는 API구현 시 더 편리하게 API정보를 넘겨주기 위해 사용하는 프로젝트 입니다.
+Swagger는 API구현 시 더 편리하게 API정보를 넘겨주기 위해 사용하는 프로젝트이다.
 
 <br/>
 
@@ -39,7 +39,7 @@ Swagger는 API구현 시 더 편리하게 API정보를 넘겨주기 위해 사�
 
 ### 1) Creater Description
 
-``SwaggerConfig.cs`` 에서 EnableSwagger 부분을 수정해야합니다.
+``SwaggerConfig.cs`` 에서 EnableSwagger 부분을 수정해야한다.
 
 
 ```cs
@@ -172,7 +172,7 @@ Log file에 관련된 모든 Configuration 정의
 
 ### - ILogHandle Code Path : [ILogHandle](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Contracts/Log/ILogHandle.cs)
 
-Log를 Unity를 이용하여, Dependency Injection으로 사용하기 위해서 개발합니다.
+Log를 Unity를 이용하여, Dependency Injection으로 사용하기 위해서 개발한다.
 
 ### - Log.cs Code Path : [Log](https://github.com/Tirrilee/DoungJi-ASP.NET-Ver1.0/blob/master/DoungJi.API.Domain/Implementations/Log/Log.cs)
 
