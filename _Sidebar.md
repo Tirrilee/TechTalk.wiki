@@ -87,7 +87,7 @@
     - [홈쇼핑처럼](https://github.com/Tirrilee/TechTalk/wiki/%ED%99%88%EC%87%BC%ED%95%91%EC%B2%98%EB%9F%BC)
 
 * 개발
-    - [WebSite 기능 구현](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84)
+    - [WebSite 개발 구현 로직](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B0%9C%EB%B0%9C-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
     - [API 개발 시 오류 해결](https://github.com/Tirrilee/TechTalk/wiki/Web-API-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0)
 
 * Server
