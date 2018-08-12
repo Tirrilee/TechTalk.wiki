@@ -1,3 +1,9 @@
+# AWS 공부하기
+
+[생활 코딩 (AWS)](https://opentutorials.org/course/2717) 에서 공부한 내용을 요약하였습니다.
+
+<br/>
+
 ##  ELB
 
 <br/>
