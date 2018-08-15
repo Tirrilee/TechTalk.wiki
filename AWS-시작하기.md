@@ -193,6 +193,10 @@ pw   : 개발자가 설정한 패스워드
 
 <br/>
 
+Elastic Beanstalk를 이용하는 것이기 때문에 Elastic Beanstalk로 환경을 만들고 진행해야합니다!
+
+<br/>
+
 AWS ToolKit을 Visual Studio에서 제공해주고 있습니다. 따라서 너무 쉽고 편하고 짱좋은 AWS ToolKit을 설치해보도록 하겠습니다.
 
 참고로 Mac Visual Studio에서는 되지 않으니 Window10을 이용해야하고 Mac은 BootCamp를 이용해야 합니다 (^^..후..)
