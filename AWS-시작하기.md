@@ -497,7 +497,7 @@ Stackoverflow에서는 로그 파일에 권한을 주라고 하는데 권한을 
 
 <br/> 
 
-# 중요한게 있습니다! ``Default Web Site``라고 되어있는데 이 이름을 수정하면 안됩니다ㅜㅜ 
+*중요한게 있습니다! ``Default Web Site``라고 되어있는데 이 이름을 수정하면 안됩니다ㅜㅜ* 
 <br/>
 
 ### 1. 파일 위치
@@ -518,6 +518,6 @@ Stackoverflow에서는 로그 파일에 권한을 주라고 하는데 권한을 
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.%20%E1%84%85%E1%85%A9%E1%84%80%E1%85%B3%20%E1%84%91%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AF%20%E1%84%80%E1%85%AF%E1%86%AB%E1%84%92%E1%85%A1%E1%86%AB%20%E1%84%8C%E1%85%AE%E1%84%80%E1%85%B5.png"/>
 
-여기서 ``IUSR / IIS_IUSRS`` 를 추가한다. 권한은 full로 주지 않아도 기본설정으로 두면 된다.
+여기서 ``IUSR / IIS_IUSRS`` 를 추가한다. 권한은 log파일을 수정할 수 있어야하기 때문에 기본에서 ``modify``를 추가해줘야한다.
 
 그렇게 돌리면 성공!!!
