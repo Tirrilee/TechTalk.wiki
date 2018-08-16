@@ -95,6 +95,10 @@
     - [AWS 시작하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [AWS 공부하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
     - [Docker 공부하기](https://github.com/Tirrilee/TechTalk/wiki/Docker-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
+
+* MSSQL
+    - [SQL 설치 in Windows](https://github.com/Tirrilee/TechTalk/wiki/SQL-Server-%EC%84%A4%EC%B9%98(developer-%EB%B2%84%EC%A0%84)-in-Windows)
+
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
