@@ -41,3 +41,13 @@ IIS > Server Name > Feature Delegation > Modules > Set Feature Delegation to "Re
 
 ![image](https://user-images.githubusercontent.com/28642458/38242774-9bb55856-3770-11e8-9e2e-0209d8372a80.png)
 ![image](https://user-images.githubusercontent.com/28642458/38242780-a54f4354-3770-11e8-8415-830669cf1701.png)
+
+
+
++ 혹시 닷넷이 설치가 안됬다고 하면 확인!
+![image](https://user-images.githubusercontent.com/8119328/44086988-517954f8-9ff9-11e8-93cb-3b93ae0079ce.png)
+
+
+
+* 500.19 에러(+추가설정)
+![image](https://user-images.githubusercontent.com/8119328/44086936-23a1bfd4-9ff9-11e8-9b06-bed972ac5fda.png)
