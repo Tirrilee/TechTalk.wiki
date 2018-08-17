@@ -34,3 +34,38 @@ Server=127.0.0.1;Port=3306;Database=db;Uid=root;Pwd=password
 위의 방법이 좀더 보편적이라는데 내가 보기에는 지멋대로..
 이렇게 개발해도 되려나.. 싶다..
 왜 갑자기 되지..? 이해가 안가네
+
+<br/><hr/><br/>
+
+## Required Validation Error
+
+Required Annotation을 사용했음에도 불구하고
+
+int type에서는 해당 조건이 적용되지 않는 다는 것을 알았다.
+
+도대체 왜 이런일이 일어날까 검색을 해보니
+
+int type의 Defualt 값이 0이면 값이 있다고 가정한다고 한다.
+
+따라서 두가지 방법으로 해당 오류를 해결할 수 있다.
+
+<br/>
+
+### 1. nullable int로 변경 
+
+```cs
+[SwaggerSchema(Description  = "계정 아이디")]
+[Required(ErrorMessage      = "계정 아이디 값이 존재하지 않습니다.")]
+public int? id       { get; set; }
+```
+
+<br/>
+
+### 2. int 값에 Range Annotation 적용
+
+```cs
+[SwaggerSchema(Description = "가맹점 번호")]
+[Required(ErrorMessage = "{0} field is required.")]
+[Range(1, int.MaxValue, ErrorMessage = "{0} field must be between {1} and {2}.")]
+public int int { get; set; }
+```
