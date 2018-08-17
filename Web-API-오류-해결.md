@@ -67,5 +67,5 @@ public int? id       { get; set; }
 [SwaggerSchema(Description = "가맹점 번호")]
 [Required(ErrorMessage = "{0} field is required.")]
 [Range(1, int.MaxValue, ErrorMessage = "{0} field must be between {1} and {2}.")]
-public int int { get; set; }
+public int id { get; set; }
 ```
