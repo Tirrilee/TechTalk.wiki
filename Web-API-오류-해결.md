@@ -15,7 +15,7 @@ Install-Package Microsoft.Net.Compilers -Version 2.8.2
 ```
 로 새로 Install해주면 에러가 사라진다.
 
-<br/>
+<br/><hr/><br/>
 
 ## MySql Connection 문제
 
