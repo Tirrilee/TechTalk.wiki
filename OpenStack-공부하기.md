@@ -6,7 +6,7 @@ Contributhon 2018에서 추천한 강의를 정리했습니다.
 
 <br/>
 
-## 1. 클라우드 컴퓨팅과 공개 소프트웨어
+## [1. 클라우드 컴퓨팅과 공개 소프트웨어](https://www.youtube.com/watch?v=VOnGQVgZyO8&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=1)
 
 <br/>
 
@@ -84,7 +84,7 @@ EX) 구글 드라이브
 
 <br/><hr/><br/>
 
-## OpenStack 소개
+## [2. OpenStack 소개](https://www.youtube.com/watch?v=SaMLYLHmSq8&index=2&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67)
 
 <br/>
 
