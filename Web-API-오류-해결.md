@@ -72,7 +72,7 @@ public int id { get; set; }
 
 <br/><hr/><br/>
 
-## Validation 적용 시
+## Model Validation 적용 시
 
 Model Class에서 각 요소에 Data Annotation을 붙인다고 하더라도
 
