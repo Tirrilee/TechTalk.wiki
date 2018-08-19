@@ -69,3 +69,89 @@ public int? id       { get; set; }
 [Range(1, int.MaxValue, ErrorMessage = "{0} field must be between {1} and {2}.")]
 public int id { get; set; }
 ```
+
+<br/><hr/><br/>
+
+## Validation 적용 시
+
+Model Class에서 각 요소에 Data Annotation을 붙인다고 하더라도
+
+실제 api 적용시에는 적용되지 않는다.
+
+적용을 시키려면 각 Controller의 함수마다 Annotation을 붙여야하는데
+
+ModelValidation이라는 이름을 가진 Custom Attribute를 생성해야한다.
+
+```cs
+public class ValidateModelAttribute : ActionFilterAttribute
+{
+    public override void OnActionExecuting(HttpActionContext actionContext)
+    {
+        var objRequest      = actionContext.Request;
+        var objModelState   = actionContext.ModelState;
+        var objDescriptor   = actionContext.ActionDescriptor as ReflectedHttpActionDescriptor;
+
+        if(objDescriptor != null)
+        {
+            var objParameters = objDescriptor.MethodInfo.GetParameters();
+            foreach(var objParameter in objParameters)
+            {
+                var objArgument = actionContext.ActionArguments[objParameter.Name];
+                EvaluateValidationAttribute(objParameter, objArgument, actionContext.ModelState);
+            }
+        }
+
+        if(objModelState.IsValid == false)
+        {
+            actionContext.Response = ActionErrorResult(objRequest, objModelState);
+        }
+    }
+
+    private void EvaluateValidationAttribute(ParameterInfo objParameter, object objArgument, ModelStateDictionary objModelState)
+    {
+        var objValidationAttributes = objParameter.CustomAttributes;
+
+        foreach(var objAttributeData in objValidationAttributes)
+        {
+            var objAttributeInstance    = CustomAttributeExtensions.GetCustomAttribute(objParameter, objAttributeData.AttributeType);
+            var objValidationAttribute  = objAttributeInstance as ValidationAttribute;
+
+            if(objValidationAttribute != null)
+            {
+                var isValid = objValidationAttribute.IsValid(objArgument);
+                if (!isValid)
+                {
+                    objModelState.AddModelError(objParameter.Name, objValidationAttribute.FormatErrorMessage(objParameter.Name));
+                }
+            }
+        }
+    }
+
+    public HttpResponseMessage ActionErrorResult(HttpRequestMessage objRequest, ModelStateDictionary objModelState)
+    {
+        var modelError      = new RequestModelSateError(objModelState)._errors;
+        var objHttpResMsg   = new HttpResponseMessage
+        {
+            RequestMessage  = objRequest,
+            Content         = new ObjectContent<BasicErrorResFormat>(new BasicErrorResFormat(ResCode.API_REQUEST_ERROR_CODE,modelError), new JsonMediaTypeFormatter()),
+            StatusCode      = HttpStatusCode.BadRequest
+
+        };
+
+        return objHttpResMsg;
+    }
+}
+```
+
+아 이 코드는 너무 어려워서 따로 공부를 더 해야한다......ㅜㅜ
+
+공부할게 너무 많다..
+
+생성한 Annotaiond을 아래와 같이 Controller 밑의 Function에 적용시켜야한다. 
+
+```cs
+[ValidateModel]
+public IHttpActionResult PostAccountGet(REQ_UP_ACCOUNT_GET objReqParam)        
+```
+
+그러면 API를 호출했을 때 조건에 맞지 않는 즉 ModelSate가 IsNotValid인 경우, 설정한 오류 값이 나타난다.
