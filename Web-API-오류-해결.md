@@ -80,7 +80,7 @@ Model Class에서 각 요소에 Data Annotation을 붙인다고 하더라도
 
 적용을 시키려면 각 Controller의 함수마다 Annotation을 붙여야하는데
 
-ModelValidation이라는 이름을 가진 Custom Attribute를 생성해야한다.
+ModelValidation이라는 이름을 가진 Custom Filter Attribute를 생성해야한다.
 
 ```cs
 public class ValidateModelAttribute : ActionFilterAttribute
