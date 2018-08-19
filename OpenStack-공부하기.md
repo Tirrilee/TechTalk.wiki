@@ -114,20 +114,20 @@ Glance : 가상 머신을 위한 이미지를 관리 (ex) Ubuntu, CentOS)
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9%20%E1%84%89%E1%85%B1%E1%84%8B%E1%85%AE%E1%86%AB%20%E1%84%87%E1%85%A5%E1%84%8C%E1%85%A5%E1%86%AB.png"/>
 
-#### Nova : VM Instance 관리
-#### Swift : Object Storage 관리
+#### Nova       : VM Instance 관리
+#### Swift      : Object Storage 관리
 > Object 스토리지란?
 만약 쇼핑몰에 이미지를 올려놨을 때 한번에 많은 사람들이 이미지를 읽으려고 시도할 것이다.
 그런 자원들을 관리할 때 단순한 디스크보다는 Object 자원에서 관리하는 것이 효율적이다.
 
-#### Glance : VM Image 관리
-#### KeyStone : 통합 인증 관리
-#### Horizon : 웹 관리 포털
+#### Glance     : VM Image 관리
+#### KeyStone   : 통합 인증 관리
+#### Horizon    : 웹 관리 포털
 KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
-#### Cinder : 디스크를 읽고 쓰고 지우는 디스크 자원을 관리
-#### Newtron : (가상) 네트워크 관리
-#### Heat : 템플릿 관리
-예를 들어 어떤 상황에서는 가상머신 10개를 만들어라와 같은 일종의 템플릿 형대로 만들 수 있다.
+#### Cinder     : 디스크를 읽고 쓰고 지우는 디스크 자원을 관리
+#### Newtron    : (가상) 네트워크 관리
+#### Heat       : 템플릿 관리
+예를 들어 어떤 상황에서는 가상머신 10개를 만들어라와 같은 일종의 템플릿 형태로 만들 수 있다.
 #### Ceilometer : Block Storage 관리
 리소스를 얼마나 사용했는지 모니터링하고 관리
 
