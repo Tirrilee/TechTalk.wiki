@@ -147,7 +147,7 @@ public class ValidateModelAttribute : ActionFilterAttribute
 
 공부할게 너무 많다..
 
-생성한 Annotaiond을 아래와 같이 Controller 밑의 Function에 적용시켜야한다. 
+생성한 Filter Attribute를 아래와 같이 Controller 밑의 Function에 적용시켜야한다. 
 
 ```cs
 [ValidateModel]
