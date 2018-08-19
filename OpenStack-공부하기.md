@@ -145,3 +145,173 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Hybrid%20Cloud%20Platform.png"/>
 
 <br/><hr/><br/>
+
+## [9. 오픈스택 Swift 소개 & 설치](https://www.youtube.com/watch?v=3DDUly2zfnA&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=9)
+
+<br/>
+
+### OpenStack Storage
+
+#### Object
+그림, 영상, 문서와 같이 형태가 각기 다른 비정형 데이터
+
+#### Object Storage
+비정형 데이터를 저장/관리하기 위한 스토리지
+
++) Block Storage : Disk Storage (Block 단위로 수정 가능)
+
+#### Object Storage 특징
+
+- 계층 구조를 가지지 않고, 평평한 구조를 갖는다.
+- Object의 일부분만을 수정할 수 없다. (Object 자체를 저장)
+- HTTP 기반의 Rest API를 이용하여 Object를 다룬다.
+
+<br/>
+
+### OpenStack Swift
+
+- 독립적인 구축이 가능
+
+지체적으로 Object Storage 구축을 하고 싶다면 Swift를 이용하여 구축 가능
+
+- 스토리지 확장이 용이
+
+Swift에는 Object를 저장하는 Object Storage Server 존재
+
+만약에 용량이 부족할 경우 Object Storage Server의 용량만 변화시켜 증설 가능
+
+- 기본 3개의 복제본을 가진다.
+
+Storage Polish를 이용해서 복제본의 개수를 제어 가능
+
+- Eventually Consistency Storage
+
+3개의 복제본 모두 생성될때, 업데이트 시점에 모두 같은 데이터를 가질 수도 있고 안가질 수도 있음
+
+하지만 언젠가는 3개가 같은 내용을 가진다는 것을 보장
+
+<br/>
+
+### OpenStack Swift의 개념 구성 요소
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20Swift%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9.png"/>
+
+#### Account
+
+swift의 최상위 개념으로 swift를 이용하기 위한 계정
+
+Account는 container를 정의하기 위한 namespace
+
+swift는 여러개의 Account를 가질 수 있음
+
+#### Container
+
+Object를 저장하는 공간
+
+Container 이름은 하나의 Account 내에서는 중복될 수 없다.
+
+#### Object
+
+문서, 이미지, 영상과 같은 비정형 데이터
+
+swift 에서는 단일 object에 대해 최대 5GB까지 지원한다.
+(그 이상의 파일은 쪼개어 업로드 해야한다.)
+
+<br/>
+
+### OpenStack Swift의 개념 구성 요소 - 서버
+
+#### Proxy Server
+
+클라이언트를 요청을 받아, 인증/로깅/과금 등을 처리하고 요청을 적절한 서버로 전달해주는 서버
+
+요청을 해석하여 account/container/object로 요청을 전달한다.
+
+#### Account Server
+
+account 정보를 저장하는 서버
+
+#### Container Server
+
+container 정보를 저장하는 서버
+
+#### Object Server
+
+object를 실제 디스크에 저장하는 서버
+
+이외에도 Consistency를 맞추기 위한 여러 데몬이 실행되고 있음
+
+> Proxy Server가 account, container, object 서버로 요청을 전달하는데
+모든 요청은 HTTP REST API 기반 통신으로 하고있다.
+
+<br/>
+
+### Ring 이란?
+
+- OpenStack Swift는 데이터를 분산하여 저장하는 분산 스토리지
+
+- Account / Container / Object가 어디에 (어느 서버의 어느 디스크에) 저장되어야 할지 혹은 저장되어있는지 기록하는 파일
+
+- Proxy, Account, Container, Object 모든 서버가 동일한 내용의 Ring을 가지고 있어야한다.
+
+<br/>
+
+### Ring의 구조
+
+#### deivce 목록 테이블
+
+account, container, object 서버에 대해 각 서버별로 어떤 디바이스들을 가지고 있고,
+
+각 디바이스는 어떤 포트와 ip를 가지고 있는지 확인 가능
+
+#### devices lookup table
+
+실제 데이터를 어느 디바이스에 저장해야할지 결정
+
+2차워 배열로 되어있으며, Replicas / Partition 으로 구성되어있고, Device List의 Index 번호를 나타내고 있다.
+
+<br/>
+
+### Ring의 구조 - 위치 결정하기
+
+- 각 요소 이름의 md5값을 구함
+- md5 값을 Ring을 생성할 때 지정한 partition 값으로 mod 연산
+- 위에서 나온 값은 device lookup table에서 partition열의 번호
+- 해당 열의 replica로 지정된 device 번호를 이용하여 데이터 위치를 결정
+
+<br/><hr/><br/>
+
+## [11. OpenStack 공개 소프트웨어 개발 에코시스템 소개](https://www.youtube.com/watch?v=m4CnFmx9iTg&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=14)
+
+### OpenStack에서 바라보는 개방성 : Four Opens
+
+1. Open Source : 재사용 및 확장 가능한 진정한 의미에서 오픈소스 (no enterprise edition)
+
+2. Open Design : 요구 사항 수집 및 로드맵 승인 등 모든 절차를 대중에게 공개
+
+3. Open Development : 모든 소스 코드 공개를 개방된 코드 리뷰 과정을 거치며 모든 과정은 투명하게 문서화됨
+
+4. Open Community : 커뮤니티를 통해 설계 과정을 결정. 모든 프로젝트 미팅은 공개 IRC 채널을 통해 열리며 기록되어짐.
+
+<br/><hr/><br/>
+
+## [14. OpenStack과 REST API](https://www.youtube.com/watch?v=m4CnFmx9iTg&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=14)
+
+<br/>
+
+### API로 클라우드를 관리하려면?
+
+#### API 파악시 장점
+- 어떤 구성 요소가 있는지 파악 가능
+- 추상화 되어있는 기능에 대한 자세한 이해
+- 시스템 구축 표준화 방안 마련
+
+#### OpenStack에서 CLI와 API의 차이점
+- CLI 에서 수행하는 모든 명령어를 API 호출로 사용 가능
+- API를 활용하면 다양한 아이디어를 붙여 클라우드 소프트웨어를 만들 수 있음
+- 다른 클라우드와 상호 연동 가능
+
+Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
+- OpenStack 일부 구성요소만을 사용하여 클라우드 서비스 구축 가능
+
+예를 들어 Naver의 경우에는 플랫폼을 이용한 서비스를 하기 때문에 Nova는 필요없지만, Keystone을 이용한 인증 서비스는 필요할 수 있다. 이럴때 API를 활용하여 해당 서비스만을 이용할 수 있다.
