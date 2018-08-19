@@ -4,6 +4,8 @@ Contributhon 2018에서 추천한 강의를 정리했습니다.
 
 저는 Open Stack을 공부하고 있고, Open Stack 관련하여 총 16강의 강의를 정리할 예정입니다 :)
 
+이 글에 쓰여진 것 이외에도 당연히 알아서 실습을 해보고 공부를 해보셔야합니다 :)
+
 <br/>
 
 ## [1. 클라우드 컴퓨팅과 공개 소프트웨어](https://www.youtube.com/watch?v=VOnGQVgZyO8&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=1)
