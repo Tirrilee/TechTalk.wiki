@@ -156,7 +156,7 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 
 <br/>
 
-#### floating IP
+#### Floating IP
 - Floating IP는 Public Network로부터 Instance를 Access하기 위한 IP로 사용됨
 - Private IP와 달리 DHCP를 통한 IP자동할당이 아닌 Static한 IP설정이 필요함
 
