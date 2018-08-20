@@ -148,6 +148,24 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 
 <br/><hr/><br/>
 
+## [3. 오픈스텍을 설치하기 위한 시스템 준비](https://www.youtube.com/watch?v=_wT1wYmQ3G8&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=3)
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Network%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A9.png"/>
+
+<br/>
+
+#### floating IP
+- Floating IP는 Public Network로부터 Instance를 Access하기 위한 IP로 사용됨
+- Private IP와 달리 DHCP를 통한 IP자동할당이 아닌 Static한 IP설정이 필요함
+
+#### Private IP
+- Private IP는 동일한 Broadcast Domain안에 포함된 Instance간의 통신에 사용
+- OpenStack에서 언급되고있는 Private IP는 내부 DHCP 서버를 통해 Instance의 NIC에 할당
+
+<br/><hr/><br/>
+
 ## [9. 오픈스택 Swift 소개 & 설치](https://www.youtube.com/watch?v=3DDUly2zfnA&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=9)
 
 <br/>
