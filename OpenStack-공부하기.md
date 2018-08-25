@@ -166,6 +166,46 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 
 <br/><hr/><br/>
 
+## [4. DevStack으로 오픈스택 시작하기](https://www.youtube.com/watch?v=cysJ9PvMKAY&index=4&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67)
+
+### openstack 설치하기
+
+``sudo passwd root`` : root의 password를 설정해준다.
+
+``useradd -U -G sudo -s /bin/bash -m stack``
+
+``echo "stack ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers`` : 패스워드를 입력하지 않는다고 설정해놓는다.
+
+``passwd stack`` : stack에 password를 설정해준다.
+
+``su stack`` : stack 권한으로 들어온다.
+
+``cd ~``
+
+``git clone git://git.openstack.org/openstack-dev/devstack.git`` : openstack git을 clone
+
+``cd devstack/samples``
+
+``cp local.conf ../`` : local.conf 파일을 부모 directory에 복사
+
+``vim local.conf`` : local.conf 수정
+
+아래의 값을 원하는 비밀번호로 수정
+```
+ADMIN_PASSWORD=원하는 패스워드
+DATABASE_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD
+```
+
+``git branch -a`` : 맨 아래의 있는 branch가 최신!
+
+``git checkout stable/queens``
+
+``./stack.sh`` : openstack 설치!
+
+<br/><hr/><br/>
+
 ## [9. 오픈스택 Swift 소개 & 설치](https://www.youtube.com/watch?v=3DDUly2zfnA&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=9)
 
 <br/>
