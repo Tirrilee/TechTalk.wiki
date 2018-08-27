@@ -206,6 +206,47 @@ SERVICE_PASSWORD=$ADMIN_PASSWORD
 
 <br/><hr/><br/>
 
+## [07 오픈 스택 사용하기 - Horizon 대시보드](https://www.youtube.com/watch?v=vmz7KNH0GQE&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=7)
+
+### Horizon 대시보드란?
+
+- 웹 대시보드를 통해 OpenStack 자원을 관리하는 프로젝트
+- Python Django + Angular js 로 구현
+
+### 주요 용어
+
+1. 사용자와 프로젝트 : 한 사용자는 여러 프로젝트에 속할 수 있음
+2. Instance : OpenStack에서는 설치 환경 내에서 가상머신이 실행중인 대상을 이야기한다.
+3. Instance Type (Flavor) : Virtual Box와 달리 미리 인스턴스 유형을 지정하고 (CPU, Ram, Dick 용량 등) 해당 인스턴스 유형을 사용하도록 되어있다.
+  > 클라우드 인프라는 하나를 커스텀하기보다 특정 유형을 여러개 생성하여 합치는 것이 더 나은 워크 플로우
+
+3. OpenStack에 있는 2가지 유형의 IP 주소
+  - Fixed IP : Instance가 생성된 이후에 종료될때까지 변하지 않는 IP 주소 (관리용)
+  - Floating IP : 서비스를 위해 필요에 따라 인스턴스에 연결 / 해제하는 IP 주소 (서비스용)
+
+### 네트워크 유형
+
+- 프로바이터 네트워크
+  - 사용하는 환경내에서 주어지는 라우터 등 네트워크 인프라를 사용하는 경우
+  - 다른 네트워크 장비와 같이 서비스를 구성하는 경우
+
+- 셀프 서비스 네트워크
+  - OpenStack Neutron에서 가상 네트워크 라우터 등을 통해 네트워크를 연계하여 사용
+
+### 살펴볼 과정
+
+1. 외부 네트워크 생성 : 물리 네트워크 인프라와 연 (Floating IP를 이용해서 어떻게 외부에서 접근할 수 있는지)
+2. 내부 네트워크 생성 : 인스턴스가 사용할 가상 네트워크 (필요에 의해 여러개 생성 가능)
+> 라우터 : 외부 네트워크와 내부 네트워크 연결
+
+3. 이미지 생성 : 사용할 인스턴스 이미지 직접 등록
+4. Flavor 생성 : 인스턴스 유형을 미리 정하기
+5. 인스턴스 생성 : 1~4를 기반으로 인스턴스 생성
+6. 블록 스토리지 생성 : 가상 디스크 추가 가능
+7. ssh 접속과 볼륨 연결 확인 : 인스턴스 접속
+
+<br/><hr/><br/>
+
 ## [9. 오픈스택 Swift 소개 & 설치](https://www.youtube.com/watch?v=3DDUly2zfnA&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=9)
 
 <br/>
