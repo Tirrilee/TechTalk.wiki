@@ -148,7 +148,7 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 
 <br/><hr/><br/>
 
-## [3. 오픈스텍을 설치하기 위한 시스템 준비](https://www.youtube.com/watch?v=_wT1wYmQ3G8&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=3)
+## [3. 오픈스택을 설치하기 위한 시스템 준비](https://www.youtube.com/watch?v=_wT1wYmQ3G8&list=PLkgLtPJ7Lg3paDba9_z8m-VRGR88CFK67&index=3)
 
 <br/>
 
