@@ -85,12 +85,12 @@
     - [정규식을 쓰자!](https://github.com/Tirrilee/TechTalk/wiki/Regex,-%EC%A0%95%EA%B7%9C%EC%8B%9D%EC%9D%84-%EC%93%B0%EC%9E%90!)
     - [암호화 알고리즘](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%94%ED%98%B8%ED%99%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
     - [홈쇼핑처럼](https://github.com/Tirrilee/TechTalk/wiki/%ED%99%88%EC%87%BC%ED%95%91%EC%B2%98%EB%9F%BC)
+    - [인증서](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B8%EC%A6%9D%EC%84%9C)
 
 * 개발
     - [WebSite 개발 구현 로직](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B0%9C%EB%B0%9C-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
     - [API 개발 시 오류 해결](https://github.com/Tirrilee/TechTalk/wiki/Web-API-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0)
     - [WebSite & API 기능 구현](https://github.com/Tirrilee/TechTalk/wiki/WebSite-&-API-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84)
-    - [인증서](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B8%EC%A6%9D%EC%84%9C)
 
 * Server
     - [AWS 시작하기](https://github.com/Tirrilee/TechTalk/wiki/AWS-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
