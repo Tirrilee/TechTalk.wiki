@@ -1,3 +1,31 @@
+## 가운데 정렬
+
+```html
+<style>
+/* 가운데 정렬 */
+.outer {
+    display: table;
+    height: 100%;
+    margin: auto;
+    text-align: left;
+}
+.middle {
+    display: table-cell;
+    vertical-align: middle;
+}
+.inner {
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+<div class='outer'>
+<div class='middle'>
+<div class='inner'>
+  <!-- 가운데 정렬하고 싶은 아이템들-->
+</div>
+</div>
+</div>
+```
 ## Class별로 랜덤 컬러 적용
 
 ```javascript
