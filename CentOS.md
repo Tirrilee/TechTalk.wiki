@@ -98,7 +98,7 @@ $ sudo /opt/lampp/bin/php /composer.phar create-project slim/slim-skeleton RSP-W
 ```bash
 $ sudo /opt/lampp/bin/php /composer.phar require tuupola/slim-jwt-auth
 ```
-### 파일경로 설정
+### 가상호스트 생성
 ```bash
 $ sudo /opt/lampp/etc/extra/httpd-vhosts.conf
 ```
