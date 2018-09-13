@@ -49,6 +49,12 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'root'@'%';
 
 ### XAMPP에서 FTP 설정
 
+- config 파일 설정
+
+```bash
+$ sudo vi proftpd.conf
+# UseFtpUsers off > UseFtpUsers on
+```
 - 유저 생성
 ```bash
 $ sudo useradd ftpuser
@@ -66,4 +72,7 @@ $ cd /opt/lampp
 $ sudo chown root.ftp htdocs
 $ sudo chmod 775 htdocs
 ```
-- lampp/bin/proftp.conf
+
+### Composer 설치
+
+```bash
