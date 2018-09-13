@@ -81,3 +81,8 @@ $ sudo /opt/lampp/bin/php -r "if (hash_file('SHA384', 'composer-setup.php') === 
 $ sudo /opt/lampp/bin/php composer-setup.php
 $ sudo /opt/lampp/bin/php -r "unlink('composer-setup.php');"
 ```
+
+- Composer 실행
+```bash
+$ sudo /opt/lampp/bin/php composer.phar --version
+```
