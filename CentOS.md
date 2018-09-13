@@ -40,9 +40,11 @@ $ /opt/lampp/lampp restart
 
 ### XAMPP에서 Mysql 실행
 
+- root에 모든 ip가 접근가능하도록 설정
 ```bash
 $ sudo /opt/lampp/lampp startmysql
 $ /opt/lampp/bin/mysql -u root
+mysql> GRANT ALL PRIVILEGES ON * . * TO 'root'@'%';
 ```
 
 ### XAMPP에서 FTP 설정
@@ -64,3 +66,4 @@ $ cd /opt/lampp
 $ sudo chown root.ftp htdocs
 $ sudo chmod 775 htdocs
 ```
+- lampp/bin/proftp.conf
