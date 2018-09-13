@@ -84,7 +84,17 @@ $ sudo /opt/lampp/bin/php -r "unlink('composer-setup.php');"
 
 - Composer 실행
 ```bash
-$ sudo /opt/lampp/bin/php composer.phar --version
+$ sudo /opt/lampp/bin/php /composer.phar --version
 ```
 
 ### Slim Framework 설치
+```bash
+$ sudo /opt/lampp/bin/php /composer.phar create-project slim/slim-skeleton RSP-WEB
+```
+
+### library 설치
+
+- JWT 설치
+```bash
+$ sudo /opt/lampp/bin/php /composer.phar require tuupola/slim-jwt-auth
+```
