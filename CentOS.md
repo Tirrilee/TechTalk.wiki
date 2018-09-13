@@ -1,0 +1,30 @@
+## [참고](http://sharadchhetri.com/2014/03/24/install-xampp-centosrhel-6-5/)
+
+### 버전 확인
+
+```bash
+$ cat /etc/centos-release
+```
+
+### XAMPP 설치
+
+```bash
+$ sudo yum install wget
+$ sudo wget http://downloads.sourceforge.net/project/xampp/XAMPP%20Linux/1.8.3/xampp-linux-x64-1.8.3-3-installer.run
+$ sudo chmod +x xampp-linux-x64-1.8.3-3-installer.run
+$ sudo ./xampp-linux-x64-1.8.3-3-installer.run
+```
+
+### XAMPP에 네트워크 접근 허용
+
+```bash
+$ vi /opt/lampp/etc/extra/httpd-xampp.conf
+```
+- 아래 내용 추가
+```bash
+<LocationMatch "^/(?i:(?:xampp|security|licenses|phpmyadmin|webalizer|server-status|server-info))">
+    # Require local
+    Require all granted
+    ErrorDocument 403 /error/XAMPP_FORBIDDEN.html.var
+</LocationMatch>
+```
