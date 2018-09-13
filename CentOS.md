@@ -110,3 +110,9 @@ $ sudo /opt/lampp/etc/extra/httpd-vhosts.conf
     ServerName localhost
 </VirtualHost>
 ```
+
+### 권한설정
+
+```bash
+$ chmod 777 -R /opt/lampp/htdocs/
+```
