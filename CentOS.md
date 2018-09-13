@@ -1,5 +1,8 @@
 ## [참고](http://sharadchhetri.com/2014/03/24/install-xampp-centosrhel-6-5/)
 
+### 준비 사항
+> 서버에 22, 21, 3306 포트의 인바운드, 아웃바운드 설정을 확인하자
+
 ### 버전 확인
 
 ```bash
