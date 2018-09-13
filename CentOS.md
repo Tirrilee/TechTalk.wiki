@@ -15,10 +15,10 @@ $ sudo chmod +x xampp-linux-x64-1.8.3-3-installer.run
 $ sudo ./xampp-linux-x64-1.8.3-3-installer.run
 ```
 
-### XAMPP에 네트워크 접근 허용 (안해도되는듯)
+### XAMPP에 네트워크 접근 허용 (이미 된 경우도 있음)
 
 ```bash
-$ vi /opt/lampp/etc/extra/httpd-xampp.conf
+$ sudo vi /opt/lampp/etc/extra/httpd-xampp.conf
 ```
 - 아래 내용 추가
 ```bash
