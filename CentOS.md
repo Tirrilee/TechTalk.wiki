@@ -34,3 +34,10 @@ $ sudo vi /opt/lampp/etc/extra/httpd-xampp.conf
 ```bash
 $ /opt/lampp/lampp restart
 ```
+
+### XAMPP에서 Mysql 실행
+
+```bash
+$ sudo /opt/lampp/lampp startmysql
+$ /opt/lampp/bin/mysql -u root
+```
