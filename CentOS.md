@@ -98,3 +98,15 @@ $ sudo /opt/lampp/bin/php /composer.phar create-project slim/slim-skeleton RSP-W
 ```bash
 $ sudo /opt/lampp/bin/php /composer.phar require tuupola/slim-jwt-auth
 ```
+### 파일경로 설정
+```bash
+$ sudo /opt/lampp/etc/extra/httpd-vhosts.conf
+```
+
+- 추가
+```bash
+<VirtualHost *:80>
+    DocumentRoot "/opt/lampp/htdocs/RSP-WEB/public"
+    ServerName localhost
+</VirtualHost>
+```
