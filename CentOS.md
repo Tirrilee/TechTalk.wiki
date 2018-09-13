@@ -15,7 +15,7 @@ $ sudo chmod +x xampp-linux-x64-1.8.3-3-installer.run
 $ sudo ./xampp-linux-x64-1.8.3-3-installer.run
 ```
 
-### XAMPP에 네트워크 접근 허용
+### XAMPP에 네트워크 접근 허용 (안해도되는듯)
 
 ```bash
 $ vi /opt/lampp/etc/extra/httpd-xampp.conf
@@ -27,4 +27,10 @@ $ vi /opt/lampp/etc/extra/httpd-xampp.conf
     Require all granted
     ErrorDocument 403 /error/XAMPP_FORBIDDEN.html.var
 </LocationMatch>
+```
+
+### XAMPP 실행
+
+```bash
+$ /opt/lampp/lampp restart
 ```
