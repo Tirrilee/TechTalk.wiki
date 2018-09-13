@@ -86,3 +86,5 @@ $ sudo /opt/lampp/bin/php -r "unlink('composer-setup.php');"
 ```bash
 $ sudo /opt/lampp/bin/php composer.phar --version
 ```
+
+### Slim Framework 설치
