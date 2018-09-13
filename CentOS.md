@@ -41,3 +41,23 @@ $ /opt/lampp/lampp restart
 $ sudo /opt/lampp/lampp startmysql
 $ /opt/lampp/bin/mysql -u root
 ```
+
+### XAMPP에서 FTP 설정
+
+- 유저 생성
+```bash
+$ sudo useradd ftpuser
+$ sudo passwd ftpuser
+```
+
+- ftp 그룹에 유저 입력
+```bash
+$ usermod -G ftp susan
+```
+
+- root.ftp 생성 
+```bash
+$ cd /opt/lampp
+$ sudo chown root.ftp htdocs
+$ sudo chmod 775 htdocs
+```
