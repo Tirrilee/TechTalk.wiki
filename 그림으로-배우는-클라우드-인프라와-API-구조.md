@@ -226,7 +226,7 @@
 
 ### 2.6.1 여러 개의 가용 영역으로 가용성 확보하기
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A1%E1%84%8B%E1%85%AE%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%91%E1%85%B3%E1%84%85%E1%85%A1%E1%84%8B%E1%85%AA%20API%20%E1%84%80%E1%85%AE%E1%84%8C%E1%85%A9/Web%20Application%20System%20Deployment.png" height="500px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A1%E1%84%8B%E1%85%AE%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%91%E1%85%B3%E1%84%85%E1%85%A1%E1%84%8B%E1%85%AA%20API%20%E1%84%80%E1%85%AE%E1%84%8C%E1%85%A9/Web%20Application%20System%20Deployment.png" height="300px"/>
 
 #### 서버
 
