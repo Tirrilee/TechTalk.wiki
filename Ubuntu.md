@@ -10,7 +10,6 @@ $ lsb_release -a
 
 ```bash
 $ sudo apt-get -y install python3-pip
-$ pip3 install --upgrade pip3
 $ sudo pip3 install django==2.1.1
 ```
 
