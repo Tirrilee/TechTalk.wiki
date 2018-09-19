@@ -17,7 +17,7 @@ $ sudo pip3 install django==2.1.1
 
 ```bash
 $ cd /var/www/
-$ django-admin.py startproject RSP .
+$ django-admin.py startproject RSP
 ```
 
 ### django.wsgi 파일 생성
@@ -45,6 +45,7 @@ application = django.core.handlers.wsgi.WSGIHandler()
 
 ```bash
 $ sudo apt-get install libapache2-mod-wsgi
+$ sudo apt-get install apache2
 $ sudo a2enmod wsgi
 $ vi /etc/apache2/sites-available/django.conf
 ```
@@ -76,4 +77,10 @@ $ vi /etc/apache2/sites-available/django.conf
         Allow from all
     </Directory>
 </VirtualHost>
+```
+
+### Apache 재실행
+
+```bash
+$ sudo /etc/init.d/apache2 restart
 ```
