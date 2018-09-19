@@ -1,6 +1,7 @@
 ### Aiden
 - Server
     - [CentOS](https://github.com/Tirrilee/TechTalk/wiki/CentOS)
+    - [Ubuntu](https://github.com/Tirrilee/TechTalk/wiki/Ubuntu)
 - Django Pakages
     - [Create Django Package1](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-1)
     - [Create Django Package2](https://github.com/Tirrilee/TechTalk/wiki/Create-Django-Package-2)
