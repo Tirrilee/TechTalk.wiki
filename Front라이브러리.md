@@ -1,3 +1,31 @@
+## Ajax
+
+```javascript
+$.ajax({ 
+    type: "POST", 
+    url: "{% url 'API:api-signup' %}",
+    data: {
+        'username': username,
+        'email':email,
+        'password': password,
+        'phone':phone,
+        'gender':gender,
+        'csrfmiddlewaretoken': '{{ csrf_token }}'
+    },
+    dataType: "json", 
+    success: function(response){
+        console.log(response.msg)
+        if (response.msg!='error'){
+            location.href = '/accounts/login/'
+        }
+        else{
+            location.reload()
+        }
+    },
+    error: function(request, status, error){
+    },
+});
+```
 ## 가운데 정렬
 
 ```html
