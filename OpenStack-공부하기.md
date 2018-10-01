@@ -416,3 +416,49 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 - OpenStack 일부 구성요소만을 사용하여 클라우드 서비스 구축 가능
 
 예를 들어 Naver의 경우에는 플랫폼을 이용한 서비스를 하기 때문에 Nova는 필요없지만, Keystone을 이용한 인증 서비스는 필요할 수 있다. 이럴때 API를 활용하여 해당 서비스만을 이용할 수 있다.
+
+<br/>
+<hr/>
+<br/>
+
+
+## openstack 구성요소 개념 정리
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.jpg" height="800px"/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="800px"/>
+
+<br/>
+
+## keystone
+
+사용자 인증을 통해 물리 서버 내의 자원을 사용할 수 있도록 관리한다.
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/keystone%20%EA%B5%AC%EC%A1%B0.PNG" height="800px"/>
+
+- Token Backend : 사용자 별 Token을 관리
+- Catalog Backend : 오픈스택의 모든 서비스의 End-point URL을 관리
+- Policy Backend : 테넌트, 사용자 계정 및 Role 등을 관리
+- Identity Backend : 사용자 인증을 관리
+
+<br/>
+
+### Keystone 동작 순서
+
+- Tenant에는 User가 포함된다.
+- User는 Role을 가지고 있다.
+- Token을 발행할 때 Tenant와 User 정보가 필요하다.
+- 서비스가 있고 각 서비스는 Endpoint URL을 가지고 있다.
+- User는 Endpoint URL을 통해 서비스에 접근한다.
+
+<br/>
+
+## Block Storage & Object Storage 차이
+
+### Block Storage
+
+클라우드 컴퓨트 서비스에서 할당 받은 인스턴스는 실제 물리 컴퓨터를 여러 대 사용할 수 있도록 가상화 시켜 놓은 컴퓨터이므로 실 컴퓨터처럼 하드 디스크를 추가할 수 있다. 다만, 클라우드 컴퓨팅에서 컴퓨터나 서버를 인스턴스라고 부르는 것처럼, 인스턴스에 추가하는 하드 디스크를 블록 스토리지(Block Storage)라고 부른다.
+
+### Object Storage
+
+오브젝트 스토리지는(Object Storage)는 블록 스토리지와는 다르게 **단독으로 구성** 될 수 있으며, **사용자 계정의 컨테이너에 파일이나 데이터를 저장할 수 있는 저장 공간** 이다. 오브젝트 스토리지는 사용자 계정이 있으며, 해당 사용자는 스토리지를 이용하기 위하여 시스템에 로그인을 하고, 파일을 저장할 수 있는 디렉터리라고 하는 컨테이너를 생성 및 삭제할 수 있으며, **해당 컨테이너에 데이터나 음악, 동영상, 문서와 같은 파일을 업로드** 하고 다운로드 받을 수 있다. 또한, 데이터가 필요 없을 경우에는 삭제도 가능하다.
