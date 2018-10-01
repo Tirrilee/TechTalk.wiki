@@ -102,7 +102,7 @@ EX) 구글 드라이브
 
 ### OpenStack 구성요소
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9.png"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9.png" height="300px"/>
 
 Nova   : VM Instance 관리
 
@@ -144,7 +144,7 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 ### 하이브리드 클라우드를 처리하기 위해 노력중!
 
 +) 하이브리드 클라우드란 ..
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Hybrid%20Cloud%20Platform.png"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Hybrid%20Cloud%20Platform.png" height="300px"/>
 
 <br/><hr/><br/>
 
@@ -152,7 +152,7 @@ KeyStone과 같은 기능들을 웹에서 관리할 수 있도록 만듬
 
 <br/>
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Network%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A9.png"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/Network%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A9.png" height="300px"/>
 
 <br/>
 
@@ -295,7 +295,7 @@ Storage Polish를 이용해서 복제본의 개수를 제어 가능
 
 ### OpenStack Swift의 개념 구성 요소
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20Swift%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9.png"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/OpenStack%20Swift%20%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%AD%E1%84%89%E1%85%A9.png" height="300px"/>
 
 #### Account
 
@@ -424,9 +424,11 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 ## openstack 구성요소 개념 정리
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.jpg" height="800px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.jpg" height="300px"/>
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="800px"/>
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="500px"/>
 
 <br/>
 
@@ -434,7 +436,11 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 사용자 인증을 통해 물리 서버 내의 자원을 사용할 수 있도록 관리한다.
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/keystone%20%EA%B5%AC%EC%A1%B0.PNG" height="800px"/>
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/keystone%20%EA%B5%AC%EC%A1%B0.PNG" height="300px"/>
+
+<br/>
 
 - Token Backend : 사용자 별 Token을 관리
 - Catalog Backend : 오픈스택의 모든 서비스의 End-point URL을 관리
