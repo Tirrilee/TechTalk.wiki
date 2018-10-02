@@ -428,7 +428,7 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 <br/>
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="250px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="450px"/>
 
 <br/>
 
