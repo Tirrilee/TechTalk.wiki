@@ -424,7 +424,7 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 ## openstack 구성요소 개념 정리
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.png" height="250px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.png" height="300px"/>
 
 <br/>
 
