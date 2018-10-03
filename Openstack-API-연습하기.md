@@ -20,7 +20,7 @@
 
 Dashboard에 들어가서, Glance, Compute등 각각 구성마다 url이 있다. 이 정보를 알아야한다.
 
-<img src="" height="500px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20dashboard%20system%20information.png" height="500px"/>
 
 <br/>
 
