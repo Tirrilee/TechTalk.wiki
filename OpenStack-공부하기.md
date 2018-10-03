@@ -466,3 +466,43 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 ### Object Storage
 
 오브젝트 스토리지는(Object Storage)는 블록 스토리지와는 다르게 **단독으로 구성** 될 수 있으며, **사용자 계정의 컨테이너에 파일이나 데이터를 저장할 수 있는 저장 공간** 이다. 오브젝트 스토리지는 사용자 계정이 있으며, 해당 사용자는 스토리지를 이용하기 위하여 시스템에 로그인을 하고, 파일을 저장할 수 있는 디렉터리라고 하는 컨테이너를 생성 및 삭제할 수 있으며, **해당 컨테이너에 데이터나 음악, 동영상, 문서와 같은 파일을 업로드** 하고 다운로드 받을 수 있다. 또한, 데이터가 필요 없을 경우에는 삭제도 가능하다.
+
+
+## Instance Creation 순서
+
+1. **Horizon Dashboard** 와 **Openstack CLI** 는 사용자의 자격과 권한 그리고 identity를 얻기 위해 **Keystone** 을 사용하여 **auth-token** 을 받는다.
+
+2. **인스턴스를 런칭** 하거나 **nova boot** 를 한 이후 **nova-api를 호출** 한다.
+
+3. **nova-api** 는 **identitiy (Keystone)** 을 user validation으로 사용하고 권한을 적용한다.
+  - Keystone은 token을 validate하고 update된 authentication header를 role과 함께 준다.
+
+4. **keystone** 에서 응답을 받으면 nova-api는 n**ova-database** 와 충돌이나는지 그리고 **초기의 데이터베이스 entry** 가 새로운 VM와 인스턴스를 위해 만들어졌는지 체크한다.
+
+5. **nova-api**는 **rpc.call** 을 요청하면 **nova-scheduler** 는 **특정한 host id** 와 함께 **인스턴스 entry를 업데이트** 시킨다.
+
+6. **nova-scheduler** 는 **queue** 에서 요청을 꺼낸다.
+
+7. nova-scheduler는 알맞은 호스트에 있는 nova-database에게 요청한다.
+  - **nova-scheduler** 는 필터링과 weighing을 거쳐 **알맞은 host id** 와 함께 업데이트된 **인스턴스 entry를 반환** 한다.
+  - **nova-scheduler** 는 **nova compute** 에게 알맞은 호스트에 인스턴스 런칭을 위해 **rpc.cast 요청** 을 보낸다.
+
+8. **nova-compute** 는 queue에서 request를 빼고, 이 요청은 rpc.call에게 보내져 **nova-conductor에 요청** 을 보낸다. nova-conductor는 **VM 또는 인스턴스의 정보** 를 가진다. (host id, flaver와 같은 정보)
+
+9. **nova-conductor** 는 queue와 nova-database와 대화를 하면서 요청을 갖는다.
+  - nova-conductor는 **Instance 정보** 를 갖는다.
+  - nova-compute는 queue로부터 instance 정보를 고른다.
+
+10. nova-compute는 **auth-token** 을 이용하여 REST call을 하기 위해 **glance-api** 와 연결되고 이후 nova-compute는 **image id** 를 이용하여 image 서비스와 image storage의 image url을 얻는다.
+
+11. **glance-api** 는 auth-token을 keystone으로 validate하고 이후에 nova-compute는 **image metadata** 를 얻는다.
+
+12. **nova-compute** 는 auth-token을 **network api (neutron)** 에 주어 vm이 **ip 주소를 할당** 받을 수 있는 네트워크 구성을 만든다.
+
+13. **neutron server** 는 auth-token을 넘겨주고 validate되면 **nova-compute가 네트워크를 조회** 한다.
+
+14. **nova-compute** 는 vloume api에 auth-token을 넘겨주어 **인스턴스에 vloume을 붙이게** 만든다.
+
+15. **cinder-api** 는 auth-token을 인증하고 nova-compute는 **block storage 정보** 를 얻는다.
+
+16. nova-compute는 hypervisor driver를 위해 데이터를 생성하고 libvirt 또는 API를 이용해 **hypervisor에게 요청을 실행** 한다. 그러면 마침내 VM이 hypervisor위에 생성된다. 우리는 vm이 dashboard에 있는 것을 확인할 수 있다.
