@@ -150,7 +150,7 @@ $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
 ## Project 정보 확인하기
 
 ```bash
-curl -g  -X GET -H "Accept: application/json" -H "X-Auth-Token: $OS_TOKEN" $OS_KEYSTONE_URL/projects
+$ curl -g  -X GET -H "Accept: application/json" -H "X-Auth-Token: $OS_TOKEN" $OS_KEYSTONE_URL/projects
 ```
 
 <br/>
