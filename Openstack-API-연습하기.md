@@ -1,6 +1,4 @@
-# Openstack API 연습하기
-
-저는 **pike version 3** 로 api 연습을 진행하였다.
+나는 **pike version 3** 로 api 연습을 진행하였다.
 
 <br/>
 
@@ -158,3 +156,15 @@ $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
 ```bash
 curl -g  -X GET -H "Accept: application/json" -H "X-Auth-Token: $OS_TOKEN" $OS_KEYSTONE_URL/projects
 ```
+
+<br/>
+
+## network group 생성
+
+기존에 있는 **private** , **public** network로 사용하는 것보다
+
+network group에서 만들어서 사용해야한다고 한다.
+
+[network group을 생성하는 방법](https://github.com/JaeYeonLee0621/contributhon-2018-team1/blob/master/2018-09-06/2018-09-06_vm%20%EC%99%B8%EB%B6%80%20%EC%A0%91%EC%86%8D%20%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0.rst) 을 참고해서 network group을 생성한다.
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/5.5%20network%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png" height="500px"/>
