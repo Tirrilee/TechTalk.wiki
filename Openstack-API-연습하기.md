@@ -24,10 +24,6 @@ Dashboard에 들어가서, Glance, Compute등 각각 구성마다 url이 있다.
 
 ## Keystone
 
-### Keystone 이란?
-
-<br/>
-
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/keystone%20%EA%B5%AC%EC%A1%B0.PNG" height="250px"/>
 
 <br/>
