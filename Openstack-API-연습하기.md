@@ -123,7 +123,7 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 위의 URL은 dashboard의 시스템 구성에서 정보를 알 수 있다.
 
-``$ source ~/.bash_profile`` : 수정한 파일을 바로 적용해준다. (따라서 수정을 하면 바로바로 적용해야한다.)
+``$ source ~/.bash_profile`` : 수정한 파일을 바로 적용해준다. (따라서 **수정을 하면 바로 바로 적용** 해야한다.)
 
 이렇게 ``bash_profile`` 을 만들어놓으면 token을 매번 복사해서 쓰는게 아닌 ``$OS_TOKEN`` 을 사용하면 위에 bash_profile에서 있는 값을 가져와서 실행해준다.
 
