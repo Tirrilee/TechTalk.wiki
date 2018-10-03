@@ -419,42 +419,6 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 <br/><hr/><br/>
 
-
-## openstack 구성요소 개념 정리
-
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EC%84%A4%EA%B3%84%EB%8F%84.png" height="300px"/>
-
-<br/>
-
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="450px"/>
-
-<br/>
-
-## keystone
-
-사용자 인증을 통해 물리 서버 내의 자원을 사용할 수 있도록 관리한다.
-
-<br/>
-
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/keystone%20%EA%B5%AC%EC%A1%B0.PNG" height="250px"/>
-
-<br/>
-
-- Token Backend : 사용자 별 Token을 관리
-- Catalog Backend : 오픈스택의 모든 서비스의 End-point URL을 관리
-- Policy Backend : 테넌트, 사용자 계정 및 Role 등을 관리
-- Identity Backend : 사용자 인증을 관리
-
-<br/>
-
-### Keystone 동작 순서
-
-- Tenant에는 User가 포함된다.
-- User는 Role을 가지고 있다.
-- Token을 발행할 때 Tenant와 User 정보가 필요하다.
-- 서비스가 있고 각 서비스는 Endpoint URL을 가지고 있다.
-- User는 Endpoint URL을 통해 서비스에 접근한다.
-
 <br/>
 
 ## Block Storage & Object Storage 차이
