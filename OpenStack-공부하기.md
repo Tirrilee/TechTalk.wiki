@@ -475,7 +475,7 @@ Hybrid Cloud가 가능 (OpenStack이 AWS와 상호 연동 가능)
 
 1. **Horizon Dashboard** 와 **Openstack CLI** 는 사용자의 자격과 권한 그리고 identity를 얻기 위해 **Keystone** 을 사용하여 **auth-token** 을 받는다.
 
-2. **인스턴스를 런칭** 하거나 **nova boot** 를 위해 **nova-api를 호출** 한다.
+2. **인스턴스를 런칭** 하거나 **nova boot** 를 한 이후 **nova-api를 호출** 한다.
 
 3. **nova-api** 는 **identitiy (Keystone)** 을 user validation으로 사용하고 권한을 적용한다.
   - Keystone은 token을 validate하고 update된 authentication header를 role과 함께 준다.
