@@ -1,3 +1,8 @@
+## Machine ID
+- [링크](http://jsfiddle.net/dq5oy6w2/1/)
+
+```
+```
 ## Ajax
 
 ```javascript
