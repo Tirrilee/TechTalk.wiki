@@ -62,6 +62,7 @@
     - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [기능 테스트란?](https://github.com/Tirrilee/TechTalk/wiki/%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%9E%80%3F)
     - [unittest 모듈 사용하기](https://github.com/Tirrilee/TechTalk/wiki/unittest-%EB%AA%A8%EB%93%88-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+    - [정기결제 구현](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%84%EC%9E%84%ED%8F%AC%ED%8A%B8-%EC%A0%95%EA%B8%B0%EA%B2%B0%EC%A0%9C)
 - 블록체인
     - [Python 블록체인 구조 만들기](https://github.com/Tirrilee/TechTalk/wiki/%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%9C%BC%EB%A1%9C-%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8-%EA%B5%AC%EC%A1%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - 잡다한 개발
