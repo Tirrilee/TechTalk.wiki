@@ -287,7 +287,7 @@ url : OS_COMPUTE_URL/servers/server_id(server list 뽑았을 때 삭제하길 �
 
 devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:9696/`` 으로 되어있다.
 
-하지만 자신의 ip:9696 으로 날리면 아예 연결이 안된다는 오류가 뜬다.
+하지만 ``자신의 ip:9696`` 으로 날리면 아예 연결이 안된다는 오류가 뜬다.
 
 **멘토님의 해결 방법**
 
