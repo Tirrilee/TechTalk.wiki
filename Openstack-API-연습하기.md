@@ -210,7 +210,7 @@ url : OS_COMPUTE_URL/servers
 
 ## Server Detail 확인
 
-Server 상태 체크
+``Server 상태 체크`` 를 할 때도 쓰인다.
 
 ```
 Header : X-Auth-Token : OS_TOKEN
