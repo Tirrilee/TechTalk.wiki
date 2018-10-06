@@ -301,7 +301,7 @@ Keystone에서 token을 발행해서 썼다고 하더라도 authentication erorr
 
 keystone에서 token을 발행할 때 ``version2`` 는 해당 response에서 가져오면 됬는데 ``version3`` 는 몇개의 api는 ``authentication error`` 가 난다.
 
-**따라서 ``$ openstack token issue`` 를 이용해 id 값d을 token으로 사용해야한다.**
+**따라서 ``$ openstack token issue`` 를 이용해 id 값을 token으로 사용해야한다.**
 
 <br/>
 
