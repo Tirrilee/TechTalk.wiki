@@ -139,6 +139,8 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 ### 오류 해결하기
 
+<br/>
+
 #### 1. ``$ openstack``명령어 에러
 
 bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있다.
@@ -153,11 +155,15 @@ bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있
 
 위의 명령어를 이용하여 변수를 제거하거나 생성한 후 다시 시도해본다.
 
+<br/>
+
 #### 2. Failed to discover available identity versions when contacting http://110.10.129.22/identity. Attempting to parse version from URL. **Could not determine a suitable URL** for the plugin
 
 ``AUTH_URL`` 에 포트를 제대로 써놓지 못해서 **버전 오류** 가 나는 경우가 있었다.
 
 위의 문제는 url 오류이기 때문에 url을 다시 체크해보자!
+
+<br/>
 
 #### 3. Authentication Error
 
