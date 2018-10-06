@@ -226,7 +226,9 @@ network group에서 만들어서 사용해야한다고 한다.
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/5.5%20network%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png" height="500px"/>
 
 <br/>
-**여기서부터는 Postman을 이용해서 Postman에 넣은 변수를 작성하였다.**
+<br/>
+
+#### +) 여기서부터는 Postman을 이용해서 Postman에 넣은 변수를 작성하였다.
 
 ## Server List 확인
 
