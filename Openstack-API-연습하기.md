@@ -265,7 +265,7 @@ body:
         "imageRef": "image_id(image list 뽑았을 때 원하는 이미지의 id)",
         "flavorRef": "OS_COMPUTE_URL/flavors/flavor_id(flavor list 뽑았을 때 원하는 flavor id)",
         "networks" : [{
-            "uuid" : "network_id(원하는 network의 id)"
+            "uuid" : "network_id(network list 뽑았을 때 원하는 network의 id)"
         }]
     }
 }
