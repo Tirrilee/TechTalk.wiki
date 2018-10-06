@@ -210,6 +210,8 @@ url : OS_COMPUTE_URL/servers
 
 ## Server Detail 확인
 
+Server 상태 체크
+
 ```
 Header : X-Auth-Token : OS_TOKEN
 method : GET
