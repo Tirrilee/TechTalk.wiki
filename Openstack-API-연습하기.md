@@ -119,7 +119,7 @@ export OS_PASSWORD=password
 export OS_AUTH_URL=http://ip:port/identity
 
 # token
-export OS_TOKEN=Keystone에서_나온_token값
+# export OS_TOKEN=Keystone에서_나온_token값
 
 # URL
 export OS_KEYSTONE_URL=자신의_OS_KEYSTONE_URL
@@ -143,9 +143,9 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 #### 1. ``$ openstack``명령어 에러
 
-bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있다.
+**bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있다.**
 
-이럴때는 bash_profile의 token을 없애준 후 source 명령어를 사용하면 되는데 이때도 지워지지 않는 경우가있다.
+이럴때는 bash_profile의 token을 없애준 후 source 명령어를 사용하면 되는데 이때도 지워지지 않는 경우가 있다.
 
 ``$ export`` 를 사용하면 export로 정의된 변수값을 알 수 있다.
 
