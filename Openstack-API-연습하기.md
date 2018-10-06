@@ -228,7 +228,7 @@ network group에서 만들어서 사용해야한다고 한다.
 <br/>
 <br/>
 
-#### +) 여기서부터는 Postman을 이용해서 Postman에 넣은 변수를 작성하였다.
+#### +) 여기서부터는 Postman을 이용해서 api를 날려서, Postman에 넣었던 변수를 작성하였다.
 
 ## Server List 확인
 
