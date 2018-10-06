@@ -289,7 +289,7 @@ devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:
 
 **멘토님의 해결 방법**
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/neutron%20netwrok%20list%20api%E1%84%89%E1%85%B5%20%E1%84%8B%E1%85%B2%E1%84%8B%E1%85%B4%E1%84%89%E1%85%A1%E1%84%92%E1%85%A1%E1%86%BC.png" height="500px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/neutron%20netwrok%20list%20api%E1%84%89%E1%85%B5%20%E1%84%8B%E1%85%B2%E1%84%8B%E1%85%B4%E1%84%89%E1%85%A1%E1%84%92%E1%85%A1%E1%86%BC.png" height="200px" width="500px"/>
 
 <br/>
 
