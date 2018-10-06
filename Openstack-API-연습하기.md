@@ -133,9 +133,22 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 이렇게 ``bash_profile`` 을 만들어놓으면 token을 매번 복사해서 쓰는게 아닌 ``$OS_TOKEN`` 을 사용하면 위에 bash_profile에서 있는 값을 가져와서 실행해준다.
 
+#### 오류 해결하기
+
+1. token을 저렇게 써놓으면 ``$ openstack``으로 시작하는 명령어를 입력할 때 작동이 되지 않는다.
+2. ``AUTH_URL`` 에 포트를 제대로 써놓지 못해서 **버전 오류** 가 나는 경우가 있었다.
+3. keystone에서 token을 발행할 때 ``version2`` 는 해당 response에서 가져오면 됬는데 ``version3`` 는 몇개의 api는 ``authentication error`` 가 난다.
+**따라서 ``$ openstack token issue`` 를 이용해 id 값d을 token으로 사용해야한다.**
+
 <br/>
 
 ## Image 확인하기
+
+- 명령어
+
+``$ openstack image list``
+
+- api
 
 ```bash
 $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
@@ -146,6 +159,12 @@ $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
 
 ## Flavor 확인하기
 
+- 명령어
+
+``$ openstack flavor list``
+
+- api
+
 ```bash
 $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
    $OS_COMPUTE_URL/flavors
@@ -154,6 +173,12 @@ $ curl -s -H "X-Auth-Token: $OS_TOKEN" \
 <br/>
 
 ## Project 정보 확인하기
+
+- 명령어
+
+``$ openstack project list``
+
+- api
 
 ```bash
 $ curl -g  -X GET -H "Accept: application/json" -H "X-Auth-Token: $OS_TOKEN" $OS_KEYSTONE_URL/projects
