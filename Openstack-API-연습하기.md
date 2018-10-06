@@ -14,6 +14,8 @@
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/openstack%20%EA%B0%9C%EB%85%90.PNG" height="450px"/>
 
+<br/>
+
 ## URL을 알기 위해 Openstack Dashboard System 구성 확인하기
 
 Dashboard에 들어가서, Glance, Compute등 각각 구성마다 url이 있다. 이 정보를 알아야한다.
