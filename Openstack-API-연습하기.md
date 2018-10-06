@@ -110,6 +110,12 @@ Connection: close
 ``$ vi ~/.bash_profile``
 
 ```
+# openstack 명령어를 사용하기 위해 정의
+export OS_USERNAME=사용자명
+export OS_TENANT_NAME=Tenant명
+export OS_PASSWORD=password
+export OS_AUTH_URL=http://ip:port/identity
+
 # token
 export OS_TOKEN=Keystone에서_나온_token값
 
