@@ -137,46 +137,6 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 <br/>
 
-### 오류 해결하기
-
-<br/>
-
-#### 1. ``$ openstack``명령어 에러
-
-**bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있다.**
-
-이럴때는 bash_profile의 token을 없애준 후 source 명령어를 사용하면 되는데 이때도 지워지지 않는 경우가 있다.
-
-``$ export`` 를 사용하면 export로 정의된 변수값을 알 수 있다.
-
-``$ unset 변수명``을 사용하면 해당 값을 없앨 수 있다.
-
-``$ export 변수명=변수값``을 사용하면 새로운 변수를 입력할 수 있다.
-
-위의 명령어를 이용하여 변수를 제거하거나 생성한 후 다시 시도해본다.
-
-<br/>
-
-#### 2. Failed to discover available identity versions when contacting http://110.10.129.22/identity. Attempting to parse version from URL. **Could not determine a suitable URL** for the plugin
-
-``AUTH_URL`` 에 포트를 제대로 써놓지 못해서 **버전 오류** 가 나는 경우가 있었다.
-
-위의 문제는 url 오류이기 때문에 url을 다시 체크해보자!
-
-<br/>
-
-#### 3. Authentication Error
-
-Keystone에서 token을 발행해서 썼다고 하더라도 authentication erorr가 날 때가 있었다.
-
-나는 token 갱신도 했는데 왜? 라고 생각하지만 버전 차이가 있을 수 있다고 한다.
-
-keystone에서 token을 발행할 때 ``version2`` 는 해당 response에서 가져오면 됬는데 ``version3`` 는 몇개의 api는 ``authentication error`` 가 난다.
-
-**따라서 ``$ openstack token issue`` 를 이용해 id 값d을 token으로 사용해야한다.**
-
-<br/>
-
 ## Image 확인하기
 
 - 명령어
@@ -302,3 +262,50 @@ devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:
 <br/>
 
 이건 일단 나중에
+
+
+### 오류 해결하기
+
+<br/>
+
+#### 1. ``$ openstack``명령어 에러
+
+**bash_profile에서 token을 정의해놓으면 작동하지 않는 경우가 있다.**
+
+이럴때는 bash_profile의 token을 없애준 후 source 명령어를 사용하면 되는데 이때도 지워지지 않는 경우가 있다.
+
+``$ export`` 를 사용하면 export로 정의된 변수값을 알 수 있다.
+
+``$ unset 변수명``을 사용하면 해당 값을 없앨 수 있다.
+
+``$ export 변수명=변수값``을 사용하면 새로운 변수를 입력할 수 있다.
+
+위의 명령어를 이용하여 변수를 제거하거나 생성한 후 다시 시도해본다.
+
+<br/>
+
+#### 2. Failed to discover available identity versions when contacting http://110.10.129.22/identity. Attempting to parse version from URL. **Could not determine a suitable URL** for the plugin
+
+``AUTH_URL`` 에 포트를 제대로 써놓지 못해서 **버전 오류** 가 나는 경우가 있었다.
+
+위의 문제는 url 오류이기 때문에 url을 다시 체크해보자!
+
+<br/>
+
+#### 3. Authentication Error
+
+Keystone에서 token을 발행해서 썼다고 하더라도 authentication erorr가 날 때가 있었다.
+
+나는 token 갱신도 했는데 왜? 라고 생각하지만 버전 차이가 있을 수 있다고 한다.
+
+keystone에서 token을 발행할 때 ``version2`` 는 해당 response에서 가져오면 됬는데 ``version3`` 는 몇개의 api는 ``authentication error`` 가 난다.
+
+**따라서 ``$ openstack token issue`` 를 이용해 id 값d을 token으로 사용해야한다.**
+
+<br/>
+
+### 명령어
+
+``$ openstack flavor list --debug``
+
+openstack 명령어를 실행할 때 이렇게 뒤에 ``--debug``를 쓰면 해당 명령어를 실행할 때 날리는 api들의 url, request, response를 볼 수 있다.
