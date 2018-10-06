@@ -133,6 +133,8 @@ export OS_GLANCE_URL=자신의_OS_GLANCE_URL
 
 이렇게 ``bash_profile`` 을 만들어놓으면 token을 매번 복사해서 쓰는게 아닌 ``$OS_TOKEN`` 을 사용하면 위에 bash_profile에서 있는 값을 가져와서 실행해준다.
 
+<br/>
+
 ### 오류 해결하기
 
 #### 1. ``$ openstack``명령어 에러
@@ -222,3 +224,71 @@ network group에서 만들어서 사용해야한다고 한다.
 나는 **contributhon-practice** 를 생성하였다.
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/5.5%20network%20%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%BC.png" height="500px"/>
+
+<br/>
+**여기서부터는 Postman을 이용해서 Postman에 넣은 변수를 작성하였다.**
+
+## Server List 확인
+
+```
+Header : X-Auth-Token : OS_TOKEN
+method : GET
+url : OS_COMPUTE_URL/servers
+```
+
+<br/>
+
+## Server Detail 확인
+
+```
+Header : X-Auth-Token : OS_TOKEN
+method : GET
+url : OS_COMPUTE_URL/servers/detail
+```
+
+<br/>
+
+## Server 생성
+
+```
+Header : X-Auth-Token : OS_TOKEN
+method : POST
+url : OS_COMPUTE_URL/servers
+body:
+{
+    "server": {
+        "name": "instance_name",
+        "imageRef": "image_id(image list 뽑았을 때 원하는 이미지의 id)",
+        "flavorRef": "OS_COMPUTE_URL/flavors/flavor_id(flavor list 뽑았을 때 원하는 flavor id)",
+        "networks" : [{
+            "uuid" : "network_id(원하는 network의 id)"
+        }]
+    }
+}
+```
+
+<br/>
+
+## Server 삭제
+
+```
+Header : X-Auth-Token : OS_TOKEN
+method : DELETE
+url : OS_COMPUTE_URL/servers/server_id(server list 뽑았을 때 삭제하길 원하는 server id)
+```
+
+<br/>
+
+## network list
+
+devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:9696/`` 으로 되어있다.
+
+하지만 자신의 ip:9696 으로 날리면 아예 연결이 안된다는 오류가 뜬다.
+
+**멘토님의 해결 방법**
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/neutron%20netwrok%20list%20api%E1%84%89%E1%85%B5%20%E1%84%8B%E1%85%B2%E1%84%8B%E1%85%B4%E1%84%89%E1%85%A1%E1%84%92%E1%85%A1%E1%86%BC.png" height="500px"/>
+
+<br/>
+
+이건 일단 나중에
