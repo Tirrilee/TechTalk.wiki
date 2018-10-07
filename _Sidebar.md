@@ -48,7 +48,7 @@
     - [Email 전송 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/Email-%EC%A0%84%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
     - [Django 배포](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC)
     - [SMS 전송하기](https://github.com/Tirrilee/TechTalk/wiki/SMS-%EC%A0%84%EC%86%A1%ED%95%98%EA%B8%B0)
-    - [Celery 스케줄러]()
+    - [Celery 스케줄러](https://github.com/Tirrilee/TechTalk/wiki/Celery-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC)
     
 - Python
     - [클래스 상속](https://github.com/Tirrilee/TechTalk/wiki/%ED%81%B4%EB%9E%98%EC%84%9C-%EC%83%81%EC%86%8D)
