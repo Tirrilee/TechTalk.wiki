@@ -1,4 +1,5 @@
-## https://m.blog.naver.com/PostView.nhn?blogId=c_ist82&logNo=220777045214&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F
+## [Celery 기본 세팅](https://m.blog.naver.com/PostView.nhn?blogId=c_ist82&logNo=220777045214&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)
+## [Celery 스케줄링](https://blog.naver.com/c_ist82/220777624611)
  
 
 웹앱을 개발하다 보면 종종 시간이 오래 걸리는 작업들을 처리할 필요가 생긴다. 이미지를 변환하고 페이지 내용을 PDF로 저장하거나 사용자의 모바일앱에 푸시 알람을 보내는 작업들이 이런 경우다. 이렇게 오래 걸리는 작업들을 서버에서 수행할 때 사용자들은 뱅글뱅글 돌고 있는 스피너나 늘어나다만 로딩 바를 하염없이 바라보고 있어야 한다. 사용자들이 이 작업이 끝날 때까지 차분히 않아서 기다려준다면 별문제가 없겠지만 그런 경우는 아마 없지 않을까? 그래서 태스크 큐(task queue)를 만들어 필요한 작업이 있을 때마다 작업을 등록해두고 백그라운드에서 처리하도록 구현해야 한다.
