@@ -113,3 +113,140 @@ Jangwon@ip-172-31-5-231:~$ source bin/activate
 > http://[Your-IP]:8000
 
 > 위 링크에서 정상 작동하는 것을 확인 할 수 있습니다.
+
+## uWSGI 어플리케이션 서버 설정
+
+Now that we’ve got our project set up and ready to go, we can configure uWSGI to serve our app to the web instead of the lightweight development server provided by Django.
+
+If you’re thinking of running the runserver command on a screen, drop it. The dev server with Django is terribly lightweight, highly insecure, and not scalable.
+
+You can install uWSGI either in virtualenv or globally and configure it accordingly.
+
+In this tutorial, we’ll be installing uWSGI in virtualenv. Before we can install uWSGI, we need the Python development files that the software relies on.
+
+### 가상환경 내부에서 패키지 설치
+
+```bash
+$ sudo apt-get install python3-dev
+$ sudo su - Jangwon
+Jangwon@ip-172-31-5-231:~$ source bin/activate
+(Rspirit)Jangwon@ip-172-31-5-231:~$ pip install uwsgi
+```
+
+#### uwsgi 실행하기
+
+```bash
+(project_name)Jangwon@ip-172-31-5-231:~$ uwsgi --http :8000 --home <path-to-virtualenv> --chdir <path-to-manage.py-dir> -w <project-name>.wsgi
+```
+> uwsgi --http :8000 --home /RSP-dev/Rspirit/ --chdir /RSP-dev/Rspirit/ -w Rspirit.wsgi
+
+### uWSGI configuration 파일 생성하기
+
+```bash
+(Rspirit)Jangwon@ip-172-31-5-231:~$ mkdir conf
+(Rspirit)Jangwon@ip-172-31-5-231:~$ cd conf
+(Rspirit)Jangwon@ip-172-31-5-231:~$ nano uwsgi.ini
+```
+#### uwsgi.ini
+
+> 본인 프로젝트에 맞춰 디렉토리 설정을 바꿔야합니다.
+
+```
+[uwsgi]
+
+# telling user to execute file
+uid = Jangwon
+
+# telling group to execute file
+gid = RSP-dev
+
+# name of project you during "django-admin startproject <name>"
+project_name = Rspirit
+
+# building base path to where project directory is present [In my case this dir is also where my virtual env is]
+base_dir = /RSP-dev/%(project_name)
+
+# set PYTHONHOME/virtualenv or setting where my virtual enviroment is
+virtualenv = %(base_dir)
+
+# changig current directory to project directory where manage.py is present
+chdir = %(base_dir)
+
+# loading wsgi module
+module =  %(project_name).wsgi:application
+
+# enabling master process with n numer of child process
+master = true
+processes = 4
+
+# enabling multithreading and assigning threads per process
+# enable-threads  = true
+# threads = 2
+
+# Enable post buffering past N bytes. save to disk all HTTP bodies larger than the limit $
+post-buffering = 204800
+
+# Serialize accept() usage (if possibie).
+thunder-lock = True
+
+
+# Bind to the specified socket using default uwsgi protocol.
+uwsgi-socket = %(base_dir)/run/uwsgi.sock
+
+# set the UNIX sockets’ permissions to access
+chmod-socket = 666
+
+# Set internal sockets timeout in seconds.
+socket-timeout = 300
+
+# Set the maximum time (in seconds) a worker can take to reload/shutdown.
+reload-mercy = 8
+
+# Reload a worker if its address space usage is higher than the specified value (in megabytes).
+reload-on-as = 512
+
+# respawn processes taking more than 50 seconds
+harakiri = 50
+
+# respawn processes after serving 5000 requests
+max-requests = 5000
+
+# clear environment on exit
+vacuum = true
+
+# When enabled (set to True), only uWSGI internal messages and errors are logged.
+disable-logging = True
+
+# path to where uwsgi logs will be saved
+logto = %(base_dir)/log/uwsgi.log
+
+# maximum size of log file 20MB
+log-maxsize = 20971520
+
+# Set logfile name after rotation.
+log-backupname = %(base_dir)/log/old-uwsgi.log
+
+# Reload uWSGI if the specified file or directory is modified/touched.
+touch-reload = %(base_dir)
+
+# Set the number of cores (CPUs) to allocate to each worker process.
+# cpu-affinity = 1
+
+# Reload workers after this many seconds. Disabled by default.
+max-worker-lifetime = 300
+```
+
+#### 파일 생성
+
+```bash
+(Rspirit)Jangwon@ip-172-31-5-231:~$ mkdir log
+(Rspirit)Jangwon@ip-172-31-5-231:~$ mkdir run
+(Rspirit)Jangwon@ip-172-31-5-231:~$ touch log/uwsgi.log
+```
+
+#### 권한 설정
+
+```bash
+$ sudo chmod 777 /RSP-dev/Rspirit/run
+$ sudo chmod 777 /RSP-dev/Rspirit/log
+```
