@@ -47,6 +47,7 @@ Django itself is very secure framework, I agree. But web applications are still 
 ```bash
 $ sudo groupadd --system RSP-dev
 $ sudo useradd --system --gid RSP-dev --shell /bin/bash --home /RSP-dev/Rspirit Jangwon
+$ sudo passwd Jangwon
 ```
 > 여기서 `Rspirit`은 Django 프로젝트 생성시 설정할 프로젝트 이름이다.
 
@@ -71,4 +72,23 @@ $ sudo su - Jangwon
 
 // 콘솔이 아래처럼 변경됩니다
 Jangwon@ip-172-31-5-231:~$
+```
+
+## EC2에서 Python 가상환경에 Git을 통해 Django 앱 배포하기
+
+Deploying your app using a virtual environment allows your app and its requirements to be handled separately. It is good practice to keep your app isolated.
+
+Using the environment concept is handy when you are deploying more than one Django app on a single instance to keep them and their dependencies isolated from each other.
+
+We will be creating a virtual environment in our system user (bunny) directory. Before that we will be installing git as a sudo user.
+
+### Git을 설치하고 저장소에서 소스 불러오기
+
+```bash
+$ sudo apt-get install git
+$ sudo su - Jangwon
+// change to your repo https or ssh link
+Jangwon@ip-172-31-5-231:~$ git init
+Jangwon@ip-172-31-5-231:~$ git remote add origin git@github.com:<user>/<user-repo>.git
+Jangwon@ip-172-31-5-231:~$ git pull origin <branch_name>
 ```
