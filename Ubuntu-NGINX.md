@@ -49,3 +49,26 @@ $ sudo groupadd --system RSP-dev
 $ sudo useradd --system --gid RSP-dev --shell /bin/bash --home /RSP-dev/Rspirit Jangwon
 ```
 > 여기서 `Rspirit`은 Django 프로젝트 생성시 설정할 프로젝트 이름이다.
+
+### 프로젝트를 저장할 폴더 생성
+
+```
+$ sudo mkdir -p /RSP-dev/Rspirit/
+$ sudo chown Jangwon /RSP-dev/Rspirit/
+```
+
+### 설정한 그룹 외 유저들이 해당 폴더에 접근하지 못하도록 설정
+
+```bash
+$ sudo chown -R Jangwon:users /RSP-dev/Rspirit
+$ sudo chmod -R g+w /RSP-dev/Rspirit
+```
+
+### 설정한 유저로 변경
+
+```bash
+$ sudo su - Jangwon
+
+// 콘솔이 아래처럼 변경됩니다
+Jangwon@ip-172-31-5-231:~$
+```
