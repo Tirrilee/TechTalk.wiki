@@ -110,5 +110,6 @@ Jangwon@ip-172-31-5-231:~$ source bin/activate
 (Rspirit)Jangwon@ip-172-31-5-231:~$ python manage.py runserver 0.0.0.0:8000
 ```
 
-> http://<Your-IP>:8000
+> http://[Your-IP]:8000
+
 > 위 링크에서 정상 작동하는 것을 확인 할 수 있습니다.
