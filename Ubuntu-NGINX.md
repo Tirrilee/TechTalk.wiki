@@ -37,3 +37,15 @@ $ sudo rm -rf Python-3.6.6.tar.xz
 $ python3 -V
 Python 3.6.6
 ```
+
+## 어플리케이션을 위한 우분투 유저 세팅
+
+Django itself is very secure framework, I agree. But web applications are still vulnerable. It is good practice to run your application as system users with limited privileges which has limited access to resources on your server. So in this section, we will be adding a new user & permission group to our EC2 instance.
+
+### 우분투 시스템 그룹(RSP-dev)을 추가 하고 유저(Jangwon) 등록
+
+```bash
+$ sudo groupadd --system RSP-dev
+$ sudo useradd --system --gid RSP-dev --shell /bin/bash --home /RSP-dev/Rspirit Jangwon
+```
+> 여기서 `Rspirit`은 Django 프로젝트 생성시 설정할 프로젝트 이름이다.
