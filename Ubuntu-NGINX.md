@@ -89,6 +89,26 @@ $ sudo apt-get install git
 $ sudo su - Jangwon
 // change to your repo https or ssh link
 Jangwon@ip-172-31-5-231:~$ git init
-Jangwon@ip-172-31-5-231:~$ git remote add origin git@github.com:<user>/<user-repo>.git
-Jangwon@ip-172-31-5-231:~$ git pull origin <branch_name>
+Jangwon@ip-172-31-5-231:~$ git remote add origin https://github.com/wkddnjset/RSP-Django
+Jangwon@ip-172-31-5-231:~$ git pull origin master
 ```
+
+### 동일한 디렉토리에 Python 3.6 가상환경 설치
+
+```bash
+Jangwon@ip-172-31-5-231:~$ python3.6 -m venv .
+Jangwon@ip-172-31-5-231:~$ source bin/activate
+(Rspirit)Jangwon@ip-172-31-5-231:~$ pip install -r requirements.txt
+```
+
+### Django 환경 설정 및 실행
+
+```bash
+(Rspirit)Jangwon@ip-172-31-5-231:~$ python manage.py migrate
+(Rspirit)Jangwon@ip-172-31-5-231:~$ python manage.py createsuperuser
+(Rspirit)Jangwon@ip-172-31-5-231:~$ python manage.py collectstatic
+(Rspirit)Jangwon@ip-172-31-5-231:~$ python manage.py runserver 0.0.0.0:8000
+```
+
+> http://<Your-IP>:8000
+> 위 링크에서 정상 작동하는 것을 확인 할 수 있습니다.
