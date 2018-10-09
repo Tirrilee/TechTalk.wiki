@@ -22,7 +22,7 @@ Broker는 Celery에 작업을 요청할 때 사용된다. 기본적으로 Broker
 - window
   - [RabbitMQ 설치](https://www.rabbitmq.com/install-windows.html)
   - [플러그인 설치](http://yi-chi.tistory.com/74)
-  - http://localhost:15672/ `guest:guest`
+  - http://localhost:15672/ `id:guest, pw:guest`
 
 > window의 경우 erlang을 따로 설치해야 하는데 RabbitMQ 최신 버전에서는 erlang을 설치할 수 있는 페이지로 리다이렉트 시켜준다. 다른 OS에 대한 설치도 [[RabbitMQ 설치](https://www.rabbitmq.com/install-windows.html)] 이곳에서 확인 가능합니다.
 
