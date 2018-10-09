@@ -181,7 +181,7 @@ $ curl -g  -X GET -H "Accept: application/json" -H "X-Auth-Token: $OS_TOKEN" $OS
 
 <br/>
 
-## network group 생성
+## Network group 생성
 
 기존에 있는 **private** , **public** network로 사용하는 것보다
 
