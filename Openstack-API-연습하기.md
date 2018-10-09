@@ -263,7 +263,32 @@ devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:
 
 <br/>
 
-이건 일단 나중에
+```
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/xenial64"
+  config.vm.provider "virtualbox" do |vb|
+      vb.memory = "6144"
+      vb.cpus = "6"
+  end
+  config.vm.network "forwarded_port", guest: 80, host: 8080
+  config.vm.network "forwarded_port", guest: 9696, host: 9696
+end
+```
+
+9696을 포트포워딩하는 설정을 추가하고
+
+``$ vagrant reload`` 를 진행한다.
+
+그러면 9696이 연결이 가능하고,
+
+```
+Header : X-Auth-Token : OS_TOKEN
+method : GET
+url : OS_NEUTRON_URL/v2.0/networks
+```
+
+을 하면 network list가 나온다.
+
 
 <br/>
 
