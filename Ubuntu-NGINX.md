@@ -246,7 +246,17 @@ max-worker-lifetime = 300
 
 #### 권한 설정
 
+> 해당 파일에 모든 사용자가 접근 가능하도록 권한 설정을 해줍니다.
+
 ```bash
 $ sudo chmod 777 /RSP-dev/Rspirit/run
 $ sudo chmod 777 /RSP-dev/Rspirit/log
 ```
+
+#### `uwsgi.ini` 파일을 통해 서버 실행하기
+
+```bash
+(Rspirit)Jangwon@ip-172-31-5-231:~$ uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+```
+- 에러발생 시
+    - https://stackoverflow.com/questions/21669354/rebuild-uwsgi-with-pcre-support
