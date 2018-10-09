@@ -257,11 +257,13 @@ devstack horizon에서 시스템 구성을 보면 neutron은 ``http://10.0.2.15:
 
 하지만 ``자신의 ip:9696`` 으로 날리면 아예 연결이 안된다는 오류가 뜬다.
 
-**멘토님의 해결 방법**
+**멘토님이 알려주신 해결 방법**
 
 <img src="https://github.com/Tirrilee/TechTalk/blob/master/img/neutron%20netwrok%20list%20api%E1%84%89%E1%85%B5%20%E1%84%8B%E1%85%B2%E1%84%8B%E1%85%B4%E1%84%89%E1%85%A1%E1%84%92%E1%85%A1%E1%86%BC.png" height="200px" width="500px"/>
 
 <br/>
+
+**포트포워딩하기**
 
 ```
 Vagrant.configure("2") do |config|
