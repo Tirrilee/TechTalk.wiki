@@ -262,3 +262,54 @@ $ sudo chmod 777 /RSP-dev/Rspirit/log
 ```
 - 에러발생 시
     - https://stackoverflow.com/questions/21669354/rebuild-uwsgi-with-pcre-support
+
+#### uWSGI 백그라운드에서 실행하기 위해 Systemd 설정
+
+**sudo 권한으로 이동**
+
+```bash
+$ sudo vi /etc/systemd/system/uwsgi.service
+```
+
+> User, Group, Directory.. 등 본인 프로젝트에 맞게 수정합니다.
+
+```
+[Unit]
+Description=uWSGI instance to serve updateMe project
+After=network.target
+
+[Service]
+User=bunny
+Group=webapps
+WorkingDirectory=/webapps/project_name/src
+Environment="PATH=/webapps/project_name/bin"
+ExecStart=/webapps/project_name/bin/uwsgi --ini /webapps/project_name/conf/uwsgi.ini
+Restart=always
+KillSignal=SIGQUIT
+Type=notify
+NotifyAccess=all
+
+[Install]
+WantedBy=multi-user.target
+```
+
+**systemctl 데몬을 다시 로드하여 systemd Manager 구성을 다시 로드합니다.**
+
+```bash
+$ sudo systemctl daemon-reload
+```
+
+**Uwsgi 서비스를 System Reboot에서 시작할 수 있도록 설정**
+
+```bash
+$ sudo systemctl enable uwsgi
+```
+
+**Uwsgi 서비스 시작하기**
+
+```bash
+$ sudo service uwsgi start
+# $ sudo service uwsgi restrat
+```
+
+
