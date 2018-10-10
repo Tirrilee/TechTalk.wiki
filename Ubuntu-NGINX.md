@@ -236,6 +236,8 @@ touch-reload = %(base_dir)
 max-worker-lifetime = 300
 ```
 
+> http-socket = :8000 을 통해 서버IP로 접속 가능하도록 설정.. 필요한지는 아직 확인 불가
+
 #### 파일 생성
 
 ```bash
