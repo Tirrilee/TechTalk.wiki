@@ -236,7 +236,7 @@ touch-reload = %(base_dir)
 max-worker-lifetime = 300
 ```
 
-> http-socket = :8000 을 통해 서버IP로 접속 가능하도록 설정.. 필요한지는 아직 확인 불가
+> http-socket = :8000 을 통해 서버IP로 접속 가능하도록 설정가능 하지만, 데몬을 실행시킬 때 충돌이 일어나기에 제거한 상태로 진행
 
 #### 파일 생성
 
@@ -279,11 +279,11 @@ Description=uWSGI instance to serve updateMe project
 After=network.target
 
 [Service]
-User=bunny
-Group=webapps
-WorkingDirectory=/webapps/project_name/src
-Environment="PATH=/webapps/project_name/bin"
-ExecStart=/webapps/project_name/bin/uwsgi --ini /webapps/project_name/conf/uwsgi.ini
+User=Jangwon
+Group=RSP-dev
+WorkingDirectory=/RSP-dev/Rspirit/src
+Environment="PATH=/RSP-dev/Rspirit/bin"
+ExecStart=/RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
 Restart=always
 KillSignal=SIGQUIT
 Type=notify
@@ -312,4 +312,30 @@ $ sudo service uwsgi start
 # $ sudo service uwsgi restrat
 ```
 
+**Uwsgi 서비스 상태확인**
 
+
+```bash
+$ sudo service uwsgi status
+```
+
+```bash
+● uwsgi.service - uWSGI instance to serve updateMe project
+   Loaded: loaded (/etc/systemd/system/uwsgi.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2018-10-10 16:39:55 UTC; 36s ago
+ Main PID: 3987 (uwsgi)
+   Status: "uWSGI is ready"
+    Tasks: 5
+   Memory: 24.3M
+      CPU: 288ms
+   CGroup: /system.slice/uwsgi.service
+           ├─3987 /RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+           ├─3991 /RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+           ├─3992 /RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+           ├─3993 /RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+           └─3994 /RSP-dev/Rspirit/bin/uwsgi --ini /RSP-dev/Rspirit/conf/uwsgi.ini
+
+Oct 10 16:39:55 ip-172-31-21-103 systemd[1]: Starting uWSGI instance to serve updateMe project...
+Oct 10 16:39:55 ip-172-31-21-103 uwsgi[3987]: [uWSGI] getting INI configuration from /RSP-dev/Rspirit/conf/uwsgi.ini
+Oct 10 16:39:55 ip-172-31-21-103 systemd[1]: Started uWSGI instance to serve updateMe project.
+```
