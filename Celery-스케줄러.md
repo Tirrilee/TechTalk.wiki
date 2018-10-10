@@ -26,3 +26,89 @@ Broker는 Celery에 작업을 요청할 때 사용된다. 기본적으로 Broker
 
 > window의 경우 erlang을 따로 설치해야 하는데 RabbitMQ 최신 버전에서는 erlang을 설치할 수 있는 페이지로 리다이렉트 시켜준다. 다른 OS에 대한 설치도 [[RabbitMQ 설치](https://www.rabbitmq.com/install-windows.html)] 이곳에서 확인 가능합니다.
 
+### Django 세팅
+
+3.1.xx 버전과 4.0.xx 버전의 세팅이 다르니 주의해주세요. RabbitMQ가 설치되었다는 가정 하에 개발을 진행했습니다.
+
+#### 설치
+
+```bash
+$ pip install celery
+$ pip install celery==3.1.24
+```
+
+> window를 사용할 경우 3.1.24를 사용해야합니다. 무조건!!
+
+#### Project/Project/Celery.py
+
+```python
+from __future__ import absolute_import, unicode_literals
+import os
+from celery import Celery
+from datetime import timedelta
+from django.conf import settings
+
+# set the default Django settings module for the 'celery' program.
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Project.settings')
+
+app = Celery('Project', broker='amqp://guest:guest@localhost:5672//')
+
+# v4.0 이상 일 경우
+# app.config_from_object('django.conf:settings', namespace='CELERY')
+# v3.1 일 경우
+app.config_from_object('django.conf:settings')
+
+# v4.0 이상 일 경우
+# app.autodiscover_tasks()
+# v3.1 일 경우
+app.autodiscover_tasks(lambda: settings.INSTALLED_APPS)
+
+app.conf.update(
+    # BROKER_URL='django://',
+    CELERY_TASK_SERIALIZER='json',
+    CELERY_ACCEPT_CONTENT=['json'],  # Ignore other content
+    CELERY_RESULT_SERIALIZER='json',
+    CELERY_TIMEZONE='Asia/Seoul',
+    CELERY_ENABLE_UTC=False,
+    CELERYBEAT_SCHEDULE = {
+        'say_hello-every-seconds': {
+            "task": "App.tasks.CheckSite",
+            'schedule': timedelta(seconds=30),
+            'args': ()
+        },
+    }
+)
+```
+
+#### Project/App/tasks.py
+
+```python
+from __future__ import absolute_import
+
+from CheckYourServer.celery import app
+
+@app.task
+def say_hello():
+    print("hellow world!")
+```
+
+> 이때 파일명은 무조건 `tasks.py`여야 한다.
+
+### 테스트
+
+#### Celery worker 실행
+
+스케줄러는 Celery beat에서 제공해주는 기능이며, Celery worker가 실행된 상태에서만 가능하다.
+
+```bash
+$ celery -A Project worker -l info
+...
+...
+[2018-10-10 09:22:34,440: WARNING/MainProcess] celery@DESKTOP-123 ready.
+```
+
+ready가 되면 Celery worker가 준비되었다는 의미이다.
+
+#### Celery beat 실행
+
+Celery beat에 대한 동작은 `Project/Project/Celery.py`에서 컨트롤 가능하다.
