@@ -295,7 +295,7 @@ bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를
 
 <br/>
 
-### 2016년 여름
+### * 2016년 여름
 
 #### 쿠팡 서버 상태
 - 100개의 microservice
@@ -308,7 +308,7 @@ bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를
 
 <br/>
 
-### 클라우드 이전의 원칙
+### * 클라우드 이전의 원칙
 
 - 확장성을 위해 클라우드로 이전 (Scalability)
 - 서비스는 무중단으로 이전한다. (Availability)
@@ -316,7 +316,7 @@ bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를
 
 <br/>
 
-### 클라우드 이전 전략
+### * 클라우드 이전 전략
 
 - **Roman Ride**
   - Roman Ride란 두개의 말에 다리를 올려놓고 말을 타는 것
@@ -327,13 +327,11 @@ bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를
 
 <br/>
 
-### 클라우드 이전 준비
-
-<br/>
+### * 클라우드 이전 준비
 
 #### Dynamic Routing
 
-##### DB Connection Manager**
+##### DB Connection Manager
 
 - 공통 라이브러리 형태
 - Dynamic Config
@@ -408,7 +406,7 @@ Canary란 꽃 종류 중 하나인데, 탄광 작업시 일산화탄소가 많�
 
 <br/>
 
-### 현재 쿠팡 서비스 상태
+### * 현재 쿠팡 서비스 상태
 
 - 클라우드 이동 완료
 - 200개의 microservice
@@ -441,7 +439,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 마이크로서비스와 클라우드를 통해 배운 것들
+### * 마이크로서비스와 클라우드를 통해 배운 것들
 
 #### 모든 곳에서 실패 가능
 
@@ -477,7 +475,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 혼돈 속에서 살기
+### * 혼돈 속에서 살기
 
 #### 장애 채널 스케치
 - 복잡한 시스템 상황에서 상태 확인이 어려움
@@ -500,7 +498,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### Auto Scaling
+### * Auto Scaling
 
 원래는 이벤트가 있을 때마다 scale out을 사람이 직접 함
 
@@ -522,7 +520,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 다른 장애로 부터 배우기
+### * 다른 장애로 부터 배우기
 
 - 대용량의 복잡한 분산 시스템
 - 끊임없는 변화
@@ -530,7 +528,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 장애 리포트
+### * 장애 리포트
 
 #### 타임라인
 - Detection에 걸리는 시간
@@ -553,7 +551,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 잘한것
+### * 잘한것
 - 작은 변화와 빠른 rollback
 - 공통 배포 파이프라인 유지
 - 만든 사람이 운영하는 문화
@@ -561,7 +559,7 @@ and can negatively affect other users' cloud performance
 
 <br/>
 
-### 다르게 해보고 싶은 것
+### * 다르게 해보고 싶은 것
 - 복잡도 관리
 - 도커 오케스트레이션 적용
 - 클라우드 네이티브
