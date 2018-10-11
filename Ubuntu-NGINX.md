@@ -339,3 +339,67 @@ Oct 10 16:39:55 ip-172-31-21-103 systemd[1]: Starting uWSGI instance to serve up
 Oct 10 16:39:55 ip-172-31-21-103 uwsgi[3987]: [uWSGI] getting INI configuration from /RSP-dev/Rspirit/conf/uwsgi.ini
 Oct 10 16:39:55 ip-172-31-21-103 systemd[1]: Started uWSGI instance to serve updateMe project.
 ```
+
+## EC2에서 uWSGI를 위한 NGINX 세팅하기
+
+### 시작하기에 앞서 nginx를 설치합니다.
+
+```bash
+$ sudo apt-get install nginx
+```
+
+> 설치 후 http://[Your-IP] 해당 링크에서 `Welcome to nginx` 페이지를 확인 할 수 있습니다.
+
+nginx는 2개의 폴더를 갖고 있다. 상황에 따라 두 파일을 수정하기도 하지만, 세팅을 위해 삭제를 하도록 한다.
+- `sites-available`
+  - 특정 인스턴스의 사용 가능한 모든 사이트에 대한 모든 config 파일을 저장한다.
+- `sites-enabled `
+  - `sites-available` 폴더에 있는 사이트에 심볼 링크를 저장한다.
+
+```bash
+$ sudo rm -rf /etc/nginx/sites-available/default
+$ sudo rm -rf /etc/nginx/sites-enabled/default
+```
+
+`site-available` 폴더에 **nginx-uwsgi.conf** 파일을 생성한다.
+
+```bash
+$ sudo nano /etc/nginx/sites-available/nginx-uwsgi.conf
+```
+
+```
+
+upstream RSP_dev {
+    server unix:/RSP-dev/Rspirit/run/uwsgi.sock;
+}
+
+server {
+    listen 80;
+    server_name 13.209.88.232;
+    charset utf-8;
+
+    client_max_body_size 128M;
+
+    location /static {
+    # exact path to where your static files are located on server 
+    # [mostly you won't need this, as you will be using some storage service for same]
+        alias /RSP-dev/Rspirit/static;
+    }
+
+    location /media {
+    # exact path to where your media files are located on server 
+    # [mostly you won't need this, as you will be using some storage service for same]
+        alias /RSP-dev/Rspirit/media;
+    }
+
+    location / {
+        include uwsgi_params;
+        uwsgi_pass RSP_dev;
+        uwsgi_read_timeout 300s;
+        uwsgi_send_timeout 300s;
+    }
+
+    access_log /RSP-dev/Rspirit/log/dev-nginx-access.log;
+    error_log /RSP-dev/Rspirit/log/dev-nginx-error.log;
+}
+```
