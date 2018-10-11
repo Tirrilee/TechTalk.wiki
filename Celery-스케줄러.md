@@ -137,7 +137,7 @@ $ sudo service rabbitmq-server restart
 계정 추가하기
 
 ```bash
-$ sudo rabbitmqctl add_user wkddnjset rkdekrn1!
+$ sudo rabbitmqctl add_user wkddnjset [PASSWORD]
 $ sudo rabbitmqctl set_user_tags wkddnjset administrator
 # $ sudo rabbitmqctl set_permissions -p / wkddnjset ".*" ".*" ".*"
 ```
@@ -244,3 +244,7 @@ celery init v10.1.
 Using configuration: /etc/default/celeryd
 Stopping celerybeat... OK
 ```
+
+### 추가
+
+개인적으로 `Celery Beat`가 동작하면서, **CheckLog**라는 모델에 **Create** 되도록 설정해놨다. 아래 사진에 생성날짜를 확인해보면 1분 간격으로 `Celery Beat`가 동작하는 것을 확인 할 수 있다.
