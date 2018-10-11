@@ -142,13 +142,15 @@ $ sudo rabbitmqctl set_user_tags wkddnjset administrator
 # $ sudo rabbitmqctl set_permissions -p / wkddnjset ".*" ".*" ".*"
 ```
 
+**http://[Your-IP]:15672/에서 RabbitMQ가 작동하는 것을 확인 할 수 있다.**
+
 > guest/guest 계정은 로컬에서만 적용가능하다. 계정을 추가하는 이유는 정상작동을 확인하기 위함이다. Django 세팅과 전혀 상관없다.
 
-### RabbitMQ Daemon으로 실행하기
+### Celery Daemon으로 실행하기
 
 [3.1.25버전 Docs](http://docs.celeryproject.org/en/3.1/tutorials/daemonizing.html)
 
-#### Celeryd 실행 파일 생성
+#### 실행 파일 생성
 
 1. `/etc/init.d/celeryd` 파일 생성
 2. [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd)에 내용을 복붙한다.
@@ -159,7 +161,7 @@ $ sudo vi /etc/init.d/celeryd
 
 > vi로 파일 생성 후 [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd) 코드를 복붙한다.
 
-#### Celery Config 파일 생성
+#### Config 파일 생성
 
 1. `/etc/default/celeryd` 파일 생성
 
@@ -194,7 +196,14 @@ CELERYD_GROUP="CheckYourSite"
 export DJANGO_SETTINGS_MODULE="CheckYourServer.settings"
 ```
 
-#### Celery 실행하기
+#### 권한설정
+
+```bash
+$ sudo chmod 755 /etc/init.d/celeryd
+$ sudo chown root:root /etc/init.d/celeryd
+```
+
+#### 실행하기
 
 ```bash
 $ sudo /etc/init.d/celeryd start
@@ -204,4 +213,34 @@ Using config script: /etc/default/celeryd
 celery multi v3.1.24 (Cipater)
 > Starting nodes...
         > celery@ip-172-31-xx-xx: OK
+```
+
+### Celery beat Daemon으로 실행하기
+
+#### 실행파일 생성
+
+1. `/etc/init.d/celerybeat ` 파일 생성
+2. [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celerybeat)에 내용을 복붙한다.
+
+```bash
+sudo vi /etc/init.d/celerybeat
+```
+#### Config 파일 생성
+
+Celeryd Config 파일을 생성했기 때문에 따로 Celery Beat Config 파일을 만들필요없다. 혹시 두개의 모듈이 다른 세팅에서 돌아야 한다면, [Docs](http://docs.celeryproject.org/en/latest/userguide/daemonizing.html#init-script-celerybeat)를 참고해서 수정하기 바란다.
+
+#### 권한설정
+
+```bash
+$ sudo chmod 755 /etc/init.d/celeryd
+$ sudo chown root:root /etc/init.d/celeryd
+```
+
+#### 실행하기
+
+```bash
+$ sudo /etc/init.d/celerybeat start
+celery init v10.1.
+Using configuration: /etc/default/celeryd
+Stopping celerybeat... OK
 ```
