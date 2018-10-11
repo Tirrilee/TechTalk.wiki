@@ -290,6 +290,8 @@ bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를
 - wiredtiger 엔진에서 B-tree 이외의 LSM도 지원이 필요
 
 <br/>
+<hr/>
+<br/>
 
 ## 쿠팡 서비스 클라우드 마이그레이션
 
