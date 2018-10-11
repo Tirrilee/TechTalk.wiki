@@ -344,6 +344,8 @@ Oct 10 16:39:55 ip-172-31-21-103 systemd[1]: Started uWSGI instance to serve upd
 
 ### 시작하기에 앞서 nginx를 설치합니다.
 
+- [재설치 방법](https://stackoverflow.com/questions/12362967/how-can-i-restore-etc-nginx)
+
 ```bash
 $ sudo apt-get install nginx
 ```
