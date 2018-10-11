@@ -93,6 +93,7 @@
     - [암호화 알고리즘](https://github.com/Tirrilee/TechTalk/wiki/%EC%95%94%ED%98%B8%ED%99%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
     - [홈쇼핑처럼](https://github.com/Tirrilee/TechTalk/wiki/%ED%99%88%EC%87%BC%ED%95%91%EC%B2%98%EB%9F%BC)
     - [인증서](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B8%EC%A6%9D%EC%84%9C)
+    - [Naver Deview](https://github.com/Tirrilee/TechTalk/wiki/Naver-Deview)
 
 * 개발
     - [WebSite 개발 구현 로직](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B0%9C%EB%B0%9C-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
