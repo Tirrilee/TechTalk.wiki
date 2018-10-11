@@ -117,4 +117,91 @@ celery beat v3.1.24 (Cipater) is starting.
 ```
 Celery beat에 대한 동작은 `Project/Project/Celery.py`에서 컨트롤 가능하다.
 
-## 
+## 우분투 환경에 배포하기
+
+### RabbitMQ 설치
+
+RabbitMQ 서버 설치
+
+```bash
+$ sudo apt-get install rabbitmq-server
+```
+
+Management Plugin 활성화
+
+```bash
+$ sudo rabbitmq-plugins enable rabbitmq_management
+$ sudo service rabbitmq-server restart
+```
+
+계정 추가하기
+
+```bash
+$ sudo rabbitmqctl add_user wkddnjset rkdekrn1!
+$ sudo rabbitmqctl set_user_tags wkddnjset administrator
+# $ sudo rabbitmqctl set_permissions -p / wkddnjset ".*" ".*" ".*"
+```
+
+> guest/guest 계정은 로컬에서만 적용가능하다. 계정을 추가하는 이유는 정상작동을 확인하기 위함이다. Django 세팅과 전혀 상관없다.
+
+### RabbitMQ Daemon으로 실행하기
+
+[3.1.25버전 Docs](http://docs.celeryproject.org/en/3.1/tutorials/daemonizing.html)
+
+#### Celeryd 실행 파일 생성
+
+1. `/etc/init.d/celeryd` 파일 생성
+2. [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd)에 내용을 복붙한다.
+
+```bash
+$ sudo vi /etc/init.d/celeryd
+```
+
+> vi로 파일 생성 후 [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd) 코드를 복붙한다.
+
+#### Celery Config 파일 생성
+
+1. `/etc/default/celeryd` 파일 생성
+
+```bash
+$ sudo vi /etc/default/celeryd
+```
+
+```
+CELERY_BIN="/CheckYourSite/CheckYourSite/bin/celery"
+
+# App instance to use
+CELERY_APP="CheckYourServer"
+
+# Where to chdir at start.
+CELERYD_CHDIR="/CheckYourSite/CheckYourSite"
+
+# Extra arguments to celeryd
+CELERYD_OPTS="--time-limit=300 --concurrency=8"
+
+# Name of the celery config module.
+CELERY_CONFIG_MODULE="CheckYourServer.settings"
+
+# %n will be replaced with the nodename.
+CELERYD_LOG_FILE="/CheckYourSite/CheckYourSite/log/celery-%n.log"
+CELERYD_PID_FILE="/CheckYourSite/CheckYourSite/log/celery-run-%n.log"
+
+# Workers should run as an unprivileged user.
+CELERYD_USER="Jangwon"
+CELERYD_GROUP="CheckYourSite"
+
+# Name of the projects settings module.
+export DJANGO_SETTINGS_MODULE="CheckYourServer.settings"
+```
+
+#### Celery 실행하기
+
+```bash
+$ sudo /etc/init.d/celeryd start
+# $ sudo /etc/init.d/celeryd restart
+celery init v10.1.
+Using config script: /etc/default/celeryd
+celery multi v3.1.24 (Cipater)
+> Starting nodes...
+        > celery@ip-172-31-xx-xx: OK
+```
