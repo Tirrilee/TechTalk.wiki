@@ -364,11 +364,10 @@ $ sudo rm -rf /etc/nginx/sites-enabled/default
 `site-available` 폴더에 **nginx-uwsgi.conf** 파일을 생성한다.
 
 ```bash
-$ sudo nano /etc/nginx/sites-available/nginx-uwsgi.conf
+$ sudo vi /etc/nginx/sites-available/nginx-uwsgi.conf
 ```
 
 ```
-
 upstream RSP_dev {
     server unix:/RSP-dev/Rspirit/run/uwsgi.sock;
 }
@@ -403,3 +402,50 @@ server {
     error_log /RSP-dev/Rspirit/log/dev-nginx-error.log;
 }
 ```
+
+`sites-enabled` 폴더에 동일한 파일을 생성한다.
+
+```bash
+$ sudo ln -s /etc/nginx/sites-available/nginx-uwsgi.conf /etc/nginx/sites-enabled/nginx-uwsgi.conf
+```
+
+**Daemon을 실행한다.**
+
+```bash
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable nginx
+$ sudo service nginx start
+```
+
+nginx를 테스트 하고, 에러가 발생했을 경우 로그파일을 확인한다.
+
+```bash
+$ sudo nginx -t
+...
+$ tail -f /webapps/updateMe/log/nginx-error.log
+$ tail -f /webapps/updateMe/log/nginx-access.log
+```
+
+nginx 서버 재시작
+
+```bash
+$ sudo service nginx restart
+```
+
+nginx 상태 확인
+
+```bash
+$ sudo service nginx status
+```
+
+```
+● nginx.service - A high performance web server and a reverse proxy server
+   Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+   Active: active (running) since Thu 2018-10-11 09:14:33 UTC; 17min ago
+ Main PID: 15896 (nginx)
+   CGroup: /system.slice/nginx.service
+           ├─15896 nginx: master process /usr/sbin/nginx -g daemon on; master_process on
+           └─15897 nginx: worker process
+```
+
+> nginx가 정상작동 할 경우 http://[Your-IP] 여기로 작업한 내용들을 확인 할 수 있다.
