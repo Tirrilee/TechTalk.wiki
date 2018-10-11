@@ -110,4 +110,9 @@ ready가 되면 Celery worker가 준비되었다는 의미이다.
 
 #### Celery beat 실행
 
+```bash
+$ celery beat -A CheckYourServer --loglevel=INFO
+celery beat v3.1.24 (Cipater) is starting.
+...
+```
 Celery beat에 대한 동작은 `Project/Project/Celery.py`에서 컨트롤 가능하다.
