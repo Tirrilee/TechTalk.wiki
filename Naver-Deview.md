@@ -123,7 +123,7 @@ MongoDB는 IDC간 **Auto Failover** 가 가능한 Data Platform으로 한쪽의 
 
 Sharding에서의 L4 (Network Switch) 사용을 초기에는 권장했으나, **getmore 이슈** 가 있었음
 
-MongoDB에서는 한번에 모든 데이터를 가져오는 것이 아니라 20개씩 불러오는데 처음에는 쿼리를 날리고 이후에는 getmore를 날려서 받아옴
+MongoDB에서는 한번에 모든 데이터를 가져오는 것이 아니라 (예를 들어) 20개씩 불러오는데 처음에는 쿼리를 날리고 이후에는 getmore를 날려서 받아옴
 
 **getmore는 세션처럼 연결됬던 곳에 또 연결이 되야 받아올수 있음.**
 
@@ -271,7 +271,7 @@ Clustered Index 란 해당 key값을 기준으로 실제 데이터가 정렬되�
 
 법적 요건을 지키기 위해서는 여러 영역을 확인해야하는데, DB영역의 법적 조건 (IP 기반 access control)을 지키기 위해서 MongoDB 3.6 Version의 **AuthenticaitonResitrictions 기능** 을 사용중이다.
 
-bind_ip라는 것을 혼동하는 사람이 많은데, **bind_ip는 해당 ip를 들어올 수 있도록 뚫어주는 것** 이다.
+bind_ip라는 것을 혼동하는 사람이 많은데, **Bind_IP는 해당 IP가 DB접속이 가능한 걸 파악하는 것뿐** 이다.
 
 **DB ACL이 해당 ip를 막아주는 기능** 이다.
 
