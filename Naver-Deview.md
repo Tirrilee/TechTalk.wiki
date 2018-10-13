@@ -1,3 +1,146 @@
+# Naver Deview 2017
+
+## Openstack Neutron - DataPlan 구현
+
+**베어 메탈** 이란 가상 서버와 반대되는 의미로 물리적 서버를 의미한다.
+
+nova 자체도 vm을 프로비저닝하면서 기본적으로 네트워크도 제공
+
+하지만 Neutron은 multi tenancy나 각종 네트워크 복잡한 컴포넌트를 제공하기 때문에 사용
+
+multi tenancy를 제공하기 위해 **ip overlapping** 을 할 수 밖에 없음
+
+**tenancy** : 누구나 다 ip네트워크를 가지는데 충돌이 나지 않게 하는 것을 tenancy라고 하고,
+
+tenancy를 구성하기 위해 overlay network 구성,VLAN으로 쪼개던 VxLAN으로 쪼개던 MVGRL을 쓰던 이런 네트워 프로토콜을 통해서 각자 서로 다른 네트워크를 지원
+
+네트워크 모델이 존재하는데
+
+``1. Centralized`` 와 ``2. Distributed`` 가 있다.
+
+**control plane** 은 micro architecture가 가지고 있음
+
+controller는 각각에 어떤 agent가 어떤 서버에 깔리냐 따라서 특정한 노드의 기능이 부여된다.
+
+nove나 neutron 등 모두 **API나 RPC call** 을 구현해서 사용한다. (**message queue**)
+
+지금까지는 control plane 이고 **실제로 packet을 처리하는 애들은 data plane** 에 있음
+
+open vswitch(open flow를 이용해서 packet flow 조절 / 특정한 룰들의 매칭에 의해 packet을 어느 M방향으로 보낼껀지 결정)나 ovs-ofctl, ovs-vsctl등 을 사용
+
+linux도 사용하는데 network function을 이용한 route를 구성하고,
+veth, router, firewall(iptables), NAT(iptables) 등을 이용.
+
+neutron에서 두가지를 살펴보면
+
+``centralized virtual router`` 는 한개의 라우터를 통해서 외부로 가는 구조
+
+- 모든 트래픽은 network node에 있는 route를 통해서 나간다라는 상식적인 구현을 해놓은 것
+- 단순하고 명확하지만 network node 장애에 취약
+
+``distributed virtual router``
+
+- 장애에 강한 분산구조
+- network node를 거치지 않고 자기 안에 있는 라우터를 통해서 외부로 나감
+- 분산되어있는 효과가 있어서 네트워크 노드가 죽어도 계속 서비스를 할 수 있음
+- 하지만 라우터를 만들고 삭제하고 하는 작업에서 Control 부하가 있을 수 있다.
+
+**DVR은 퍼펙트한 솔루션일까?**
+
+위와같은 장점은 있지만
+
+- ``Control RPC가 증가하고 Neutron 서버를 늘려서 대응`` 을 해야한다.
+- Router가 증가하면 ``Sync 속도는 현저히 저하`` 된다.
+- vm하나를 외부로 통신시키기 위해서 ``엄청나게 복잡한 구조`` 로 구현해야한다.
+- linux network function 을 통해서 외부로 통신을 한다는 것은 속도에 문제가 생긴다.
+- 배포판 리눅스는 네트워킹에 최적화되지 않았다.
+- general purpose하기 때문에 router, iptable, linux networking이 빠르지 않고, 이것을 위해 ip, iptables 명령어를 막쓴다.
+
+기본적으로 **OpenVSwitch (가상네트워크에서 VM을 위해 제공되는 스위치)** 를 사용
+- 이게 multi core를 충분히 활용하지 못한다.
+- packet flow rule이 추가할 수록 속도가 느려지고, rule을 추가하기 위해 많은 command 추가
+- 코드 오류 문제가 발생할 경우 panic으로 이어지고 command를 또 많이 날려야되고 반복
+
+**internet gateway**
+- SNAT 덩어리, 사용자가 늘어날수록 안 만들래야 안 만들수 없음
+- 무조건 만들어서 그게 네트워크 노드에 쌓여서 fail over시 또 수천개의 command를 날려서 죽여야하기 때문에 매우 많은 시간이 걸린다.
+- data plane뿐만 아니라 control plane에도 부하가 감
+- 대부분 floating ip를 많이 사용해 사용빈도가 낮으나, 없으면 동작하지 않음
+
+**결과적으로**
+
+- CVR이던 DVR이던 L2가 한통으로 엮여있어 적절하게 제어가 되지 않음
+- 전체적인 network는 B(Broadcast)U(Unknow Multicast)M(Multicast) packet에 의해서 network 성능 저하 발생 할 수 밖에 없음
+- 어느 정도 compute node를 늘이다가 한계 에 다다름
+- VLAN이 4096개 밖에 사용할 수 없고, 제한이 되어있다고 하더라도 compute node에 Switch가 있기 때문에 모든 노드가 Trunk 모드로 동작 > 누가 braodcast때리면 10000개의 서버가 있으면 10000개에 다감..
+- 전체적으로 속도가 느려짐
+- Control도 마찬가지로 늘어날수록 RPC가 늘어나고 성능 저하가 발생한다. 어느정도 확장성의 한계를 보여준다.
+
+**극뽁!**
+
+**어떻게 좋게 할꺼야?**
+- 확장성이 있어야한다.
+  1. L2가 격리 되어잇어야한다.
+  2. L2가 격리 되어있기 때문에 L2끼리는 L3로 제어한다.
+
+- CVR과 DVR의 장점을 모아보자
+- HW 도움을 많이 받아보자
+- 성능이 낮은 부분은 개발하자
+  1. router
+  2. VxLAN
+  3. OVS
+- 하지만 개발은 최소화
+: openstack controller은 6개월에 한번 릴리즈 > 최신 소스를 한번 안따라가면 못따라감 > controller의 개발은 최소화
+  1. Neutron은 냅두고
+  2. 보편적 장비도 냅두자.
+
+**Scope**
+이라는 격리 단위를 만들었다.
+- Scope은 L2가 도달하는 영역
+- Scope 밖은 L3이다.
+(Overlay를 위해 Scope을 넘어 E(End)P(Point)로 전달하는 방법 역시 Tunneling)
+- 증설은 Scope단위로 한다.
+- Scope 내부는 Scope Controller의 vSwitch가 담당
+
+**원래는**
+
+- 하나의 neutron에 여러개의 agent가 있고
+- 각 Compute node가 쭉있고 그 앞에는 OVS, DVR router가 있으며
+- 각 agent가 그 router를 제어하게 되어있다.
+- 즉 *경계가 없고* Compute Node가 수백대건 같은 L2안에 묶이게되어 *BUM packet이 늘어나는 것* 을 막을 수 없다.
+
+**해결**
+
+- 따라서 어느 정도까지는 경계를 나누어서 L2가 밖으로 못나가게하자.
+- agent와 VSwtich들은 상단으로 올리자
+- compute node내부에는 agent가 없고 상단에 Controller가 agent를 들고 있음(Top Of Rack - Rack 상단에 위치해서 이렇게 많이 부름) 여기서 처리
+- 이게 가능한 이유? neutron과 nova는 느슨한 관계
+
+
+1. Scope마다 다른 DVR 존재
+  - endpoint database (자기 tenant에 속한 VM들이 어느 Scope에 위치하는지)
+2. L2를 격리하기 위해, 자기 tenant를 분리하기 위해 scope내부는 VLAN으로 쪼개져 있고 이걸 밖으로 연결하기 위해 VxLAN을 사용 이 둘간에는 mapping관계가 있어야한다.
+  - 동일 segment의 vlan을 scope마다 다를 수 있다.
+3. Scope밖으로 L2가 전달되지 않는다.
+  - BUM cast는 Scope 내에서
+  - VxLAN Multicast는 Unicast로 변환
+  - floating IP는 host-routers로 ARP 억제
+
+> 1. Scope안에서 vm은 퍼져있고, 각 vm은 다른 vlan을 가지고 있다. 그 vlan은 Scope Controller가 결정해준다.
+2. 만들어진 네트워크는 Neutron이 network의 identify즉 VNI를 정해주고
+3.  vm이 Scope Controller를 거쳐 밖으로 나갈때는 VxLAN으로 변환되어 mapping 관계로 바뀐다.
+
+**control plane**
+
+1. nova controller가 nova compute에게 vm 만들어줘 하면
+2. nova compute이 libvertd를 통해 vm을 하나 만들고 구동을 시킴
+3. neutron controller에게 network 붙여달라고 얘기함
+4. 그럼 해당하는 compute node, agent에게 vm을 생성했으니까, 밖으로 연결시키는 명령어를 날려서 밖으로 네트워크를 붙여주는 구조
+5. nova compute이라는 애가 VIFdrive를 이용해서 상단 controller에게 network 붙여달라고 말하면 controller는 neutron에 얘기해서 필요한 정보 가져와서 db에 저장을 하고 compute node의 network를 만져서 연결
+6. Internet Gateway형태는 netnode라고 이야기한 Internet GW도 각각의 서버에 LB와 SNAT의 agent도 controller와 통신하면서 구성
+
+<br/><hr/><br/>
+
 # Naver Deview 2018 Day1
 
 <br/>
