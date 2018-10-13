@@ -2,6 +2,8 @@
 
 ## Openstack Neutron - DataPlan 구현
 
+<br/>
+
 **베어 메탈** 이란 가상 서버와 반대되는 의미로 물리적 서버를 의미한다.
 
 nova 자체도 vm을 프로비저닝하면서 기본적으로 네트워크도 제공
@@ -13,6 +15,8 @@ multi tenancy를 제공하기 위해 **ip overlapping** 을 할 수 밖에 없�
 **tenancy** : 누구나 다 ip네트워크를 가지는데 충돌이 나지 않게 하는 것을 tenancy라고 하고,
 
 tenancy를 구성하기 위해 overlay network 구성,VLAN으로 쪼개던 VxLAN으로 쪼개던 MVGRL을 쓰던 이런 네트워 프로토콜을 통해서 각자 서로 다른 네트워크를 지원
+
+<br/>
 
 네트워크 모델이 존재하는데
 
@@ -31,6 +35,8 @@ open vswitch(open flow를 이용해서 packet flow 조절 / 특정한 룰들의 
 linux도 사용하는데 network function을 이용한 route를 구성하고,
 veth, router, firewall(iptables), NAT(iptables) 등을 이용.
 
+<br/>
+
 neutron에서 두가지를 살펴보면
 
 ``centralized virtual router`` 는 한개의 라우터를 통해서 외부로 가는 구조
@@ -45,6 +51,8 @@ neutron에서 두가지를 살펴보면
 - 분산되어있는 효과가 있어서 네트워크 노드가 죽어도 계속 서비스를 할 수 있음
 - 하지만 라우터를 만들고 삭제하고 하는 작업에서 Control 부하가 있을 수 있다.
 
+<br/>
+
 **DVR은 퍼펙트한 솔루션일까?**
 
 위와같은 장점은 있지만
@@ -56,16 +64,22 @@ neutron에서 두가지를 살펴보면
 - 배포판 리눅스는 네트워킹에 최적화되지 않았다.
 - general purpose하기 때문에 router, iptable, linux networking이 빠르지 않고, 이것을 위해 ip, iptables 명령어를 막쓴다.
 
+<br/>
+
 기본적으로 **OpenVSwitch (가상네트워크에서 VM을 위해 제공되는 스위치)** 를 사용
 - 이게 multi core를 충분히 활용하지 못한다.
 - packet flow rule이 추가할 수록 속도가 느려지고, rule을 추가하기 위해 많은 command 추가
 - 코드 오류 문제가 발생할 경우 panic으로 이어지고 command를 또 많이 날려야되고 반복
+
+<br/>
 
 **internet gateway**
 - SNAT 덩어리, 사용자가 늘어날수록 안 만들래야 안 만들수 없음
 - 무조건 만들어서 그게 네트워크 노드에 쌓여서 fail over시 또 수천개의 command를 날려서 죽여야하기 때문에 매우 많은 시간이 걸린다.
 - data plane뿐만 아니라 control plane에도 부하가 감
 - 대부분 floating ip를 많이 사용해 사용빈도가 낮으나, 없으면 동작하지 않음
+
+<br/>
 
 **결과적으로**
 
@@ -76,7 +90,11 @@ neutron에서 두가지를 살펴보면
 - 전체적으로 속도가 느려짐
 - Control도 마찬가지로 늘어날수록 RPC가 늘어나고 성능 저하가 발생한다. 어느정도 확장성의 한계를 보여준다.
 
+<br/>
+
 **극뽁!**
+
+<br/>
 
 **어떻게 좋게 할꺼야?**
 - 확장성이 있어야한다.
@@ -94,6 +112,8 @@ neutron에서 두가지를 살펴보면
   1. Neutron은 냅두고
   2. 보편적 장비도 냅두자.
 
+  <br/>
+
 **Scope**
 이라는 격리 단위를 만들었다.
 - Scope은 L2가 도달하는 영역
@@ -102,12 +122,16 @@ neutron에서 두가지를 살펴보면
 - 증설은 Scope단위로 한다.
 - Scope 내부는 Scope Controller의 vSwitch가 담당
 
+<br/>
+
 **원래는**
 
 - 하나의 neutron에 여러개의 agent가 있고
 - 각 Compute node가 쭉있고 그 앞에는 OVS, DVR router가 있으며
 - 각 agent가 그 router를 제어하게 되어있다.
 - 즉 *경계가 없고* Compute Node가 수백대건 같은 L2안에 묶이게되어 *BUM packet이 늘어나는 것* 을 막을 수 없다.
+
+<br/>
 
 **해결**
 
@@ -116,6 +140,9 @@ neutron에서 두가지를 살펴보면
 - compute node내부에는 agent가 없고 상단에 Controller가 agent를 들고 있음(Top Of Rack - Rack 상단에 위치해서 이렇게 많이 부름) 여기서 처리
 - 이게 가능한 이유? neutron과 nova는 느슨한 관계
 
+<br/>
+
+**즉**
 
 1. Scope마다 다른 DVR 존재
   - endpoint database (자기 tenant에 속한 VM들이 어느 Scope에 위치하는지)
@@ -127,8 +154,10 @@ neutron에서 두가지를 살펴보면
   - floating IP는 host-routers로 ARP 억제
 
 > 1. Scope안에서 vm은 퍼져있고, 각 vm은 다른 vlan을 가지고 있다. 그 vlan은 Scope Controller가 결정해준다.
-2. 만들어진 네트워크는 Neutron이 network의 identify즉 VNI를 정해주고
-3.  vm이 Scope Controller를 거쳐 밖으로 나갈때는 VxLAN으로 변환되어 mapping 관계로 바뀐다.
+> 2. 만들어진 네트워크는 Neutron이 network의 identify즉 VNI를 정해주고
+> 3.  vm이 Scope Controller를 거쳐 밖으로 나갈때는 VxLAN으로 변환되어 mapping 관계로 바뀐다.
+
+<br/>
 
 **control plane**
 
