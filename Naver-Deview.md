@@ -168,6 +168,183 @@ neutron에서 두가지를 살펴보면
 5. nova compute이라는 애가 VIFdrive를 이용해서 상단 controller에게 network 붙여달라고 말하면 controller는 neutron에 얘기해서 필요한 정보 가져와서 db에 저장을 하고 compute node의 network를 만져서 연결
 6. Internet Gateway형태는 netnode라고 이야기한 Internet GW도 각각의 서버에 LB와 SNAT의 agent도 controller와 통신하면서 구성
 
+<br/><br/>
+
+## 운영체제 수준에서의 데이터베이스 성능 분석과 최적화
+
+Amazon Aurora DB는 MySql 대비 5배의 성능을 내고 상용 제품 대비 1/10 비용을 낼 수 있다.
+
+예전에는 오픈소스 DB가 정말 장난감같았는데 현재에는 상용화된 것보다 훨씬 더 좋음
+
+과거에는 OS 수준 지원이 미비해서 (OS를 믿지 못함) DB안에 작은 OS를 두어 OS 간섭을 최소화하는 방향으로 전개되었다.
+
+현재는 큰 공룡기업들이 기여를 하다보니까 빠르게 발전
+
+실제 리소스 관리/할당의 주체는 운영체제이므로 DB 수준 최적화만으로는 성능 개선의 한계가 있음
+
+<br/>
+
+###  OS가 DB의 성능에 영향을 주는 사례
+
+<br/>
+
+#### 1. MySQL - Swap Insanity
+
+MySQL의 **Swap Insanity** 라는 문제가 있는데, 요즘에는 일반적인 환경인것 같은데,
+
+CPU여러개를 두고 멀티코어로 구축이되어있음. 성능적인 이슈때문에 CPU아래에 여러개의 메모리를 두는 아키텍쳐로 디자인
+
+이 디자인을 **NUMA(Non-Uniform Memory Access) 아키텍처** 라고 부르는데, Local 메모리에 접근을 하면 속도가 빠르고 Remote Memory에 접근을 하면 속도가 느림
+
+즉 CPU0에 있는 애에게 접근을 하면 속도가 빠르고 CPU1에 접근을 하면 속도가 느림
+
+리눅스에서는 기본적으로 메모리를 Thread가 있는 곳의 메모리를 채우는데 기본 NUMA 할당은 Node0부터 채워서 Node1까지 채우는 것이다.
+
+만약 node0(32GB)부터 node1(32GB)에 53GB를 채워서 node1에 메모리를 남긴 상태일때, MySQL thread가 메모리를 요청하면 Node0는 꽉 찬 상태이기 때문에 Swap이 발생한다. 즉 메모리가 부족해서 disk에 내리는 현상이 발생하는데, 실제로 메모리는 남아있다. Node1에.   
+
+따라서 **node0과 node1에 균등하게 메모리를 분배하기 위해 interleave** 라는 것이 있다. 이것을 실행시켜주면 node0와 node1에 균등하게 분배되어, node0에 요청해도 swap이 발생하지 않고 메모리가 비어있는 것으로 인식한다.
+
+<br/>
+
+#### 2. MongoDB Readahead 튜닝
+
+Application이 Data를 가져올 때, Data를 순차적으로 몇번 반복해서 읽으면 **Linux는 Sequencial하게 데이터를 읽는 것으로 파악해 미리 데이터를 읽어온다.** 이게 **Prefetching 기능** 이다. 하지만 데이터베이스의 경우 Random Pattern이 많아 미리 읽어오는 데이터에 hit를 치는 횟수가 적다는 것이다. readahead가 쓸데없이 메모리를 많이 읽어 메모리 낭비가 생길 수 있다. 그래서 아예 Readahead를 끄라는 이야기도 많다.
+
+하지만 실제로 실험을 해보면, 처리량이 40%정도 줄어든 것을 확인할 수 있다. 즉 Readahead 를 그냥 꺼버리면, 데이터를 읽어오는 속도가 늦어진다. 따라서 아예 끄는 것보다는 어느 정도라도 작게 있는 것이 낫다.
+
+<br/>
+
+#### 3. PostgreSQL Autovacuum 설정
+
+만약 데이터를 update하면 그 위치에 쓰는 것이 아니라 새로 쓴다. 그럼 원래 있던 데이터는 **garbage가 되기 때문에 Autovaccum 데몬이 주기적으로 데이터를 없애준다.**
+
+Autovaccum 데몬은 조금 보수적으로 설정이 되어있는데, 읽어서 새로운 값을 써주는 것 자체가 Disk I/O를 발생시켜, 사용자의 요청과 충돌이 나기 때문에 조금 느리게 작동한다.
+
+Autovaccum을 빠르게 돌아가게 풀어보면 처리량이 40%정도 더 증가한다. 하지만 문제가 있는게 처리량은 좋은데 Disk I/O 때믄에 latency가 늘어나는 경우가 있다.
+
+<br/>
+
+#### 4. ElasticSearch Logging
+
+ElasticSearch Logging부분을 보면 Memory에 변경된 데이터들을 넣어놓고 데이터가 손실되면 안되니 Translog형태로 쌓아놓는다. Memory에 쌓여있는게 Disk로 Flush가 되면 Translog가 지워지는 형태이다.
+
+매 query마다 transaction log에 써지는 것을 기다려서 처리량이 낮다.
+
+근데 async 모드로 기다리지 않고 바로 메모리에 쓰고 처리되어버리는 모드로 변경하면 처리량이 약 4.5배 정도 올라간다. 하지만 메모리에만 쓰고 return했으니, 데이터를 손실할 수 있는 경우가 있다.
+
+ElasitcLogging이 쓰여지는 것을 보면 TransLog뒤에 데이터를 붙이고 데이터를 붙일 때까지 기다린다. 하지만 이걸로 끝나는게 아니라 밑의 FileSystem에서는 FilSystem Size가 변경되었기 때문에, FileSystem Metadata Logging을 한다. 이후, ElasticSearch Level에서 Metadata를 스는 작업까지 sync가 끝나면 모든 작업이 완료된다.
+
+만약에 FileSystem Logging하는 부분을 없애는 방법을 해결하면 처리량이 2배 정도 올라간다. TransLog Metadata를 쓰는 것은 TransLog를 쓴 이후에 일어나야하므로 Ordering만 조건을 잘 맞춰주면 TransLog Metadata를 쓰는 것도 sync 처리 한번으로 해결할 수 있다.
+
+<br/>
+
+### DB 성능 관점에서의 리눅스 커널 분석
+
+DB의 일반적인 구조를 보면, 사용자의 Request를 처리하는 Process가 있고(외부에서는 Database의 성능), Background에서 Tack는 Compaction, CheckPoint, Eviction 등의 일을 한다.
+
+MongoDB의 성능을 테스트해보면 높은 라인으로 안정적으로 나오는 것이 가장 이상적인데, MongoDB는 60초주기로 CheckPoint가 실행되고, 이것이 실행될 때마다 주기적으로 성능이 떨어지는 것을 확인할 수 있다.
+
+하지만 Checkpoint Thread를 극단적으로 낮춰도 성능의 변화는 거의 없다.
+
+<br/>
+
+#### 왜 이런일들이 발생할까?
+
+Linux Kernel안에 보면, 여러개의 Layer가 있다. OS안에는 Disk로 가는게 느리니까 최대한 메모리에 올려놓기 위해 Cache가 있는데, 메모리가 계속 cache에 쌓이고 disk에 보내주지 않으면 문제가 생기기때문에 Cache안에서는 이를 위한 처리를 한다.
+
+Cache를 통과하고 File System으로 가도 File System 내에서 여러 처리와 Scheduling를 해준다.
+
+이후 File System을 통과해서 Disk로 가더라도 Scheduling을 하기 때문에 계속해서 시간이 든다. FileSystem에서는 중요한 일과 안 중요한 일 모두 실행을 하고 (Transaction처럼) 끝나면 다음 것이 동작한다.
+
+CheckPoint를 하면 쌓여있던 메모리를 모두 Disk로 내릴 때 FG(ForeGround)와 BG(BackGround) 중에서 FG가 먼저 처리가 되야하는데, 만약 BG가 앞에 쭉 쌓여있고, FG가 뒤로 물러나 있으면, 처리 시간이 훨씬 더 걸린다.
+
+더 복잡해지는 문제가 뭐냐면 I/O Scheduling 쪽에도 Priority Inversion과 같은 문제가 있다. 중요하지 않은 BG가 Thread를 잡고 있으면 BG가 Disk I/O를 처리할 때까지, lock이 걸리고 Thread를 잡으려고 하는 것은 Sleep상태이다. 즉 FG가 Thread를 잡아야할 때, BG가 Thread를 잡고 있다면 간접적으로 Disk I/O까지 기다려야한다.
+
+만약에 Condition을 만족시켜야 일어나는 FG가 있을 때, BG가 Condition을 만족시키기 전에 Disk I/O를 처리해야한다면, 마찬가지로 간접적으로 기다리게 된다.
+
+Checkpoint가 Disk I/O에 이미 써서 Disk에 던져놨는데, 그걸 FG가 직접 기다려야하는 경우도 생긴다. 즉 자기가 쏘지도 않았는데, 자기가 기다려야하는 일이 생긴다.
+
+<br/>
+
+#### Solution1
+
+1. 전체 레이어드에서 중요한것과 안중요한게 생기면 그걸 구분해서 Interface를 열어줬다.
+2. Priority Inversion이 생기면 임시적으로 Priority가 높은 것부터 처리하도록 생성했다.
+
+#### Solution1의 문제점
+
+Application과 Kernel단의 소스를 많이 고쳐야했는데 이러면 안정성을 보장할 수 없었다.
+
+<br/>
+
+#### Solution2
+
+Solution1은 문제가 생기고 나서 사후처리를 한건데, 그렇게 하지 말고 미리 예방을 하자는 솔루션으로 가기 시작했다.
+
+Front-End File System을 생성했는데, 실제 파일 시스템이 아니고 wrapper같은 것이다. 실제 FileSystem을 통과하기 전에 Front-End FileSystem을 통과하도록 만들었다. Front-End FileSystem에서 우선순위를 기반으로 I/O를 제어했고, OS Cache 효율성을 향상하도록 만들었다.
+
+또한 제일 바닥에서 I/O Scheduler를 만들어서 한번 더 컨트롤을 하도록 만들었다.
+
+#### 이렇게 하면
+
+latency는 성능이 최적화되지만 처리량 부분에서는 크게 두각을 나타내지 않았다.
+
+**이유는 WAL 로그 쓰기 증폭**
+
+1. fallocate log file을 해서 log를 쓰는게 아니고 예상되는 log size에 맞게 할당한다.
+2. log record를 WTLog에 쓴다음에 Sync를 하면, FileSystem Metadata가 수정이 된다.
+
+이것이 latency의 원인이 되었다.
+
+<br/>
+
+#### 그걸 해결하더라도..
+
+성능에서 최대 0.9초의 지연이 생겼다.
+
+이번에는 문제가..
+
+MongoDB에는 Collection file이 생기는데, 다른 offset에 write를 하더라도 동기화 문제로 한번에 하나를 쓴다.
+
+이런식으로 서로 다른 Block에 접근하고 있는데도 하나밖에 쓰지 못해 응답 지연 현상이 생긴다.
+
+#### Solution
+
+실제로 offset이 겹치지 않으면 동시에 진행할 수 있게 만들었다!
+
+<br/>
+
+### DB 성능 관점에서의 리눅스 커널 분석
+
+<br/>
+
+#### 멀티 코어 로드 밸런싱 문제
+
+현재 리눅스에서는 코어마다 스케쥴러가 따로 있는데, 결국 어느 시점이 되면 불균형이 생긴다. 그걸 방지를 하기 위해 로드 밸런싱한다.
+
+**Load Balancing 종류**
+
+1. Pre LB : LB는 새로운 thread wake가 되었거나, 새로 생기는 등의 현상이 발생하면 놀고있는 core쪽에 할당을 해준다
+2. Periodic LB : 주기적으로 체크해서 옮긴다.
+3. Kick LB : 일정 주기마다 놀고 있는 Thread로 보내버린다.
+4. Drain LB : 반대로 내가 놀고있으면 가져온다.
+
+**LB의 OverHead** 를 보면 **1. CPU Cycle 소모**  **2. Lock 경쟁 발생 (migration시 - LB에 의해 Task가 이동하는 순간)**
+
+CPU Cycle을 소모하는 것은 별로 중요한 일이 아닌데, **Migration하는 동안에는 Source Core와 Target Core가 모두 Lock이 잡힌다.**
+
+DB에서는 네트워크를 쪽에서 무언가를 받아와서 Disk에 접근하는 경우가 많이 생겨 잦은 Task Sate 변화로 Pre LB가 발생한다.
+
+반대로 IDLE 상태시 kick, drain등의 LB가 계속 발생한다.
+
+만약 Thread 2개가 있고 Core 1개를 공유해서 돌고있는 시나리오 일때
+
+1. 원래는
+ - Thread 1이 Computation을 하고 Disk에 접근할 때 Thread1은 Sleep
+ - Thread 2 Wake 한 후 Computation을 하고 Disk에 접근한다.
+
+2. Core가 2개라서 중간에 Migration을 한다면 중간에 lock이 잡혀 진행이 되지 않는다. 즉 쓸데없이 Migration을 해서 lock이 잡혀 시간이 더 걸린다.
+
 <br/><hr/><br/>
 
 # Naver Deview 2018 Day1
