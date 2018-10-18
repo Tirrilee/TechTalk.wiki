@@ -1,8 +1,8 @@
 ## 1. IIS 설치 방법
   OS 설치시 IIS 를 설치하지 않았으면 아래 방법으로 설치해 줘야 한다.
-  (Windows 7,8,10 기준. 서버버전은 UI가 약간 다름)
+  (Windows 7,8,10 기준. 서버 버전은 UI가 약간 다름)
   - 제어판 > 프로그램 > Windows 기능 켜기/끄기 선택
-  - "인터넷 정보 서비스" 선택
+  - ``인터넷 정보 서비스`` 선택
 ![image](https://user-images.githubusercontent.com/28642458/38241705-e01af6fc-376d-11e8-9d0d-a5dfa1f7220d.png)
 
 ## 2. IIS 관리콘솔 열기
@@ -44,10 +44,11 @@ IIS > Server Name > Feature Delegation > Modules > Set Feature Delegation to "Re
 
 
 
-+ 혹시 닷넷이 설치가 안됬다고 하면 확인!
+
+### 혹시 닷넷이 설치가 안됬다고 하면 확인
 ![image](https://user-images.githubusercontent.com/8119328/44086988-517954f8-9ff9-11e8-93cb-3b93ae0079ce.png)
 
 
 
-* 500.19 에러(+추가설정)
+### 500.19 에러(+추가설정)
 ![image](https://user-images.githubusercontent.com/8119328/44086936-23a1bfd4-9ff9-11e8-9b06-bed972ac5fda.png)
