@@ -59,3 +59,10 @@ IIS > Server Name > Feature Delegation > Modules > Set Feature Delegation to ``R
 
 ![image](https://user-images.githubusercontent.com/8119328/44086988-517954f8-9ff9-11e8-93cb-3b93ae0079ce.png)
 
+<br/>
+
+## localhost에서 설정하기
+
+localhost에서는 위의 일을 모두 진행한 후에,
+
+``C:\Windows\System32\drivers\etc\hosts`` 에서 서버에서 설정한 domain을 ``127.0.0.1`` 에 mapping 해준다.
