@@ -1,3 +1,5 @@
+## Slider
+- https://idangero.us/swiper/demos/
 ## Machine ID
 - [링크](https://www.npmjs.com/package/device-uuid)
 
