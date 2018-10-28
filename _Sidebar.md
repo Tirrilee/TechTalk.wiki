@@ -81,6 +81,7 @@
 * Javascript
     - [잡다한 Html&Javascript 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-Javascript-%EC%A7%80%EC%8B%9D)
     - [이미지 관련 기능 구현 방법](https://github.com/Tirrilee/TechTalk/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A0%A8-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95)
+    - [javascript는 어떻게 동작하는가](https://github.com/Tirrilee/TechTalk/wiki/javascript%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%8F%99%EC%9E%91%ED%95%98%EB%8A%94%EA%B0%80)
 
 * 기술 블로그 & ETC
     - [잡다한 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-%EC%A7%80%EC%8B%9D)
