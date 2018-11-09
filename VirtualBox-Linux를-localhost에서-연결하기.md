@@ -31,7 +31,9 @@ VirtualBox에서 localhost에서 연결을 원하는 것에서 오른쪽 클릭 
 
 ``$ cat /etc/sysconfig/network-scripts/ifcfg-enp0s3``
 
-을 치면 현재 네트워크의 정보를 받을 수 있다.
+을 치면 현재 네트워크의 정보를 받을 수 있는데 부팅시에 eth0가 시작되지 않도록 하는 ``ONBOOT=no`` 로 설정되어있다.
+
+이를 ``on`` 으로 변경시켜주고, ``$ service restart network`` 를 해서 network 재설정을해 설정이 완료되도록한다.
 
 ``$ ifup enp0s3``
 
