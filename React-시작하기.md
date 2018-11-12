@@ -30,11 +30,11 @@ $ yarn global add create-react-app
 
 ## Create React App 사용
 ```
-$ create-react-app youhow-ver1.0
+$ create-react-app youwho-ver1.0
 ```
 App 이름은 대문자를 사용할 수 없습니다.
 
 ```
-$ cd youhow-ver1.0
+$ cd youwho-ver1.0
 $ yarn start
 ```
