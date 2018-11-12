@@ -1,6 +1,6 @@
 ### Aiden
 - React
-    - [시작하기]()
+    - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/React-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 - Server
     - [CentOS](https://github.com/Tirrilee/TechTalk/wiki/CentOS)
     - [Ubuntu](https://github.com/Tirrilee/TechTalk/wiki/Ubuntu)
