@@ -98,7 +98,7 @@ ReactDom.render(
 
 여기서 id='content' 의 속성을 갖는 상위 요소가 이미 렌더링할 목표 html 파일에 존재하여야 함
 ``` html
-<div id='content>
+<div id='content'>
  <!-- 여기에 렌더링 됨 -->
 </div>
 ```
