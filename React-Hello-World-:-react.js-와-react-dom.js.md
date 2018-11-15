@@ -1,5 +1,5 @@
 # Hello-World 출력하기
-``` javascript
+``` html
 ...
 <div id='content'></div>
 <script>
@@ -34,13 +34,13 @@ React.createElement(elementName, data, child)
 - 예제
 
 React.createElement('h1', null, 'Hello-World!') 의 경우 HTML에 렌더링 될 때는
-``` javascript
+``` html
 <h1> Hello-World! </h1>
 ```
 식으로 렌더링
 
 - 응용
-``` javascript
+``` html
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
@@ -61,7 +61,7 @@ var MyElement = React.createElement('h1', null, 'Hello-World!')
 React.createElement('div', null, MyElement, MyElement, MyElement, MyElement, MyElement)
 ```
 ##### 결과
-``` javascript
+``` html
 <div>
   <h1> Hello-World! </h1>
   <h1> Hello-World! </h1>
