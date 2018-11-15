@@ -125,6 +125,9 @@
 * MSSQL
     - [SQL 설치 in Windows](https://github.com/Tirrilee/TechTalk/wiki/SQL-Server-%EC%84%A4%EC%B9%98(developer-%EB%B2%84%EC%A0%84)-in-Windows)
 
+* Django
+    - [Django 시작하기]()
+
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
