@@ -1,5 +1,5 @@
 # Hello-World 출력하기
-``` html javascript
+``` javascript
 ...
 <div id='content'></div>
 <script>
@@ -34,24 +34,25 @@ React.createElement(elementName, data, child)
 - 예제
 
 React.createElement('h1', null, 'Hello-World!') 의 경우 HTML에 렌더링 될 때는
-``` html
+``` javascript
 <h1> Hello-World! </h1>
 ```
 식으로 렌더링
 
 - 응용
-``` html
+``` javascript
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
 <h1> Hello-World! </h1>
 ```
+
 처럼 여러번 렌더링 하고 싶을 때는 어떻게 할까?
 > createElement() 의 elementName 인자는 한번만 전달 할 수 있다
 
-즉, 한번 createElement() 함수 실행에 여러개의 <h1> 요소를 생성할 수 없다는 얘기
-이럴 때 상위 요소의 자식요소로 <h1> 요소를 여러개 넣는 것은 가능하다
+즉, 한번 createElement() 함수 실행에 여러개의 *<*h1> 요소를 생성할 수 없다는 얘기
+이럴 때 상위 요소의 자식요소로 *<*h1> 요소를 여러개 넣는 것은 가능하다
 createElement() 의 마지막 인자인 child 는 가변인자로써 복수개 전달 가능하다
 
 ##### 솔루션
@@ -60,7 +61,7 @@ var MyElement = React.createElement('h1', null, 'Hello-World!')
 React.createElement('div', null, MyElement, MyElement, MyElement, MyElement, MyElement)
 ```
 ##### 결과
-``` html
+``` javascript
 <div>
   <h1> Hello-World! </h1>
   <h1> Hello-World! </h1>
