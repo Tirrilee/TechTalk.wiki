@@ -75,6 +75,7 @@
     - [왜 코틀린인가?](https://github.com/Tirrilee/TechTalk/wiki/%EC%99%9C-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B8%EA%B0%80%3F)
     - [Front 라이브러리](https://github.com/Tirrilee/TechTalk/wiki/Front%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC)
     - [정규식](https://github.com/Tirrilee/TechTalk/wiki/%EC%A0%95%EA%B7%9C%EC%8B%9D)
+    - [Django 함수](https://github.com/Tirrilee/TechTalk/wiki/Django-Custom-%ED%95%A8%EC%88%98)
 
 
 ### Zoe
