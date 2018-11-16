@@ -1,5 +1,11 @@
 ## 위도/경도 Search
 
+설명 👍 
+- SearchPage
+  - GET과 Cookie를 사용해 파라미터를 가져와서 필터링
+- getBoundsFromLatLng
+  - Cookie로 가져온 위도/경도를 통해 범위 구하기 
+
 ```python
 # ------------------------------------------------------------------
 # ViewName   : getBoundsFromLatLng
