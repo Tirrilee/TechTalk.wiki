@@ -5,7 +5,13 @@
     - branch에서 push한 내용 그대로 merge
   - no-ff merge [v]
     - merge commit을 생성하면서 merge
-> 기본적으로 merge를 하게 되면, 변경 사항을 확인해서 자동으로 ff 또는 no-ff를 해주지만, 우리는 no-ff를 기본적으로 진행! 
+> 기본적으로 merge를 하게 되면, 변경 사항을 확인해서 자동으로 ff 또는 no-ff를 해주지만, 우리는 no-ff를 기본적으로 진행!
+
+- rebase
+  - feature에서 develop을 rebase
+    - 가독성을 높이기 위해
+    - 테스트를 각 feature 별로 진행
+
 ## Branch 전략
 - git flow
 - hub flow
