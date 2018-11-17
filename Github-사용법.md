@@ -37,12 +37,12 @@ $ git rebase develop
 
 ## 정리
 
-1. develop branch에서 feature branch 생성
-2. feature branch로 checkout 후 작업 진행
-3. 작업이 완료되면 develop branch를 rebase
-4. feature branch에서 변경사항 적용 후 테스트
-5. feature branch 푸쉬 후 pull request 
-6. pull request 확인 후 develop에 merge
+1. `develop branch`에서 `feature branch` 생성
+2. `feature branch`로 checkout 후 작업 진행
+3. 작업이 완료되면 `develop branch`를 rebase
+4. `feature branch`에서 변경사항 적용 후 테스트
+5. `feature branch` 푸쉬 후 pull request 
+6. pull request 확인 후 `develop branch`에 merge
 7. merge 후 develop pull
 
 
