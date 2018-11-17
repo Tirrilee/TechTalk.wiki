@@ -10,9 +10,9 @@
 $ git merge --no-ff [BRANCH_NAME]
 ```
 - rebase
-  - feature에서 develop을 rebase
+  - feature branch에서 develop branch을 rebase
     - commit 히스토리를 정리하기 위해
-    - 테스트를 각 feature 별로 진행하기 위해
+    - develop branch에서의 변경사항을 feature branch별로 적용하여 테스트 해보기 위해
 ```
 $ git rebase develop
 ```
