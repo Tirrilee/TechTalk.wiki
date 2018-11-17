@@ -33,6 +33,9 @@ $ git rebase develop
   - 예 : feature/vcs-140-login
   - 각 테스트는 feature에서 진행!
 
+- hotfix (우선순위 1위)
+  - 상용화 버전에서 에러가 발생한 문제를 빠르게 해결하기 위한 branch
+
 > 각자 feature 에서 개발한 내용을 테스트 하기 위해 develop branch를 `rebase`하고 테스트 통과시 `merge`
 
 ## 정리
