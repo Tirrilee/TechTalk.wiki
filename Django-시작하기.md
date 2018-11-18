@@ -146,7 +146,7 @@ DB 설정이 변경되면 다시 superuser & migration 을 해야 적용이 된�
 
 <br/>
 
-* .gitignore
+### .gitignore
 
 가상 환경 제외
 
