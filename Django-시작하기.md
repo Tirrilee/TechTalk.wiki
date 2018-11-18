@@ -143,3 +143,16 @@ static파일을 app이 아닌 전체 경로로 옮기고 위와 같이, 변경�
 python에서 DB Configuration을 변경했을 때, ``migrations`` 를 제대로 해주지 않아, 문제가 생겼다.
 
 DB 설정이 변경되면 다시 superuser & migration 을 해야 적용이 된다!!!
+
+<br/>
+
+.gitignore
+
+```
+# Elastic Beanstalk Files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml
+
+.static_root/
+```
