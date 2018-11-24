@@ -33,7 +33,7 @@ class Counter extends Component {
 }
 export default Counter;
 ```
-##### 상태 변수 State
+#### 상태 변수 State
 Counter Component 는 사실 자바스크립트 문법 상 클래스에 해당함
 클래스는 크게 두가지 요소를 가짐
 하나는. 속성
@@ -43,7 +43,7 @@ React 라이브러리에서 이미 만들어놓은 Component 클래스에서 이
 
 우선, state 속성을 컴포넌트의 상태를 관리하는 변수라는 정도만 알고 넘어감
 
-##### setState
+#### setState
 컴포넌트의 상태를 관리하려면 상태가 바뀔 때마다 해당 변수의 값을 바꿀 수 있어야 함
 컴포넌트의 상태를 바꾸기 위해서 사용되는 메서드가 `setState()` !
 특히나, 단순히 상태의 변수값만 바꾸어 주는 것이 아니라,
@@ -51,6 +51,7 @@ React 라이브러리에서 이미 만들어놓은 Component 클래스에서 이
 
 `setState` 의 특징
 > 1.객체로 전달되는 값만 업데이트
+
 > 2.하지만 객체가 또 다른 리스트, 딕셔너리와 같이 depth가 있는 type의 데이터일 경우 더 깊이는 알지 못함
 
 ###### 에제 )
@@ -85,7 +86,7 @@ state.foo.bar 의 데이터는 없어짐
 
 바로 이때 필요한 것이 전개연산자 `...` !
 
-##### 전개연산자 `...`
+#### 전개연산자 `...`
 ``` javascript
 this.setState({
   number: 0,
