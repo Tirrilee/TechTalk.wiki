@@ -96,3 +96,5 @@ urlpatterns = [
 
 ##### 채팅방에 접속 시 room 뷰에 의해서 웹소켓에 접속을 시도하지만 아직 컨슈머를 만들지 않음
 웹소켓에 접속을 시도하는 코드는 room.html 의 자바스크립트 코드 임.
+
+https://user-images.githubusercontent.com/35215439/49091990-59cd8680-f2a4-11e8-83e2-a01085667290.png
