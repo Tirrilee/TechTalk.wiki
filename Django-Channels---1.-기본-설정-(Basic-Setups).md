@@ -109,6 +109,7 @@ urlpatterns = [
 
 ### 7. `mysite/urls.py`파일에 아래의 URL 설정 코드 입력
 (7번의 URL 경로 설정이 root 경로와 관련된 상위개념의 경로 설정임)
+
 (6번의 URL 경로 설정이 7번에서 설정된 경로의 하위경로에 관한 경로 설정임)
 ```
 # mysite/urls.py
@@ -120,3 +121,6 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
 ]
 ```
+
+### 8. `python manage.py runserver` 로 서버 실행
+`http://127.0.0.1:8000/chat/` 경로로 이동 후 조금 전 만든 index.html 파일 렌더링 확인
