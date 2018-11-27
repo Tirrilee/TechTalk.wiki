@@ -1,0 +1,96 @@
+# Django Channels - 01. 기본설정
+###### python3.x 및 django 2.x 의 설치가 되어있다고 간주.
+### 1. mysite 프로젝트 생성 및 chat 어플리케이션 생성
+```
+$ django-admin startproject mysite
+$ python3 manage.py startapp chat
+```
+
+두 명령어를 실행하고 나면 다음과 같은 디렉터리 구조가 생성된다
+```
+- mysite/
+--- manage.py
+--- mysite/
+------  __init__.py
+------  settings.py
+------  urls.py
+------  wsgi.py
+--- chat/
+------ __init__.py
+------ admin.py
+------ apps.py
+------ migrations/
+--------- __init__.py
+------ models.py
+------ tests.py
+------ views.py
+```
+
+### 2. mysite/settings.py 세팅 파일 설정
+```
+# mysite/settings.py
+INSTALLED_APPS = [
+    'chat',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
+
+### 3. index view 만들기 (채팅을 위한 웹페이지 뷰)
+- chat/ 하위 경로에 templates 디렉토리 및 파일 생성
+```
+chat/
+    __init__.py
+    ...
+
+    templates/
+        chat/
+            index.html
+    
+    ...
+    views.py
+```
+
+### 4. `chat/templates/chat/index.html` 파일에 아래의 코드 입력
+```
+<!-- chat/templates/chat/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Chat Rooms</title>
+</head>
+<body>
+    What chat room would you like to enter?<br/>
+    <input id="room-name-input" type="text" size="100"/><br/>
+    <input id="room-name-submit" type="button" value="Enter"/>
+
+    <script>
+        document.querySelector('#room-name-input').focus();
+        document.querySelector('#room-name-input').onkeyup = function(e) {
+            if (e.keyCode === 13) {  // enter, return
+                document.querySelector('#room-name-submit').click();
+            }
+        };
+
+        document.querySelector('#room-name-submit').onclick = function(e) {
+            var roomName = document.querySelector('#room-name-input').value;
+            window.location.pathname = '/chat/' + roomName + '/';
+        };
+    </script>
+</body>
+</html>
+```
+
+### 5. `chat/views.py` 파일에 아래의 코드 입력
+```
+# chat/views.py
+from django.shortcuts import render
+
+def index(request):
+    return render(request, 'chat/index.html', {})
+```
