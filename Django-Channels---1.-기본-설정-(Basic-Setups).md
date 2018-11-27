@@ -55,7 +55,7 @@ chat/
     views.py
 ```
 
-### 4. `chat/templates/chat/index.html` 파일에 아래의 코드 입력
+### 4. `chat/templates/chat/index.html` 파일에 아래의 html 템플릿 코드 입력
 ```
 <!-- chat/templates/chat/index.html -->
 <!DOCTYPE html>
@@ -86,11 +86,37 @@ chat/
 </html>
 ```
 
-### 5. `chat/views.py` 파일에 아래의 코드 입력
+### 5. `chat/views.py` 파일에 아래의 index 템플릿 렌더링 뷰 코드 입력
 ```
 # chat/views.py
 from django.shortcuts import render
 
 def index(request):
     return render(request, 'chat/index.html', {})
+```
+
+### 6. `chat/urls.py` 파일에 아래의 URL 설정 코드 입력
+```
+# chat/urls.py
+from django.conf.urls import url
+
+from . import views
+
+urlpatterns = [
+    url(r'^$', views.index, name='index'),
+]
+```
+
+### 7. `mysite/urls.py`파일에 아래의 URL 설정 코드 입력
+(7번의 URL 경로 설정이 root 경로와 관련된 상위개념의 경로 설정임)
+(6번의 URL 경로 설정이 7번에서 설정된 경로의 하위경로에 관한 경로 설정임)
+```
+# mysite/urls.py
+from django.conf.urls import include, url
+from django.contrib import admin
+
+urlpatterns = [
+    url(r'^chat/', include('chat.urls')),
+    url(r'^admin/', admin.site.urls),
+]
 ```
