@@ -35,3 +35,4 @@ application = ProtocolTypeRouter({
 ```
 ASGI_APPLICATION = "myproject.routing.application"
 ```
+3번에서 만든 routing.py 파일을 라우팅 객체로 쓰겠다는 설정
