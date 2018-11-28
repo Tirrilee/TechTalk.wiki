@@ -26,13 +26,13 @@
 하나의 컨슈머가 보내는 메시지는 결국 다른 모든 컨슈머의 채널로 전송이 됨   
 ```
 
-### `Redis` : 채널레이어의 백업 저장소로 사용될 서버
+### 1. `Redis` : 채널레이어의 백업 저장소로 사용될 서버
 Redis 서버 시작 (6379 포트로 열기)   
 ```
 $ docker run -p 6379:6379 -d redis:2.8
 ```
 
-### `channels_redis` 설치 및 세팅
+### 2. `channels_redis` 설치 및 세팅
 ```
 $ pip3 install channels_redis
 
@@ -50,7 +50,7 @@ CHANNEL_LAYERS = {
 }
 ```
 
-### `chat/consumers.py` 파일 수정
+### 3. `chat/consumers.py` 파일 수정
 ```
 # chat/consumers.py
 from asgiref.sync import async_to_sync
@@ -99,4 +99,9 @@ class ChatConsumer(WebsocketConsumer):
         self.send(text_data=json.dumps({
             'message': message
         }))
+```
+
+### 4. 채팅방 접속하여 테스트
+```
+$ redis-server & python manage.py runserver
 ```
