@@ -145,3 +145,4 @@
     - [Installation(simple)](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels---%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-(installation))
     - [01. 기본설정](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels---01.-%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95-(Basic-Setups))
     - [02. 채팅서버설정](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels---02.-%EC%B1%84%ED%8C%85-%EC%84%9C%EB%B2%84-%EC%84%A4%EC%A0%95-(Implement-Chat-Server))
+    - [03. 채널레이어활성화](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels-03.-%EC%B1%84%EB%84%90-%EB%A0%88%EC%9D%B4%EC%96%B4-%ED%99%9C%EC%84%B1%ED%99%94-(Enable-a-channel-layer))
