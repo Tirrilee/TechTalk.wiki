@@ -141,6 +141,9 @@
     - [Hello-World](https://github.com/Tirrilee/TechTalk/wiki/React-Hello-World-%3A-react.js-와-react-dom.js)
     - [setState와 전개연산자 ...](https://github.com/Tirrilee/TechTalk/wiki/React---setState-%EC%99%80-%EC%A0%84%EA%B0%9C%EC%97%B0%EC%82%B0%EC%9E%90(...)-%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%ED%95%B4)
 
+- Django
+    - [쿼리셋 역순 정렬](https://github.com/Tirrilee/TechTalk/wiki/%5BDjango%5D-%EC%BF%BC%EB%A6%AC%EC%85%8B-%ED%95%84%ED%84%B0%EB%A7%81-%EC%97%AD%EC%88%9C-%EC%A0%95%EB%A0%AC)
+
 - Django Channels
     - [Installation(simple)](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels---%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-(installation))
     - [01. 기본설정](https://github.com/Tirrilee/TechTalk/wiki/Django-Channels---01.-%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95-(Basic-Setups))
