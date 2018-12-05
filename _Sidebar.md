@@ -152,3 +152,4 @@
 
 - Python
     - [Python 순서유지 중복제거 리스트](https://github.com/Tirrilee/TechTalk/wiki/%5BPython%5D-%EC%88%9C%EC%84%9C%EC%9C%A0%EC%A7%80-%EC%A4%91%EB%B3%B5%EC%A0%9C%EA%B1%B0-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
+    - [Python 리스트 순서유지 교집합](https://github.com/Tirrilee/TechTalk/wiki/%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EC%88%9C%EC%84%9C%EC%9C%A0%EC%A7%80-%EA%B5%90%EC%A7%91%ED%95%A9)
