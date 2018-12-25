@@ -133,6 +133,8 @@
 * Django
     - [Django 시작하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 
+* Django Rest Framework
+    - [Django RestFramework OAuth2](https://github.com/Tirrilee/TechTalk/wiki/Django-RestFramework-OAuth2)
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
