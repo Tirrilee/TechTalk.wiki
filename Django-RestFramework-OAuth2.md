@@ -194,7 +194,7 @@ django admin의 ``Application model`` 에 새로운 Application 한 개를 등�
 
 ## 배포 (elatic beanstalk)
 
-- [Elastic Beanstalk](https://docs.aws.amazon.com/ko_kr/elasticbeanstalk/latest/dg/create-deploy-python-django.html)
+- [Elastic Beanstalk Django 배포하기](https://docs.aws.amazon.com/ko_kr/elasticbeanstalk/latest/dg/create-deploy-python-django.html)
 
 ### .ebextensions 생성
 
