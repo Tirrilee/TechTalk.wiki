@@ -89,7 +89,7 @@ SOCIAL_AUTH_KAKAO_SCOPE = ['email']
 
 ```python
 SOCIAL_AUTH_PIPELINE = (
-	# user에 대해서 얻을 수 있는 정보와, 이후에 user instance를 생성할 수 있는 간단한 format
+    # user에 대해서 얻을 수 있는 정보와, 이후에 user instance를 생성할 수 있는 간단한 format
     'social_core.pipeline.social_auth.social_details',
 
     # 우리가 권한을 준 어떤 서비스로부터 얻은 social uid
