@@ -168,7 +168,7 @@ urlpatterns = [
 
 django admin의 ``Application model`` 에 새로운 Application 한 개를 등록한다.
 
-- Client ID : 카카오톡에서 얻어온 Key
+- Client ID : 카카오톡에서 얻어온 Key, Facebook에서 얻어온 APP ID
 - User 선택
 - Client Type : Public
 - Authorization Grant Type : Client credentials
