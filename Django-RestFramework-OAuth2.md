@@ -188,7 +188,7 @@ django admin의 ``Application model`` 에 새로운 Application 한 개를 등�
 }
 ```
 
-를 보내면 해당 값이 나온다.
+를 보내면 response가 온다.
 
 <br/>
 
