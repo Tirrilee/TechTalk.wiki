@@ -102,7 +102,7 @@ SOCIAL_AUTH_PIPELINE = (
     # social-account가 이미 site에 속해있는지 여부를 체크
     'social_core.pipeline.social_auth.social_user',
 
-    # 이 사람을 위해 username을 만들고 마지막에 random string을 붙임 (충돌이 있을 때)
+    # username을 만들고 마지막에 random string을 붙임 (충돌이 있을 때)
     'social_core.pipeline.user.get_username',
 
     # email address를 확인하기 위해 validation email을 보냄
