@@ -215,3 +215,27 @@ option_settings:
 ``$ eb create``
 
 ``$ eb deploy``
+
+<br/>
+
+## 배포시 주의할 점
+
+``WSGIPassAuthorization``는 기본적으로 **OFF** 되어있는데 이 값을 **ON** 으로 변경해야한다.
+
+만약 OFF로 해놓으면 ``401 UnAuthorized`` /  ``Invalid token header. No credentials provided`` 에러가 발생한다.
+
+[WSGIPassAuthorizaion 문제 해결 방법](https://stackoverflow.com/questions/22279301/authorization-credentials-stripped-django-elastic-beanstalk-oauth)
+
+**.ebextensions** 아래에 **wsgi_custom.config** (이름은 상관없음) 을 만들고
+
+```
+files:
+  "/etc/httpd/conf.d/wsgihacks.conf":
+    mode: "000644"
+    owner: root
+    group: root
+    content: |
+      WSGIPassAuthorization On
+```
+
+해당 값을 추가한다.
