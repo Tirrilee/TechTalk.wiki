@@ -104,6 +104,7 @@
     - [Naver Deview](https://github.com/Tirrilee/TechTalk/wiki/Naver-Deview)
     - [VirtualBox Linux를 localhost에서 연결하기](https://github.com/Tirrilee/TechTalk/wiki/VirtualBox-Linux%EB%A5%BC-localhost%EC%97%90%EC%84%9C-%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0)
     - [취약점 분석하기](https://github.com/Tirrilee/TechTalk/wiki/%EC%B7%A8%EC%95%BD%EC%A0%90-%EB%B6%84%EC%84%9D%ED%95%98%EA%B8%B0)
+    - [그림으로 공부하는 IT인프라 구조](https://github.com/Tirrilee/TechTalk/wiki/%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C-%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94-IT%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%A1%B0)
 
 * 개발
     - [WebSite 개발 구현 로직](https://github.com/Tirrilee/TechTalk/wiki/WebSite-%EA%B0%9C%EB%B0%9C-%EB%A1%9C%EC%A7%81-%EB%B6%84%EC%84%9D)
