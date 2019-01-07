@@ -20,7 +20,7 @@ WSGI 요청을 처리하기 위해서 서버사이드는
 uwsgi는 반드시 웹서버와 함께 사용되어야 하는데
 예를 들어, Nginx 웹서버를 사용함으로써 정적인 페이지를 처리하도록 하고 나머지 요청은 uwsgi에게 전달하여 처리하는 방법이 일반적이다.
 
-<image src='http://i.imgur.com/haqK19z.png'/>
+<image src="http://i.imgur.com/haqK19z.png"/>
 
 <br/>
 
