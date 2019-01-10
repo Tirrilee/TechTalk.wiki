@@ -192,3 +192,35 @@ CloudWatch, newrelic, django-debug-toolbar(DB 조회수 분석), cProfile(병목
 
 +) DB Transaction : https://docs.djangoproject.com/en/dev/topics/db/transactions/
 +) named Tuple : tuple에 이름을 붙임
+
+
+<br/><hr/><br/>
+
+### STATIC 
+
+제가 제일 헷갈려하는 것 중 하나인데 (물론 아직도 헷갈립니다.) 지금까지 알아간 것만 간단하게 정리해보겠습니다.
+
+개발을 진행할 때와 배포를 할 때의 STATIC을 설정하는 방법이 다릅니다.
+
+> 그 이유는 (이 부분은 이후 배포때 해야할 부분이기 때문에 정말 궁금하시면 읽어보시길 바랍니다.) STATIC 파일은 Django에서 보통 제공하지 않습니다. Django는 Web Application Server로 앞에 Web Server를 두어 Django에서는 동적인 데이터를 Web Server에서는 정적인 데이터를 Serving하도록 되어있습니다. (이와 같이 배포하는 것이 성능이 훨씬 우수하다고 합니다.) [초코몽키 - nginx, wsgi 개념](https://wayhome25.github.io/django/2018/03/03/django-deploy-02-nginx-wsgi/)을 참고하시면 도움이 될 것입니다.
+
+먼저 개발을 진행할 때는 아래와 같이 세팅해주면 됩니다.
+
+```python
+STATIC_URL = '/static/' # static 파일을 prefix url
+STATICFILES_DIR = [
+os.path.join(BASE_DIR, 'blog/static'),
+]
+```
+
+static은 url로 파일을 읽어옵니다. 하지만 위와 같이 설정을 했을 때, url을 설정해주지 않아도 개발 환경에서는 잘 실행이 됩니다.
+
+프로젝트의 settings.py에 있는 `django.contrib.staticfiles` 에서는 staticfiles에 관련된 기능을 제공해줍니다.
+
+이 App에서 DEBUG가 True일 때 즉 개발환경일 때, 자동으로 urlpattern을 생성하여 넘기기 때문에 개발 환경에서는 위와 같이 세팅하더라도 잘 동작하게 됩니다.
+
+하지만 배포 환경에서는 위와 같이 세팅하면 동작하지 않습니다.
+
+배포 환경에서는 `STATIC_ROOT` 를 사용하여, 웹서버에서 읽을 STATIC 파일의 경로를 설정해줍니다.
+
+`$ python manage.py collectstatic` 을 진행하면, `STATIC_ROOT` 로 잡힌 경로에 `STATICFILES_DIR` 에 정의된 경로의 `모든 Static 파일` 이 모이게 되고, 웹서버에 Django의 STATIC_ROOT 경로를 주게 되면 웹서버에서 정적 파일을 잘 Serving할 수 있게 됩니다.
