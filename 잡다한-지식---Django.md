@@ -196,7 +196,7 @@ CloudWatch, newrelic, django-debug-toolbar(DB 조회수 분석), cProfile(병목
 
 <br/><hr/><br/>
 
-### STATIC 
+### [STATIC](https://blog.hannal.com/2015/04/start_with_django_webframework_06/) 
 
 제가 제일 헷갈려하는 것 중 하나인데 (물론 아직도 헷갈립니다.) 지금까지 알아간 것만 간단하게 정리해보겠습니다.
 
