@@ -1,16 +1,28 @@
-## Git Commit 내역 정리하기
+<br/>
+
+# Git Commit 내역 정리하기
 
 <br/>
 
-### rebase
+## rebase
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.develop_branch_deploy.png"/>
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/1.develop_branch_deploy.png" width="300px"/>
+
+<br/><br/>
 
 위와 같이 commit 내역이 있다고 가정하자. 
 
-갑자기 배포 날짜가 정해져 1차 기능까지 즉 commit id 중 중간인 `b977977`까지 master에 merge 해야 했다. 근데 1차 기능에서 수정할 기능이 있던 것이다. 이럴때는 어떻게 해결 해야 할까.
+갑자기 배포 날짜가 정해져 1차 기능까지 즉 commit id 중 중간인 `b977977`까지 master에 merge 해야 했다. 
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.develop_branch_new_commit.png"/>
+하지만 배포를 위한 작업을 안해놓아서 작업을 또해서 중간에 커밋을 넣어야하는 상황이 생겼다.
+
+<br/>
+
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/2.develop_branch_new_commit.png" width="300px"/>
+
+<br/><br/>
 
 따라서 새로운 기능을 생성하고 해당 branch에 올렸다. 그럼 위와같이 맨 위에 `4a605bf`라는 새로운 커밋이 쌓인게 보일것 이다.
 
@@ -21,24 +33,24 @@
 `$ git rebase -i HEAD~20` : HEAD부터 이전 20개의 Commit 내역을 보여준다. 
 
 ```
-pick 4a605bf Message
+pick 4a605bf 새기능
 pick b7f1e83 Message
 pick 66c8fb5 Message
-pick b977977 Message
-... 등등
-```
-
-이렇게 Commit 내역이 보여진다.
-
-```
-pick b7f1e83 Message
-pick 66c8fb5 Message
-pick 4a605bf Message
-pick b977977 Message
+pick b977977 1차 배포 기능
 ... 등등
 ```
 
 이런 식으로 변경하고 싶은 곳으로 옮긴다.
+
+```
+pick b7f1e83 Message
+pick 66c8fb5 Message
+pick 4a605bf 새기능
+pick b977977 1차 배포 기능
+... 등등
+```
+
+<br/>
 
 그러면 Conflict 가 나거나 rebase를 할 수 있거나 등등 파일이 변경될 것이다. 
 
@@ -56,7 +68,7 @@ Confilct를 해결하면 아래의 명령어를 실행한다.
 
 <br/>
 
-### merge
+## merge
 
 이제 해당 커밋을 master로 merge해야한다.
 
@@ -64,7 +76,9 @@ Confilct를 해결하면 아래의 명령어를 실행한다.
 
 git merge option에 관련한 이미지가 아래에 있다. 
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/git_merge_option.png">
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/git_merge_option.png"/>
+
+<br/><br/>
 
 우리의 master branch에서는 `--no-ff` 를 이용하여 merge한다.
 
@@ -72,13 +86,15 @@ git merge option에 관련한 이미지가 아래에 있다.
 
 `$ git merge --no-ff commit-id` : --no-ff 옵션을 주어 해당 커밋을 merge한다.
 
-위와 같이 수행하면 아래처럼 그래프가 그려진것을 볼 수있다.
+위와 같이 수행하면 아래처럼 그래프가 그려진것을 볼 수있다. 
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/3.branch_merge_result.png"/>
+아래의 commit 내역은 위의 커밋과는 다르지만, 그려진 그래프만 보면된다.
 
-<br/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/3.branch_merge_result.png"  width="300px"/>
 
-merge하면서 커밋내용을 잘 못 작성하여 변경해야했다. 
+<br/><br/>
+
+merge하면서 커밋내용을 잘못 작성하여 변경해야했다. 
 
 `$ git commit --amend` : 이전의 커밋 내용을 수정한다.
 
@@ -86,7 +102,7 @@ merge하면서 커밋내용을 잘 못 작성하여 변경해야했다.
 
 <br/><hr/><br/>
 
-## EC2
+# EC2
 
 1. Instance를 생성한다.
 2. Route53 : Domain을 할당한다. 
@@ -104,18 +120,18 @@ merge하면서 커밋내용을 잘 못 작성하여 변경해야했다.
 
 <br/>
 
-## RDS
+# RDS
 
 1. 보안 그룹 (인바운드)
     - Postgresql : 5432 port
 
 <br/><hr/><br/>
 
-## Ubuntu에 환경 설정하기
+# Ubuntu에 환경 설정하기
 
 <br/>
 
-### alias 설정
+## alias 설정
 
 `$ echo "alias python='python3'" >> ~/.bashrc`
 
@@ -125,7 +141,7 @@ merge하면서 커밋내용을 잘 못 작성하여 변경해야했다.
 
 <br/>
 
-###  파이썬 가상환경 패키지 설치
+##  파이썬 가상환경 패키지 설치
 
 `$ sudo apt-get update`
 
@@ -137,12 +153,12 @@ merge하면서 커밋내용을 잘 못 작성하여 변경해야했다.
 
 <br/>
 
-### Django 파일 가져오기
+## Django 파일 가져오기
 `$ git clone github-url`
 
 <br/>
 
-### 가상환경 준비
+## 가상환경 준비
 (프로젝트 안에서 가상환경을 생성했다.)
 
 `$ python -m venv [venv_name]`
@@ -162,9 +178,9 @@ merge하면서 커밋내용을 잘 못 작성하여 변경해야했다.
 현재 경로는
 
 ```
-$ home/ubuntu/sinabro-django // 이 경로에 manage.py, project, app, 가상환경 등이 있다.
+$ home/ubuntu/sinabro-django : 이 경로에 manage.py, project, app, 가상환경 등이 있다.
 
-$ home/ubuntu/sinabro-django/sinabro // settings.py, wsgi.py 등이 있는 프로젝트 폴더이다. (startproject로 생성한 프로젝트)
+$ home/ubuntu/sinabro-django/sinabro : settings.py, wsgi.py 등이 있는 프로젝트 폴더이다. (startproject로 생성한 프로젝트)
 ```
 
 `sinabro-django` 를 **장고폴더**,
@@ -175,7 +191,7 @@ $ home/ubuntu/sinabro-django/sinabro // settings.py, wsgi.py 등이 있는 프�
 
 <br/><hr/><br/>
 
-### uWSGI 설치 및 설정
+## uWSGI 설치 및 설정
 
 `$ sudo apt-get install python3-dev`
 
@@ -217,7 +233,7 @@ vacuum=true
 
 <br/>
 
-#### 파일 설명
+### 파일 설명
 
 - chdir: project root 경로
 
@@ -233,7 +249,7 @@ vacuum=true
 
 <br/>
 
-### uWSGI Service 실행
+## uWSGI Service 실행
 
 `$ sudo vi /etc/systemd/system/uwsgi.service` 
 
@@ -246,7 +262,7 @@ Environment = LANG=ko_KR.utf8
 Environment = LC_ALL=ko_KR.utf8
 Environment = LC_LANG=ko_KR.utf8
 
-ExecStart=/home/ubuntu/sinabro-django/sinabro/uwsgi --emperor /etc/uwsgi/sites
+ExecStart=/home/ubuntu/장고폴더/프로젝트/uwsgi --emperor /etc/uwsgi/sites
 Restart=always
 KillSignal=SIGQUIT
 Type=notify
@@ -268,7 +284,7 @@ WantedBy=multi-user.target
 
 <br/><hr/><br/>
 
-### nginx
+## nginx
 
 `$ sudo apt-get install nginx`
 
@@ -306,7 +322,7 @@ MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 <br/>
 
-`$ sudo ln -s /etc/nginx/sites-available/sinabro /etc/nginx/sites-enabled/` 
+`$ sudo ln -s /etc/nginx/sites-available/프로젝트 /etc/nginx/sites-enabled/` 
 
 `$ sudo nginx -t` : nginx를 test 한다. 
 
@@ -318,7 +334,7 @@ MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 <br/>
 
-#### nginx log 확인
+### nginx log 확인
 
 `$ sudo tail -f /var/log/nginx/error.log`
 
