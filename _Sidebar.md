@@ -133,6 +133,7 @@
 * Django
     - [Django 시작하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
     - [잡다한 지식](https://github.com/Tirrilee/TechTalk/wiki/%EC%9E%A1%EB%8B%A4%ED%95%9C-%EC%A7%80%EC%8B%9D---Django)
+    - [Django 배포하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0-(1%EC%B0%A8-%EA%B8%B0%EB%8A%A5-%EB%B0%B0%ED%8F%AC))
 
 * Django Rest Framework
     - [Django RestFramework OAuth2](https://github.com/Tirrilee/TechTalk/wiki/Django-RestFramework-OAuth2)
