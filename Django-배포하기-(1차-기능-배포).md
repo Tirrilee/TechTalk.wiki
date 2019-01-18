@@ -2,8 +2,6 @@
 
 # Git Commit 내역 정리하기
 
-<br/>
-
 ## rebase
 
 <br/>
