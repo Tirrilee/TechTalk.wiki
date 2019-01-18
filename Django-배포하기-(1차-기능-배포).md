@@ -127,7 +127,7 @@ merge하면서 커밋내용을 잘못 작성하여 변경해야했다.
 
 참고 : [nginx, wsgi 개념](https://wayhome25.github.io/django/2018/03/03/django-deploy-02-nginx-wsgi/)
 
-<br/>
+<br/><hr/><br/>
 
 # Ubuntu에 환경 설정하기
 
