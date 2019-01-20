@@ -264,7 +264,7 @@ Environment = LANG=ko_KR.utf8
 Environment = LC_ALL=ko_KR.utf8
 Environment = LC_LANG=ko_KR.utf8
 
-ExecStart=/home/ubuntu/장고폴더/프로젝트/uwsgi --emperor /etc/uwsgi/sites
+ExecStart=/home/ubuntu/장고폴더/가상환경/bin/uwsgi --emperor /etc/uwsgi/sites
 Restart=always
 KillSignal=SIGQUIT
 Type=notify
