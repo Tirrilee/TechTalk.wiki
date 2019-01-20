@@ -72,7 +72,7 @@ Confilct를 해결하면 아래의 명령어를 실행한다.
 
 git merge option에 관련한 이미지가 아래에 있다. 
 
-<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/git_merge_option.png" height="300px"/>
+<img src="https://github.com/Tirrilee/TechTalk/blob/master/img/git_merge_option.png" height="700px"/>
 
 <br/><br/>
 
