@@ -209,7 +209,7 @@ uwsgi \
 -w 프로젝트.wsgi
 ```
 
-`$ sudo mkdir -p /etc/uwsgi/sites`
+`$ sudo mkdir -p /etc/uwsgi/sites` : `-p` 옵션 > 상위 경로도 함께 생성
 
 `$ sudo vi /etc/uwsgi/sites/프로젝트.ini`
 
