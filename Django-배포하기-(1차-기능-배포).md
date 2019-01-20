@@ -341,3 +341,29 @@ MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 `$ sudo tail -f /var/log/nginx/error.log`
 
 `$ sudo tail -f /var/log/nginx/access.log` 
+
+<br/><hr/><br/>
+
+## Welcome To nginx 의 지옥
+
+배포를 했는데 계속 Welcome to nginx가 나왔다.
+
+처음에는 nginx와 uwsgi socket의 연결문제라고 생각했다. 
+
+하지만 구글에 쳐보니 nginx 설정이 잘못되었다고 했다.
+
+무조건 설정은 잘했는데, 왜 잘못됬지.. 생각해보니 거기 default 파일이 있었다.
+
+들어가서 확인해보니 welcome to nginx가 있는 index.html파일이 있었다. 
+
+즉 nginx는 지금까지 이 파일만 서빙했던 것이다.
+
+그래서 어떻게 default가 아닌 내가 설정한 파일을 잡을까 검색해본 결과 정답이 나왔다.
+
+`$ sudo rm /etc/nginx/sites-enabled/default`
+
+바로 site-enabled의 default를 지워버리는 것이다.
+
+그러면 서빙이 잘된다.
+
+오 하느님..
