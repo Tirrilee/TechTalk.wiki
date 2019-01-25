@@ -151,7 +151,7 @@ merge하면서 커밋내용을 잘못 작성하여 변경해야했다.
 
 `$ sudo apt-get install python3-venv -y`
 
-`$ sudo pip3 install --upgrade pip -y`
+`$ sudo pip3 install --upgrade pip`
 
 <br/>
 
