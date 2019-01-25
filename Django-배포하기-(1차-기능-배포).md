@@ -288,7 +288,7 @@ WantedBy=multi-user.target
 
 ## nginx
 
-`$ sudo apt-get install nginx`
+`$ sudo apt-get install nginx -y`
 
 `$ sudo vi /etc/nginx/sites-available/프로젝트` 
 
