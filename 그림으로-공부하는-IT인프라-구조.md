@@ -170,3 +170,16 @@
 
 - B 트리 인덱스가 DBMS에서 자주 사용되는 것은 트리 계층이 깊어지지 않도록 디스크 I/O를 최소한으로 제어한다.
 - T 트리 인덱스(2개의 가지)는 인메모리 DB에서 자주 사용되는데, 디스크 I/O를 신경쓸 필요가 없기 때문에 깊이 들어가도 상관없기 때문이다.
+
+<br/><hr/><br/>
+
+### 네트워크
+
+- httpd process는 HTTP 요청시 socket (IP + Port)을 열어, 통신을 대기한다. 
+- socket에는 필요한 데이터만 기록하며 통신은 모두 TCP/IP에서 위임한다.
+- HTTP는 한번 요청/응답이 완료되면, 세션을 종료하는데 너무 일찍 종료면 오버헤드가 발생한다. 따라서 `Keep-alive` 를 이용하여 단시간 동안 세션을 남겨둘 수 있다.
+- 클라이언트 측의 포트는 OS에서 자동으로 할당해준다.
+
+- TCP에서 최대로 전송할 수 있는 데이터 크기 MSS(Maximum Segment Size)
+- Link 계층에서 최대로 전송할 수 있는 데이터 크기 MTU(Maximum Transfer Unit) = IP Header + TCP Header + MSS
+
