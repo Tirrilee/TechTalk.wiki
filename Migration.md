@@ -227,3 +227,102 @@ class ExclusiveBooleanField(models.BooleanField):
             kwargs['on'] = self._on_fields
         return name, path, args, kwargs
 ```
+
+<br/><br/>
+
+# Writing database migrations
+
+## automic
+
+원자성이란, Transaction이 데이터베이스에 모두 반영되던가, 아니면 전혀 반영되지 않아야 한다는 것이다.
+
+Postgresql, SQLite는 모두  **DDL Transaction** 을 지원한다.
+
+DDL(Database Definition Language) Transaction 은 DDL을 진행하는 명령어 `CREATE, ALTER, DROP, RENAME, TRUNCATÈ` 의 명령어를 Transaction할 수 있는 기능이다.
+
+Transaction이란 여러 명령어를 한번에 처리하고, 만약 한번에 되지 못한다면, Rollback을 하는 기능을 의미한다.
+
+DDL Transaction을 Postgresql이 지원하는 이유는 `Write-ahead Log` 를 사용하기 때문이다.
+
+Write-Ahaed Log란 Database에 작성하기 이전에 Log를 작성해 놓는 것을 의미한다.
+
+단 `DROP` 과 같은 것들은 `Rollback` 이 불가능 하기 때문에 Transaction이 불가능하다.
+
+```python
+import uuid
+
+from django.db import migrations, transaction
+
+# Model의 값들을 Chunk로 나눠서 update
+def gen_uuid(apps, schema_editor):
+    MyModel = apps.get_model('myapp', 'MyModel')
+    while MyModel.objects.filter(uuid__isnull=True).exists():
+        # atomic을 유지
+        with transaction.atomic():
+            for row in MyModel.objects.filter(uuid__isnull=True)[:1000]:
+                row.uuid = uuid.uuid4()
+                row.save()
+
+class Migration(migrations.Migration):
+    # DDL Transaction을 지워하는 않는 DB에는 적용되지 않는다. 
+    atomic = False
+
+    operations = [
+        migrations.RunPython(gen_uuid),
+    ]
+```
+
+<br/><br/>
+
+## runbefore
+
+```python
+class Migration(migrations.Migration):
+    run_before = [
+        ('third_party_app', '0001_do_awesome'),
+    ]
+```
+
+<br/><br/>
+
+## Migrating data between third party app 
+
+```python
+from django.apps import apps as global_apps
+from django.db import migrations
+
+def forwards(apps, schema_editor):
+    try:
+        OldModel = apps.get_model('old_app', 'OldModel')
+    except LookupError:
+        # The old app isn't installed.
+        return
+
+    NewModel = apps.get_model('new_app', 'NewModel')
+    NewModel.objects.bulk_create(
+        NewModel(new_attribute=old_object.old_attribute)
+        for old_object in OldModel.objects.all()
+    )
+
+class Migration(migrations.Migration):
+    operations = [
+        migrations.RunPython(forwards, migrations.RunPython.noop),
+    ]
+    dependencies = [
+        ('myapp', '0123_the_previous_migration'),
+        ('new_app', '0001_initial'),
+    ]
+
+    if global_apps.is_installed('old_app'):
+        dependencies.append(('old_app', '0001_initial'))
+```
+
+<br/><br/>
+
+## Changing an unmanaged model to managed
+
+기본적으로 True로 설정이 되어있고, True의 의미는 Django가 Database Table의 lifecycle을 관리할 수 있다는 의미이다. 
+
+False라면, database tabel 생성 또는 삭제를 진행할 수 없다.
+
+예를 들어 automatic primary key field를 model에 생성했는데, 만약 정의해 놓지 않았다면, 다음 개발자가 헷갈릴 것을 피하기위해, Database의 모든 Column 명은 적어놓지만 적용은 시키지 않는다.
