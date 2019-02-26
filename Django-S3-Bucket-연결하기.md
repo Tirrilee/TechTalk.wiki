@@ -1,3 +1,12 @@
+### library install
+
+```python
+'storages',
+'boto',
+```
+
+<br/><hr/><br/>
+
 ### nginx configuration
 
 ```
