@@ -368,6 +368,6 @@ MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 오 하느님..
 
-<br/>
+<br/><hr/><br/>
 
 ### [ubuntu 한글 세팅](http://blog.naver.com/PostView.nhn?blogId=david_shkim&logNo=220920954409&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=1&from=postView)
