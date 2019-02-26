@@ -371,3 +371,29 @@ MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 <br/><hr/><br/>
 
 ### [ubuntu 한글 세팅](http://blog.naver.com/PostView.nhn?blogId=david_shkim&logNo=220920954409&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=1&from=postView)
+
+`$ sudo apt-get install language-pack-ko` : 한글팩 설치
+
+`$ sudo locale-gen ko_KR.UTF-8` : locale-gen 한글로 세팅
+
+`$ sudo vi /etc/environment` 수정 
+
+```
+LANG="ko_KR.UTF-8"
+LANGUAGE="ko_KR:ko:en_GB:en"
+```
+
+`$ sudo vi /etc/profile` 파일 가장 마지막 줄
+
+```
+LANG="ko_KR.UTF-8"
+```
+
+`$ sudo vi /etc/default/locale`
+
+```
+LANG="ko_KR.UTF-8"
+LANGUAGE="ko_KR_UTF-8"
+LANG_ALL="ko_KR.UTF-8"
+`
+``
