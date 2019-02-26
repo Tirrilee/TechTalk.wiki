@@ -61,7 +61,7 @@ server {
 
 #### settings.py
 
-```
+```python
 # AWS Setting
 AWS_REGION = 'ap-northeast-2'
 AWS_STORAGE_BUCKET_NAME = 'sinamonstaticserve'
@@ -88,7 +88,7 @@ STATICFILES_LOCATION = 'static'
 
 ### sinabro.settings.storage.py
 
-```
+```python
 from django.conf import settings
 from storages.backends.s3boto import S3BotoStorage
 
