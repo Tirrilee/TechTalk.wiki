@@ -249,7 +249,7 @@ files:
 ```
 {
 "grant_type" : "convert_token",
-"client_id" :"429241181710-4nqtahldutrv2ahm368u36vg3ih45egm.apps.googleusercontent.com",
+"client_id" :"",
 "backend":"google-oauth2",
 "token":"ya29.GlyCBha5vkQ_r2vok-dMeC1gyNFOVGpkgx_OA_-On1pw0…n-YEQ3G8amzhonFw8kWiew4SOQ5HkLZWFF8mg2EjfeIimUiEg"
 }
@@ -258,7 +258,7 @@ files:
 ```
 {
 "grant_type" : "convert_token",
-"client_id" :"6PJ762YVv7Vn02tguP2J1W9k2CuByH8pBobLwsNE",
+"client_id" :"",
 "backend":"facebook",
 "token":"EAAcp1dqQxVYBAHC4BV2FskQigFMlP4qv3nO2sFAOZAkS8X1nZBTd3XTcLQzoDDuAq9RKh9ZBKa79FZAekrz5TSHl49iI2eNF3L1qUihqmomC7jTNRci9UyoEas6CZCCApbIo7XIcVCGM4g3mhkqiNXyILZAZBX3OWNJzYKP4kUxKW1CL8oMhYS8yTDgSdtS0YoZD"
 }
@@ -267,7 +267,7 @@ files:
 ```
 {
 "grant_type" : "convert_token",
-"client_id" :"918ca089db005843e234c95be017b77f",
+"client_id" :"",
 "backend":"kakao",
 "token":"Kev3-by9CquBv17E7cIo9eC2MEyb-OJIno6cWQoqAuYAAAFoZyx2AA"
 }
@@ -280,7 +280,7 @@ files:
 ```
 {
 "grant_type":"refresh_token",
-"client_id":"918ca089db005843e234c95be017b77f",
+"client_id":"",
 "refresh_token":"fMDnbxKxvtiuSZFuvDElyGR15Ybe3N"
 }
 ```
