@@ -188,4 +188,5 @@
     ```
 
 - #### 알아야 할 것!
+pip install -U setuptools
 Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
