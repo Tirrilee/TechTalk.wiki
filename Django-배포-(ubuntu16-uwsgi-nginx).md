@@ -188,3 +188,4 @@
     ```
 
 - #### 알아야 할 것!
+Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
