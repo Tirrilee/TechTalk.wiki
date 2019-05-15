@@ -267,3 +267,7 @@ Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
 - ### Error
 
 만약 Socket 파일이 생성되지 않는다! 하면 **uwsgi.service** 를 실행할 때 어떤 오류가 났는지 한번 보세요!
+
+- ### Ubuntu 한글 세팅
+
+https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
