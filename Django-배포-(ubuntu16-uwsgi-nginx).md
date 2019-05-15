@@ -122,20 +122,49 @@
         $ sudo apt-get install nginx
         $ sudo vi /etc/nginx/sites-available/[project]
 
-        server {
-            listen 80;
-            server_name firstsite.com www.firstsite.com; # 서버 도메인 or ip 추가 
+server {
+    listen 80;
+    server_name api.sinamon.io admin.sinamon.io sinamon.io;
 
-            location = /favicon.ico { access_log off; log_not_found off; }
-            location /static/ {
-                root /home/[user]/[project];
-            }
+    location = /favicon.ico { access_log off; log_not_found off; }
 
-            location / {
-                include         uwsgi_params;
-                uwsgi_pass      unix:/run/uwsgi/firstsite.sock;
-            }
-        }
+    location /media {
+      proxy_http_version     1.1;
+      proxy_set_header       Connection '';
+      proxy_set_header       Authorization '';
+      proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
+      proxy_hide_header      x-amz-id-2;
+      proxy_hide_header      x-amz-request-id;
+      proxy_hide_header      x-amz-meta-server-side-encryption;
+      proxy_hide_header      x-amz-server-side-encryption;
+      proxy_hide_header      Set-Cookie;
+      proxy_ignore_headers   Set-Cookie;
+      proxy_intercept_errors on;
+      add_header             Cache-Control max-age=31536000;
+      proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/media;
+    }
+
+    location /static {
+      proxy_http_version     1.1;
+      proxy_set_header       Connection '';
+      proxy_set_header       Authorization '';
+      proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
+      proxy_hide_header      x-amz-id-2;
+      proxy_hide_header      x-amz-request-id;
+      proxy_hide_header      x-amz-meta-server-side-encryption;
+      proxy_hide_header      x-amz-server-side-encryption;
+      proxy_hide_header      Set-Cookie;
+      proxy_ignore_headers   Set-Cookie;
+      proxy_intercept_errors on;
+      add_header             Cache-Control max-age=31536000;
+      proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/static;
+    }
+
+    location / {
+        include        uwsgi_params;
+        uwsgi_pass     unix:/tmp/sinabro.sock;
+    }
+}
         ```
 
      3. 설정 파일 심볼릭 링크 연결
