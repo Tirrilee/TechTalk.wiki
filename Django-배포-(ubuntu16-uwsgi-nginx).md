@@ -52,6 +52,7 @@ $ pip install uwsgi
 
 # uWSGI 서버 테스트
 $ uwsgi --http :8080 --home /home/[user]/[env] --chdir /home/[user]/[project] -w [project].wsgi
+uwsgi --http :8080 --home /home/ubuntu/movedot/venv --chdir /home/ubuntu/movedot/api-v1/project -w project.wsgi.dev
 ```
 
 4. ##### uWSGI 옵션 파일(.ini) 추가 
