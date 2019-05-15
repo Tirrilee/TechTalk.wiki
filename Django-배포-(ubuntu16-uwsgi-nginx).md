@@ -2,219 +2,229 @@
 
 - #### Refer
 
-  - [Nginx, uWSGI 배포-WIKIDOCS](https://wikidocs.net/6611)
-  - [배포하기-digital ocean](https://www.digitalocean.com/community/tutorials/how-to-serve-django-applications-with-uwsgi-and-nginx-on-ubuntu-16-04)
-  - [Nginx 보안(우분투에서 암호화하기)](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04)
-  - [리버스 프록시란?](https://ko.wikipedia.org/wiki/%EB%A6%AC%EB%B2%84%EC%8A%A4_%ED%94%84%EB%A1%9D%EC%8B%9C)
+- [Nginx, uWSGI 배포-WIKIDOCS](https://wikidocs.net/6611)
+- [배포하기-digital ocean](https://www.digitalocean.com/community/tutorials/how-to-serve-django-applications-with-uwsgi-and-nginx-on-ubuntu-16-04)
+- [Nginx 보안(우분투에서 암호화하기)](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04)
+- [리버스 프록시란?](https://ko.wikipedia.org/wiki/%EB%A6%AC%EB%B2%84%EC%8A%A4_%ED%94%84%EB%A1%9D%EC%8B%9C)
 
 - #### 시스템 환경
 
-  - ##### Ubuntu 16.04
+- ##### Ubuntu 16.04
 
-  - ##### Django 1.11
+- ##### Django 1.11
 
-  - ##### nginx
+- ##### nginx
 
-  - ##### uwsgi
+- ##### uwsgi
 
 - #### Step
 
-  1. ##### 기본 스크립트 설정 및 가상환경 준비 
+1. ##### 기본 스크립트 설정 및 가상환경 준비 
 
-     ```shell
-     # 기본적인 명령어 alias 등록
-     $ echo "alias python='python3'" >> ~/.bashrc
-     $ echo "alias pip='pip3'" >> ~/.bashrc
-     $ source ~/.bashrc # 쉘 스크립트 적용
+```shell
+# 기본적인 명령어 alias 등록
+$ echo "alias python='python3'" >> ~/.bashrc
+$ echo "alias pip='pip3'" >> ~/.bashrc
+$ source ~/.bashrc # 쉘 스크립트 적용
 
-     # 파이썬 가상환경 패키지 설치
-     $ sudo apt-get update
-     $ sudo apt-get install python3-pip
-     $ sudo apt-get install python3-venv
-     $ sudo pip3 install --upgrate pip
+# 파이썬 가상환경 패키지 설치
+$ sudo apt-get update
+$ sudo apt-get install python3-pip
+$ sudo apt-get install python3-venv
+$ sudo pip3 install --upgrate pip
 
-     # 가상환경 준비
-     $ python -m venv [venv_name]
-     ```
+# 가상환경 준비
+$ python -m venv [venv_name]
+```
 
-  2. ##### 장고 프로젝트 준비
+2. ##### 장고 프로젝트 준비
 
-     - python package 설치, 셋팅 파일 분기 등
+- python package 설치, 셋팅 파일 분기 등
 
-  3. ##### uWSGI 설치
+3. ##### uWSGI 설치
 
-     ```shell
-     # uWSGI 설치
-     $ sudo apt-get install python3-dev
-     $ pip install uwsgi
+```shell
+# uWSGI 설치
+$ sudo apt-get install python3-dev
+$ pip install uwsgi
 
-     # uWSGI 서버 테스트
-     $ uwsgi --http :8080 --home /home/[user]/[env] --chdir /home/[user]/[project] -w [project].wsgi
-     ```
+# uWSGI 서버 테스트
+$ uwsgi --http :8080 --home /home/[user]/[env] --chdir /home/[user]/[project] -w [project].wsgi
+```
 
-  4. ##### uWSGI 옵션 파일(.ini) 추가 
+4. ##### uWSGI 옵션 파일(.ini) 추가 
 
-     ```shell
-     $ sudo mkdir -p /etc/uwsgi/sites
-     $ sudo vi /etc/uwsgi/sites/[project].ini
-     
-     # dir: /etc/uwsgi/sites/[project].ini -> 한 서버에 여러 Django 앱을 둘 경우 
-     # dir: /home/[user]/run/uwsgi/[project].ini -> 하나만 있을 경우 run 폴더에 바로 설정해도 무관 
-     
-     [uwsgi]
-     uid = ubuntu
-     base = /home/%(uid)/puzzle-server-v1
-     
-     home = %(base)/venv
-     chdir = %(base)/puzzle_platform
-     module = puzzle_platform.wsgi:application
-     
-     master = true
-     processes = 5
-     
-     socket = /run/uwsgi/%(project).sock
-     chown-socket = %(uid):www-data
-     chmod-socket = 660
-     vacuum = true
-     ```
+```shell
+$ sudo mkdir -p /etc/uwsgi/sites
+$ sudo vi /etc/uwsgi/sites/[project].ini
 
-  5. ##### uWSGI에 대한 서비스 스크립트 생성
+# dir: /etc/uwsgi/sites/[project].ini -> 한 서버에 여러 Django 앱을 둘 경우 
+# dir: /home/[user]/run/uwsgi/[project].ini -> 하나만 있을 경우 run 폴더에 바로 설정해도 무관 
+```
 
-     `--emperor` 옵션으로 `uwsgi.ini` 파일이 들어있는 디렉토리를 지정한다.
+```
+[uwsgi]
 
-     ```shell
-     $ sudo vi /etc/systemd/system/uwsgi.service
-     
-     [Unit]
-     Description=uWSGI Emperor service
-     
-     [Service]
-     Environment = LANG=ko_KR.utf8
-     Environment = LC_ALL=ko_KR.utf8
-     Environment = LC_LANG=ko_KR.utf8
-     
-     ExecStartPre=/bin/bash -c 'mkdir -p /run/uwsgi; chown sammy:www-data /run/uwsgi'
-     ExecStart=/home/[user]/[venv]/bin/uwsgi --emperor /etc/uwsgi/sites
-     Restart=always
-     KillSignal=SIGQUIT
-     Type=notify
-     NotifyAccess=all
-     
-     [Install]
-     WantedBy=multi-user.target
-     ```
+base=/home/ubuntu
+project=sinabro
 
-  6. ##### uWSGI 서비스 등록 및 구동 확인
+chdir=%(base)/sinabro-django
+home=%(base)/venv
+module=sinabro.wsgi.prod
 
-     ```shell
-     $ sudo systemctl start uwsgi
-     $ sudo systemctl enable uwsgi
-     $ systemctl status uwsgi
-     ```
+master=true
+processes=2
 
-  7. ##### nginx 설정
+socket=/tmp/%(project).sock
+chmod-socket = 666
+vacuum=true
 
-     1. nginx를 socket 서버로 설치하고 구성한다.
+daemonize = /var/log/uwsgi/access.log.@(exec://date +%%Y-%%m-%%d).gz
+log-reopen = true
+log-date = [%%H:%%M:%%S]
+logfile-chown = ubuntu
+logfile-chmod = 666
+```
 
-     2. Server-block 설정 파일 추가
+5. ##### uWSGI에 대한 서비스 스크립트 생성
 
-        ```shell
-        $ sudo apt-get install nginx
-        $ sudo vi /etc/nginx/sites-available/[project]
+`--emperor` 옵션으로 `uwsgi.ini` 파일이 들어있는 디렉토리를 지정한다.
 
+```shell
+$ sudo vi /etc/systemd/system/uwsgi.service
+```
+```
+[Unit]
+Description=uWSGI Emperor service
+
+[Service]
+Environment = LANG=ko_KR.utf8
+Environment = LC_ALL=ko_KR.utf8
+Environment = LC_LANG=ko_KR.utf8
+
+ExecStart=/home/ubuntu/venv/bin/uwsgi --emperor /etc/uwsgi/sites
+Restart=always
+KillSignal=SIGQUIT
+Type=notify
+NotifyAccess=all
+
+[Install]
+WantedBy=multi-user.target
+```
+
+6. ##### uWSGI 서비스 등록 및 구동 확인
+
+```shell
+$ sudo systemctl start uwsgi
+$ sudo systemctl enable uwsgi
+$ systemctl status uwsgi
+```
+
+7. ##### nginx 설정
+
+1. nginx를 socket 서버로 설치하고 구성한다.
+
+2. Server-block 설정 파일 추가
+
+```shell
+$ sudo apt-get install nginx
+$ sudo vi /etc/nginx/sites-available/[project]
+```
+```
 server {
-    listen 80;
-    server_name api.sinamon.io admin.sinamon.io sinamon.io;
+  listen 80;
+  
+  server_name api.sinamon.io admin.sinamon.io sinamon.io;
 
-    location = /favicon.ico { access_log off; log_not_found off; }
+  location = /favicon.ico { access_log off; log_not_found off; }
 
-    location /media {
-      proxy_http_version     1.1;
-      proxy_set_header       Connection '';
-      proxy_set_header       Authorization '';
-      proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
-      proxy_hide_header      x-amz-id-2;
-      proxy_hide_header      x-amz-request-id;
-      proxy_hide_header      x-amz-meta-server-side-encryption;
-      proxy_hide_header      x-amz-server-side-encryption;
-      proxy_hide_header      Set-Cookie;
-      proxy_ignore_headers   Set-Cookie;
-      proxy_intercept_errors on;
-      add_header             Cache-Control max-age=31536000;
-      proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/media;
-    }
+  location /media {
+    proxy_http_version     1.1;
+    proxy_set_header       Connection '';
+    proxy_set_header       Authorization '';
+    proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
+    proxy_hide_header      x-amz-id-2;
+    proxy_hide_header      x-amz-request-id;
+    proxy_hide_header      x-amz-meta-server-side-encryption;
+    proxy_hide_header      x-amz-server-side-encryption;
+    proxy_hide_header      Set-Cookie;
+    proxy_ignore_headers   Set-Cookie;
+    proxy_intercept_errors on;
+    add_header             Cache-Control max-age=31536000;
+    proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/media;
+  }
 
-    location /static {
-      proxy_http_version     1.1;
-      proxy_set_header       Connection '';
-      proxy_set_header       Authorization '';
-      proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
-      proxy_hide_header      x-amz-id-2;
-      proxy_hide_header      x-amz-request-id;
-      proxy_hide_header      x-amz-meta-server-side-encryption;
-      proxy_hide_header      x-amz-server-side-encryption;
-      proxy_hide_header      Set-Cookie;
-      proxy_ignore_headers   Set-Cookie;
-      proxy_intercept_errors on;
-      add_header             Cache-Control max-age=31536000;
-      proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/static;
-    }
+  location /static {
+    proxy_http_version     1.1;
+    proxy_set_header       Connection '';
+    proxy_set_header       Authorization '';
+    proxy_set_header       Host sinamonstaticserve.s3.amazonaws.com;
+    proxy_hide_header      x-amz-id-2;
+    proxy_hide_header      x-amz-request-id;
+    proxy_hide_header      x-amz-meta-server-side-encryption;
+    proxy_hide_header      x-amz-server-side-encryption;
+    proxy_hide_header      Set-Cookie;
+    proxy_ignore_headers   Set-Cookie;
+    proxy_intercept_errors on;
+    add_header             Cache-Control max-age=31536000;
+    proxy_pass             https://sinamonstaticserve.s3.amazonaws.com/static;
+  }
 
-    location / {
-        include        uwsgi_params;
-        uwsgi_pass     unix:/tmp/sinabro.sock;
-    }
+  location / {
+    include        uwsgi_params;
+    uwsgi_pass     unix:/tmp/sinabro.sock;
+  }
 }
-        ```
+```
 
-     3. 설정 파일 심볼릭 링크 연결
+3. 설정 파일 심볼릭 링크 연결
 
-        ```shell
-        $ sudo ln -s /etc/nginx/sites-available/[project] /etc/nginx/sites-enabled
-        ```
+```shell
+$ sudo ln -s /etc/nginx/sites-available/[project] /etc/nginx/sites-enabled
+```
 
-     4. 구문 오류 체크 후 nginx 재시작
+4. 구문 오류 체크 후 nginx 재시작
 
-        ```shell
-        $ sudo nginx -t
-        $ sudo systemctl restart nginx
-        $ sudo systemctl enable nginx
-        ```
+```shell
+$ sudo nginx -t
+$ sudo systemctl restart nginx
+$ sudo systemctl enable nginx
+```
 
-     5. 방화벽 액세스 허용
+5. 방화벽 액세스 허용
 
-        ```shell
-        $ sudo ufw allow 'Nginx Full'
-        ```
+```shell
+$ sudo ufw allow 'Nginx Full'
+```
 
-  8. ##### SSL/ TLS를 사용 트래픽 보호하기.
+8. ##### SSL/ TLS를 사용 트래픽 보호하기.
 
 - #### log Check
 
-  - syslog 파일 위치: /var/log/syslog
-  - $ sudo systemctl status uwsgi
-  - $ sudo tail -F /var/log/nginx/error.log
-  - $ sudo tail -F /var/log/nginx/access.log
-  - $ sudo journalctl -u uwsgi
+- syslog 파일 위치: /var/log/syslog
+- $ sudo systemctl status uwsgi
+- $ sudo tail -F /var/log/nginx/error.log
+- $ sudo tail -F /var/log/nginx/access.log
+- $ sudo journalctl -u uwsgi
 
 - #### Trouble shotting
 
-  - ##### systemctl error시
+- ##### systemctl error시
 
-    - $ sudo systemctl status uwsgi 로 에러 확인 후 fix
+- $ sudo systemctl status uwsgi 로 에러 확인 후 fix
 
-    ```
-    Failed to start uwsgi.service: Unit uwsgi.service is not loaded properly: Invalid argument.
-    See system logs and 'systemctl status uwsgi.service' for details.
-    ```
+```
+Failed to start uwsgi.service: Unit uwsgi.service is not loaded properly: Invalid argument.
+See system logs and 'systemctl status uwsgi.service' for details.
+```
 
-  - ##### 502 bad gateway error시
+- ##### 502 bad gateway error시
 
-    - $ sudo tail -F /var/log/nginx/error.log 로 에러 확인
+- $ sudo tail -F /var/log/nginx/error.log 로 에러 확인
 
-    ```
-    connect() to unix:/run/uwsgi/firstsite.sock failed (2: No such file or directory)
-    ```
+```
+connect() to unix:/run/uwsgi/firstsite.sock failed (2: No such file or directory)
+```
 
 - #### 알아야 할 것!
 pip install -U setuptools
