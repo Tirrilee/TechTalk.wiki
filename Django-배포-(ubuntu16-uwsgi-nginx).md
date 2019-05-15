@@ -256,7 +256,8 @@ connect() to unix:/run/uwsgi/firstsite.sock failed (2: No such file or directory
 - #### 알아야 할 것!
 
 ```shell
-pip install -U setuptools
+$ pip install -U setuptools
+$ sudo apt-get install build-dep python-psycopg2
 ```
 
 Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
