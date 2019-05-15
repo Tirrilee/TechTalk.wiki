@@ -33,7 +33,7 @@ $ source ~/.bashrc # 쉘 스크립트 적용
 $ sudo apt-get update
 $ sudo apt-get install python3-pip
 $ sudo apt-get install python3-venv
-$ sudo pip3 install --upgrate pip
+$ sudo pip3 install --upgrade pip
 
 # 가상환경 준비
 $ python -m venv [venv_name]
