@@ -9,15 +9,17 @@
 
 - #### 시스템 환경
 
-- ##### Ubuntu 16.04
+```
+- Ubuntu 16.04
 
-- ##### Django 1.11
+- Django 1.11
 
-- ##### nginx
+- nginx
 
-- ##### uwsgi
+- uwsgi
+```
 
-- #### Step
+- ### Step
 
 1. ##### 기본 스크립트 설정 및 가상환경 준비 
 
@@ -133,7 +135,7 @@ $ sudo vi /etc/nginx/sites-available/[project]
 ```
 server {
   listen 80;
-  
+
   server_name api.sinamon.io admin.sinamon.io sinamon.io;
 
   location = /favicon.ico { access_log off; log_not_found off; }
@@ -177,6 +179,28 @@ server {
 }
 ```
 
+```
+server {
+    listen 80;
+    server_name api.dev.jangwon.io admin.dev.jangwon.io dev.jangwon.io;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+
+    location /media {
+        alias /home/ubuntu/MoveDot/media;
+    }
+
+    location /static {
+        alias /home/ubuntu/MoveDot/static;
+    }
+
+    location / {
+        include        uwsgi_params;
+        uwsgi_pass     unix:/tmp/mustrip.sock;
+    }
+}
+```
+
 3. 설정 파일 심볼릭 링크 연결
 
 ```shell
@@ -201,11 +225,14 @@ $ sudo ufw allow 'Nginx Full'
 
 - #### log Check
 
+```
 - syslog 파일 위치: /var/log/syslog
-- $ sudo systemctl status uwsgi
-- $ sudo tail -F /var/log/nginx/error.log
-- $ sudo tail -F /var/log/nginx/access.log
-- $ sudo journalctl -u uwsgi
+
+$ sudo systemctl status uwsgi
+$ sudo tail -F /var/log/nginx/error.log
+$ sudo tail -F /var/log/nginx/access.log
+$ sudo journalctl -u uwsgi
+```
 
 - #### Trouble shotting
 
@@ -227,5 +254,10 @@ connect() to unix:/run/uwsgi/firstsite.sock failed (2: No such file or directory
 ```
 
 - #### 알아야 할 것!
+
+```shell
 pip install -U setuptools
+```
+
 Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
+
