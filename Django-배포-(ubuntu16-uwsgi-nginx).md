@@ -271,3 +271,8 @@ Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
 - ### Ubuntu 한글 세팅
 
 https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
+
+- ### Ubuntu 외부 접속
+
+1. AWS 5432 뚫기
+2. https://moomini.tistory.com/90
