@@ -106,7 +106,7 @@ Environment = LANG=ko_KR.utf8
 Environment = LC_ALL=ko_KR.utf8
 Environment = LC_LANG=ko_KR.utf8
 
-ExecStart=/home/ubuntu/venv/bin/uwsgi --emperor /etc/uwsgi/sites
+ExecStart=/home/ubuntu/movedot/venv/bin/uwsgi --emperor /etc/uwsgi/sites
 Restart=always
 KillSignal=SIGQUIT
 Type=notify
