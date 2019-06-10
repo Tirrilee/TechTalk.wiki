@@ -123,6 +123,7 @@ $ sudo systemctl start uwsgi
 $ sudo systemctl enable uwsgi
 $ systemctl status uwsgi
 ```
+uwsgi 구동할 때 log 폴더 있는지 확인하고 구동하세요!!!!!!!!
 
 7. ##### nginx 설정
 
