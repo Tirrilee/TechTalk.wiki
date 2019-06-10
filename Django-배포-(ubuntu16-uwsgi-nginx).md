@@ -276,3 +276,5 @@ https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
 
 1. AWS 5432 뚫기
 2. https://moomini.tistory.com/90
+
+- ### [VI 환경 변경](https://byd0105.tistory.com/7)
