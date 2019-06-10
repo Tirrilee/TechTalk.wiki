@@ -68,17 +68,18 @@ $ sudo vi /etc/uwsgi/sites/[project].ini
 ```
 [uwsgi]
 
-base=/home/ubuntu
-project=sinabro
+base=/home/ubuntu/movedot
+project=project
+name=movedot
 
-chdir=%(base)/sinabro-django
+chdir=%(base)/api-v1
 home=%(base)/venv
-module=sinabro.wsgi.prod
+module=project.wsgi.dev
 
 master=true
 processes=2
 
-socket=/tmp/%(project).sock
+socket=/tmp/%(name).sock
 chmod-socket = 666
 vacuum=true
 
