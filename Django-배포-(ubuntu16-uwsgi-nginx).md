@@ -283,6 +283,6 @@ https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
 
 - ### Magic install
 ```
-$ 
-pip install python-magic==0.4.15
+$ pip install python-magic==0.4.15
+$ sudo apt-get install libmagic-dev
 ```
