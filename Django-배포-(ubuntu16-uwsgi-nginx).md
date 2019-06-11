@@ -280,3 +280,9 @@ https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
 2. https://moomini.tistory.com/90
 
 - ### [VI 환경 변경](https://byd0105.tistory.com/7)
+
+- ### Magic install
+```
+$ 
+pip install python-magic==0.4.15
+```
