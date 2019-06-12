@@ -273,6 +273,7 @@ Postgresql : https://blog.leop0ld.org/posts/ubuntu-use-postgresql/
 - ### Ubuntu 한글 세팅
 
 https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
+**한글 세팅을 하지 않으면 로그가 한글로 찍힐 때 오류가 납니다..**
 
 - ### Ubuntu 외부 접속
 
