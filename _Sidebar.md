@@ -139,6 +139,8 @@
 
 * Django Rest Framework
     - [Django RestFramework OAuth2](https://github.com/Tirrilee/TechTalk/wiki/Django-RestFramework-OAuth2)
+    - [Celery](https://github.com/Tirrilee/TechTalk/wiki/Celery)
+
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
