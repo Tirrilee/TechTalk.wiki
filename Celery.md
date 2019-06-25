@@ -45,9 +45,9 @@ import os
 
 
 # set the default Django settings module for the 'celery' program.
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings.local')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings.dev')
 
-app = Celery('project') # 프로젝트 이름이여야 함
+app = Celery('project', broker=settings.CELERY_BROKER_URL) # 프로젝트 이름 & broker 설정하지 않으면 안됨
 
 # Using a string here means the worker doesn't have to serialize
 # the configuration object to child processes.
@@ -98,3 +98,63 @@ def say_hello():
 **Shell을 실행하는 경로는 project의 위의 단계의 directory에서 실행**
 
 `$ celery -A project -l info`
+
+<br/>
+
+### Ubuntu
+
+#### 1. redis
+
+`$ sudo apt-get install redis-server`
+`$ sudo systemctl start redis`
+
+#### 2. 실행파일 생성
+
+̀$ sudo vi /etc/init.d/celeryd`
+
+[celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd) 복붙
+
+#### 3. Config 파일 생성
+
+`$ sudo vi /etc/default/celeryd`
+
+```
+# Names of nodes to start
+#   most people will only start one node:
+CELERYD_NODES=1
+
+# Absolute or relative path to the 'celery' command:
+CELERY_BIN="/home/ubuntu/movedot/venv/bin/celery"
+
+# App instance to use
+# comment out this line if you don't use an app
+CELERY_APP="project"
+
+# Where to chdir at start.
+CELERYD_CHDIR="/home/ubuntu/movedot/api-v1/"
+# CELERYD_MULTI="$CELERYD_CHDIR/manage.py celeryd_multi"
+
+# Extra command-line arguments to the worker
+CELERYD_OPTS="--time-limit=300 --concurrency=8"
+
+# CELERYD_MULTI="multi"
+# CELERY_CONFIG_MODULE="project.settings.dev"
+
+# %N will be replaced with the first part of the nodename.
+CELERYD_LOG_FILE="/var/log/celery/%N.log"
+CELERYD_PID_FILE="/var/run/celery/%N.pid"
+CELERYD_LOG_LEVEL="INFO"
+# Workers should run as an unprivileged user.
+#   You need to create this user manually (or you can choose
+#   a user/group combination that already exists, e.g. nobody).
+CELERYD_USER="celery"
+CELERYD_GROUP="celery"
+
+# If enabled pid and log directories will be created if missing,
+# and owned by the userid/group configured.
+CELERY_CREATE_DIRS=1
+
+export DJANGO_SETTINGS_MODULE="project.settings.dev"
+export PYTHONPATH="/home/ubuntu/movedot/venv/bin/python"
+```
+
