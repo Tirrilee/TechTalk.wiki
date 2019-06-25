@@ -106,11 +106,12 @@ def say_hello():
 #### 1. redis
 
 `$ sudo apt-get install redis-server`
+
 `$ sudo systemctl start redis`
 
 #### 2. 실행파일 생성
 
-̀$ sudo vi /etc/init.d/celeryd`
+`$ sudo vi /etc/init.d/celeryd`
 
 [celery repo](https://github.com/celery/celery/blob/master/extra/generic-init.d/celeryd) 복붙
 
