@@ -159,3 +159,13 @@ export DJANGO_SETTINGS_MODULE="project.settings.dev"
 export PYTHONPATH="/home/ubuntu/movedot/venv/bin/python"
 ```
 
+### 3. 권한 설정
+
+`$ sudo chmod 755 /etc/init.d/celeryd`
+
+`$ sudo chown root:root /etc/init.d/celeryd`
+
+`$ sudo /etc/init.d/celeryd start`
+
+`$ sudo sh -x /etc/init.d/celeryd start` : celery history
+
