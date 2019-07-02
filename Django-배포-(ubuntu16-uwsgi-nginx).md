@@ -282,9 +282,23 @@ https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
 2. https://moomini.tistory.com/90
 
 - ### [VI 환경 변경](https://byd0105.tistory.com/7)
+`$ sudo apt-get install vim`
+
+```
+set autoindent
+set smartindent
+set cindent
+set number
+set showmatch
+set tabstop=3
+set shiftwidth=3
+syntax enable
+syntax on
+```
 
 - ### Magic install
 ```
 $ pip install python-magic==0.4.15
 $ sudo apt-get install libmagic-dev
 ```
+
