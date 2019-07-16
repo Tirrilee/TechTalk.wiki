@@ -142,8 +142,8 @@
     - [Celery](https://github.com/Tirrilee/TechTalk/wiki/Celery)
 
 * 배포하기
-- [EC2 HTTPS 설정하기](https://github.com/Tirrilee/TechTalk/wiki/EC2-HTTPS-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
-- [Django 배포하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC-(ubuntu16-uwsgi-nginx))
+    - [EC2 HTTPS 설정하기](https://github.com/Tirrilee/TechTalk/wiki/EC2-HTTPS-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
+    - [Django 배포하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC-(ubuntu16-uwsgi-nginx))
 
 ### Gini
 - 소프트웨어 라이센스
