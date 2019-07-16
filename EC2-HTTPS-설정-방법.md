@@ -32,7 +32,7 @@ api.dev.mustrip.io
 ### 3. HTTP > HTTPS Redirection
 
 - 로드 밸런서에서 방금 생성한 곳으로 들어감
-- `리스너` : HTTP 80 & HTTPS 443
+- `리스너` : HTTP 80 & HTTPS 443 두개가 모두 설정되어있는지 확인
 
 <br/>
 
