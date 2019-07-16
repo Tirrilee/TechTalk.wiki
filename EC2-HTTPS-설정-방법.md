@@ -39,7 +39,7 @@ api.dev.mustrip.io
 ### 4. Route53
 
 - domain 뿐만 아니라 subdomain CNAME까지 모두 설정되어있는지 확인
-- 해당 subdomain에 들어가서 `별칭 : 예` > `별칭 대상 : 아까 생성한 ELB`
+- 해당 subdomain에 들어가서 (subdomain이면 A Type) `별칭 : 예` > `별칭 대상 : 아까 생성한 ELB`
 
 <br/>
 
