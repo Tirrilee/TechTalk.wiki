@@ -141,6 +141,10 @@
     - [Django RestFramework OAuth2](https://github.com/Tirrilee/TechTalk/wiki/Django-RestFramework-OAuth2)
     - [Celery](https://github.com/Tirrilee/TechTalk/wiki/Celery)
 
+* 배포하기
+- [EC2 HTTPS 설정하기](https://github.com/Tirrilee/TechTalk/wiki/EC2-HTTPS-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
+- [Django 배포하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC-(ubuntu16-uwsgi-nginx))
+
 ### Gini
 - 소프트웨어 라이센스
     - [Open Source Licensing](https://github.com/Tirrilee/TechTalk/wiki/Open-Source-Licensing)
@@ -161,6 +165,3 @@
 - Python
     - [Python 순서유지 중복제거 리스트](https://github.com/Tirrilee/TechTalk/wiki/%5BPython%5D-%EC%88%9C%EC%84%9C%EC%9C%A0%EC%A7%80-%EC%A4%91%EB%B3%B5%EC%A0%9C%EA%B1%B0-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
     - [Python 리스트 순서유지 교집합](https://github.com/Tirrilee/TechTalk/wiki/%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EC%88%9C%EC%84%9C%EC%9C%A0%EC%A7%80-%EA%B5%90%EC%A7%91%ED%95%A9)
-
-### Gustos
-- [Django 배포하기](https://github.com/Tirrilee/TechTalk/wiki/Django-%EB%B0%B0%ED%8F%AC-(ubuntu16-uwsgi-nginx))
