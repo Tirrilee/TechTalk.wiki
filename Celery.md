@@ -13,7 +13,7 @@ Python에서 비동기 동작을 위해 사용하는 라이브러리
 <br/>
 
 ## 1. Install Celery
-`$ pip instll celery==4.3.0`
+`$ pip install celery==4.3.0`
 `$ brew install redis`
 
 <br/>
