@@ -95,7 +95,7 @@ logfile-chmod = 666
 `--emperor` 옵션으로 `uwsgi.ini` 파일이 들어있는 디렉토리를 지정한다.
 
 ```shell
-$ sudo vi /etc/systemd/system/uwsgi.service
+$ sudo vi /etc/systemd/system/[project].service
 ```
 ```
 [Unit]
