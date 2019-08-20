@@ -284,6 +284,8 @@ https://beomi.github.io/2017/07/10/Ubuntu-Locale-to-ko_KR/
 - ### [VI 환경 변경](https://byd0105.tistory.com/7)
 `$ sudo apt-get install vim`
 
+`vi ~/.vimrc`
+
 ```
 set autoindent
 set smartindent
