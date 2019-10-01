@@ -140,6 +140,7 @@
 * Django Rest Framework
     - [Django RestFramework OAuth2](https://github.com/Tirrilee/TechTalk/wiki/Django-RestFramework-OAuth2)
     - [Celery](https://github.com/Tirrilee/TechTalk/wiki/Celery)
+    - [Postgresql 알아보기](https://github.com/Tirrilee/TechTalk/wiki/Postgresql-%EC%95%8C%EC%95%84%EB%B3%B4%EA%B8%B0)
 
 * 배포하기
     - [EC2 HTTPS 설정하기](https://github.com/Tirrilee/TechTalk/wiki/EC2-HTTPS-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
