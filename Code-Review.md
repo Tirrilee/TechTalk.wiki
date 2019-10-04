@@ -1,0 +1,6 @@
+- Inner join, join은 같은 기능이기 때문에 inner join > join으로 변경
+- string으로 querystring을 받았을때 바로 query안에 string으로 쓰면 SQL Injection의 위험이 있음 > escape를 사용하는 것이 좋은데 %s 를 쓰거나 변수로 한번 더 정의하면 Django에서 자동으로 뒤에 ; 뒤는 제외시킨다.
+- Choice는 보통 Database로 정의하고 choice는 최대한 사용하지 않는다. > DB단에서 알기 힘들기 때문에
+- Category는 Created_at 을 사용하는 것이 좋다. 언제부터 변경되서 오류가 났는지 알 수 있다.
+- Settings는 github에 commit으로 올리지 않고 개인이 settings.json 파일을 가지고 있거나 AWS Key Setting에서 세팅한다.
+- 스쿼시 리베이스를 사용한다.
