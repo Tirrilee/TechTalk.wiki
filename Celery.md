@@ -97,7 +97,7 @@ def say_hello():
 
 **Shell을 실행하는 경로는 project의 위의 단계의 directory에서 실행**
 
-`$ celery -A project -l info`
+`$ celery -A project worker -l info`
 
 <br/>
 
