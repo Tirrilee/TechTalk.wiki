@@ -68,3 +68,4 @@ server {
 ## 참고
 - https://willandskill.se/en/setup-a-next-js-project-with-pm2-nginx-and-yarn-on-ubuntu-18-04/
 - https://pm2.keymetrics.io/docs/usage/pm2-doc-single-page/
+- https://medium.com/today-i-learned-chai/setup-node-js-application-with-pm2-and-nginx-72840f44ea73
