@@ -47,6 +47,24 @@ $ pm2 show youwho
 ```
 여기까지 되면 [ip]:8081로 접속 가능... 여기서 부터 Nginx
 
+## 7. NGINX 세팅
+
+`/etc/nginx/conf.d` 여기로 가서 새로운 파일 생성 .. 아무거다 됨. 저의 경우 `youwho-next.conf`로 만듬
+
+```
+server {
+  listen 80;
+  server_name your_domain.com;
+  location / {
+    proxy_pass http://localhost:8081;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection 'upgrade';
+    proxy_set_header Host $host;
+    proxy_cache_bypass $http_upgrade;
+   }
+}
+```
 ## 참고
 - https://willandskill.se/en/setup-a-next-js-project-with-pm2-nginx-and-yarn-on-ubuntu-18-04/
 - https://pm2.keymetrics.io/docs/usage/pm2-doc-single-page/
