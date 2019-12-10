@@ -3,6 +3,7 @@
 - [Hello-World](https://github.com/Tirrilee/TechTalk/wiki/React-Hello-World-%3A-react.js-와-react-dom.js)
 - [setState와 전개연산자 ...](https://github.com/Tirrilee/TechTalk/wiki/React---setState-%EC%99%80-%EC%A0%84%EA%B0%9C%EC%97%B0%EC%82%B0%EC%9E%90(...)-%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%ED%95%B4)
 - [해쉬 키 가져오기](https://github.com/Tirrilee/TechTalk/wiki/Android)
+- [PM2를 사용해 EC2에 배포](https://github.com/Tirrilee/TechTalk/wiki/PM2-%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-Next.js-%EB%B0%B0%ED%8F%AC)
 ### Aiden
 - React
     - [시작하기](https://github.com/Tirrilee/TechTalk/wiki/React-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
