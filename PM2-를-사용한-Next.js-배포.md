@@ -45,6 +45,7 @@ $ pm2 start npm --name "youwho" -- run deploy
 // 진행상황 확인
 $ pm2 show youwho
 ```
+여기까지 되면 [ip]:8081로 접속 가능... 여기서 부터 Nginx
 
 ## 참고
 - https://willandskill.se/en/setup-a-next-js-project-with-pm2-nginx-and-yarn-on-ubuntu-18-04/
