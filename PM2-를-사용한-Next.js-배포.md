@@ -34,7 +34,11 @@ $ sudo npm install -g pm2
 
 > 화이팅
 
-## 5. 권한 부여
+```
+$ cd youwho-next && npm install
+```
+
+## 5. 권한 부여 (이부분 하지않아야함)
 
 > git pull 한 디렉토리로 이동해서 `sudo chmod -R 777 .` 
 
