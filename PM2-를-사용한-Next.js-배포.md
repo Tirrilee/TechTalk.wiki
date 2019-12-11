@@ -2,8 +2,9 @@
 ## 2. Nginx 설치
 
 ```
+$ sudo apt-get update
 $ sudo apt install nginx
-$ service nginx start
+$ sudo service nginx start
 ```
 
 ## 3. node, npm 라이브러리 설치
