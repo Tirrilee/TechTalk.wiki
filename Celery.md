@@ -169,3 +169,12 @@ export PYTHONPATH="/home/ubuntu/movedot/venv/bin/python"
 
 `$ sudo sh -x /etc/init.d/celeryd start` : celery history
 
+
+### 4. Celery Error
+
+오류! > Permission 오류는 log에 보이지 않는다
+
+```
+$ sudo su
+$ C_FAKEFORK=1 sh -x /etc/init.d/celeryd start 
+```
