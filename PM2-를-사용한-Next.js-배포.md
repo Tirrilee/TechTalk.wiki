@@ -37,7 +37,7 @@ $ sudo apt install yarn
 
 ```
 $ sudo npm install -g pm2
-$ sudo yarn add pm2 -g
+$ sudo yarn global add pm2
 ```
 
 ## 4. git pull
