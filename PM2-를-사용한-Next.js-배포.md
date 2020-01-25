@@ -55,8 +55,10 @@ $ cd youwho-next && npm install
 ## 6. pm2 실행
 
 ```
-$ pm2 start npm --name "{app_name}" -- run {script_name}
-$ pm2 start npm --name "youwho" -- run deploy
+$ sudo pm2 start npm --name "{app_name}" -- run {script_name}
+// 예시
+$ sudo pm2 start npm --name "youwho" -- run deploy
+$ sudo pm2 start ./src/index.js --name vhract
 // 진행상황 확인
 $ pm2 show youwho
 ```
